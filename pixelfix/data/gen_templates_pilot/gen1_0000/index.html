@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="qb" data-pf-id="qb">
+  <header class="qb-head" data-pf-id="head">
+    <h2 data-pf-id="title" data-pf-long="What customers said during the Q3 onboarding interviews">Customer quotes</h2>
+    <button type="button" data-pf-id="tgl" data-pf-toggle="extra">Show details</button>
+  </header>
+
+  <div class="qb-grid" data-pf-id="grid">
+    <figure class="q" data-pf-id="q1">
+      <blockquote data-pf-id="q1t" data-pf-long="The onboarding flow finally makes sense to everyone on the team. We cut setup time from two full days down to about twenty minutes.">The onboarding flow finally makes sense. We cut setup time from two days to about twenty minutes.</blockquote>
+      <figcaption data-pf-id="q1f" data-pf-noovl="c1">
+        <span class="nm" data-pf-id="q1n" data-pf-noovl="c1" data-pf-long="Marieke van der Berg">Marieke van der Berg</span>
+        <time class="dt" data-pf-id="q1d" data-pf-noovl="c1">12 Mar 2024</time>
+      </figcaption>
+    </figure>
+
+    <figure class="q" data-pf-id="q2">
+      <blockquote data-pf-id="q2t" data-pf-long="Support replied within the hour and stayed on the call with us until the whole import had finished without errors.">Support replied within the hour and stayed with us until the import finished.</blockquote>
+      <figcaption data-pf-id="q2f" data-pf-noovl="c2">
+        <span class="nm" data-pf-id="q2n" data-pf-noovl="c2" data-pf-long="Jonas Fischer">Jonas Fischer</span>
+        <time class="dt" data-pf-id="q2d" data-pf-noovl="c2">4 Feb 2024</time>
+      </figcaption>
+    </figure>
+
+    <figure class="q" data-pf-id="q3">
+      <blockquote data-pf-id="q3t" data-pf-long="We moved three teams over in a single afternoon and did not have to open a single support ticket.">We moved three teams over without a single ticket.</blockquote>
+      <figcaption data-pf-id="q3f" data-pf-noovl="c3">
+        <span class="nm" data-pf-id="q3n" data-pf-noovl="c3" data-pf-long="Priya Raman">Priya Raman</span>
+        <time class="dt" data-pf-id="q3d" data-pf-noovl="c3">28 Jan 2024</time>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="qb-extra" data-pf-id="extra" hidden>
+    <p data-pf-id="extraT" data-pf-long="Full transcripts, recorded sessions and verbatim notes are available to workspace admins from the research archive.">Full transcripts and recorded sessions are available to workspace admins in the research archive.</p>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

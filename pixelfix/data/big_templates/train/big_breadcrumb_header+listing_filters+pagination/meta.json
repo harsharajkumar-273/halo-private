@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "breadcrumb_header",
+    "listing_filters",
+    "pagination"
+  ],
+  "split": "train"
+}

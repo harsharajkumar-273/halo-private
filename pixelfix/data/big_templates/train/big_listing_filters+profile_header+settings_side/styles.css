@@ -1,0 +1,43 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s0 .lst { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+.pf-s0 .filters { min-width: 0; }
+.pf-s0 .filters label { display: block; overflow-wrap: anywhere; }
+.pf-s0 .results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+.pf-s0 .card { min-width: 0; padding: 12px; border: 1px solid #e5e7eb; border-radius: 10px; }
+.pf-s0 .card b { overflow-wrap: anywhere; }
+@media (min-width: 960px) {
+  .pf-s0 .lst { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; }
+  .pf-s0 .results { grid-template-columns: repeat(3, 180px); }
+}
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s1 .profile { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 24px 16px; max-width: 960px; margin: 0 auto; }
+.pf-s1 .pic { flex: 0 0 72px; height: 72px; border-radius: 50%; background: #86efac; }
+.pf-s1 .who { flex: 1 1 220px; min-width: 0; }
+.pf-s1 .who h1 { margin: 0; font-size: 1.5rem; overflow-wrap: anywhere; }
+.pf-s1 .who p { margin: 4px 0 0; color: #6b7280; overflow-wrap: anywhere; }
+.pf-s1 .pbtns { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.pf-s1 .pbtns button { min-width: 0; padding: 8px 16px; border: 1px solid #d1d5db; border-radius: 999px; background: #fff; font: inherit; overflow-wrap: anywhere; }
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .set { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+.pf-s2 .snav { display: flex; gap: 12px; min-width: 0; }
+.pf-s2 .snav a { overflow-wrap: anywhere; }
+.pf-s2 .panel { min-width: 0; }
+.pf-s2 .panel h2 { margin: 0 0 8px; overflow-wrap: anywhere; }
+.pf-s2 .panel p { overflow-wrap: anywhere; }
+@media (min-width: 768px) {
+  .pf-s2 .set { flex-direction: row; align-items: flex-start; }
+  .pf-s2 .snav { flex: 0 0 200px; flex-direction: column; }
+  .pf-s2 .panel { flex: 0 1 480px; }
+}

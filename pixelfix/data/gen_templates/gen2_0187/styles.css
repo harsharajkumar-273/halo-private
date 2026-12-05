@@ -1,0 +1,117 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.recipe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  box-sizing: border-box;
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid #e6e2dc;
+  border-radius: 16px;
+  background: #fffdfa;
+  color: #23201c;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.45;
+}
+
+.media {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  flex: 1 1 220px;
+  min-width: 0;
+  min-height: 180px;
+  padding: 12px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #d9f0d1, #a8d5a2 60%, #6fae74);
+}
+
+.badge {
+  display: inline-block;
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fffdfa;
+  color: #2f5c34;
+  font-size: 0.75rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a7f72;
+  overflow-wrap: anywhere;
+}
+
+.recipe h2 {
+  margin: 0;
+  font-size: clamp(1.15rem, 1rem + 1vw, 1.5rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.desc {
+  margin: 0;
+  color: #5c544a;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.meta span {
+  min-width: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f1ece4;
+  color: #5c544a;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.toggle {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 9px 16px;
+  border: 1px solid #cfc6ba;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #23201c;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.ings {
+  margin: 0;
+  padding-left: 18px;
+  color: #5c544a;
+}
+
+.ings li {
+  overflow-wrap: anywhere;
+}
+
+.ings li + li {
+  margin-top: 6px;
+}

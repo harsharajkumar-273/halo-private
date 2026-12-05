@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="launcher" data-pf-id="launcher">
+  <header class="lhead" data-pf-id="lhead" data-pf-noovl="main">
+    <div class="lttl" data-pf-id="lttl">
+      <h2 class="lht" data-pf-id="lht" data-pf-long="Application launcher and workspace tools">Apps</h2>
+      <p class="lsub" data-pf-id="lsub" data-pf-long="Pinned tools for your workspace and team">Pinned workspace tools</p>
+    </div>
+    <button class="lbtn" type="button" data-pf-id="lbtn" data-pf-toggle="larch">Archived</button>
+  </header>
+  <div class="grid" data-pf-id="grid" data-pf-noovl="main">
+    <button class="tile" type="button" data-pf-id="t1" data-pf-noovl="g"><span class="ic ic-a">M</span><span class="lb" data-pf-long="Mail and calendar">Mail</span></button>
+    <button class="tile" type="button" data-pf-id="t2" data-pf-noovl="g"><span class="ic ic-b">C</span><span class="lb" data-pf-long="Team chat and channels">Chat</span></button>
+    <button class="tile" type="button" data-pf-id="t3" data-pf-noovl="g"><span class="ic ic-c">D</span><span class="lb" data-pf-long="Documents and shared drives">Docs</span></button>
+    <button class="tile" type="button" data-pf-id="t4" data-pf-noovl="g"><span class="ic ic-d">K</span><span class="lb" data-pf-long="Knowledge base and wiki pages">Wiki</span></button>
+    <button class="tile" type="button" data-pf-id="t5" data-pf-noovl="g"><span class="ic ic-e">T</span><span class="lb" data-pf-long="Tasks, boards and sprints">Tasks</span></button>
+    <button class="tile" type="button" data-pf-id="t6" data-pf-noovl="g"><span class="ic ic-f">A</span><span class="lb" data-pf-long="Analytics and usage reports">Analytics</span></button>
+  </div>
+  <div class="more" data-pf-id="larch" hidden>
+    <p class="mtxt" data-pf-id="larchp" data-pf-long="Archived apps are hidden from the launcher but keep their data and permissions.">Archived apps keep their data and permissions.</p>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

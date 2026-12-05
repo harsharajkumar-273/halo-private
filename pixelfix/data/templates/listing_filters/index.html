@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="lst" data-pf-id="lst">
+  <aside class="filters" data-pf-id="filters" data-pf-noovl="l">
+    <button data-pf-id="ftoggle" data-pf-toggle="fbody" type="button">Filters</button>
+    <div data-pf-id="fbody" hidden><label data-pf-id="f1">In stock</label><label data-pf-id="f2" data-pf-long="Ships within two business days">Fast shipping</label></div>
+  </aside>
+  <section class="results" data-pf-id="results" data-pf-noovl="l">
+    <div class="card" data-pf-id="r1" data-pf-noovl="r"><b data-pf-id="r1t" data-pf-long="Cast-iron skillet, pre-seasoned, 26 cm">Skillet</b></div>
+    <div class="card" data-pf-id="r2" data-pf-noovl="r"><b data-pf-id="r2t">Kettle</b></div>
+    <div class="card" data-pf-id="r3" data-pf-noovl="r"><b data-pf-id="r3t" data-pf-long="Chef's knife, 20 cm, high-carbon steel">Knife</b></div>
+  </section>
+</div>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

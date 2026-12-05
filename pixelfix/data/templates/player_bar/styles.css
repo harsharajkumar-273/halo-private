@@ -1,0 +1,10 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.player { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: #18181b; color: #fafafa; }
+.track { display: flex; align-items: center; gap: 10px; flex: 1 1 240px; min-width: 0; }
+.art { flex: 0 0 44px; height: 44px; border-radius: 6px; background: #f472b6; }
+.meta { display: flex; flex-direction: column; min-width: 0; }
+.meta strong, .meta span { overflow-wrap: anywhere; }
+.meta span { color: #a1a1aa; font-size: .8rem; }
+.controls { display: flex; gap: 8px; }
+.controls button { padding: 6px 12px; border: 1px solid #52525b; border-radius: 999px; background: transparent; color: #fafafa; font: inherit; }

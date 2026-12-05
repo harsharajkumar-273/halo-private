@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="drp" data-pf-id="drp">
+  <aside class="side" data-pf-id="side" data-pf-noovl="cols">
+    <p class="side-h" data-pf-id="sideh" data-pf-noovl="presets" data-pf-long="Quick selection presets">Presets</p>
+    <button type="button" class="preset on" data-pf-id="p1" data-pf-noovl="presets" data-pf-long="Last 7 days including today">Last 7 days</button>
+    <button type="button" class="preset" data-pf-id="p2" data-pf-noovl="presets" data-pf-long="Last 30 days including today">Last 30 days</button>
+    <button type="button" class="preset" data-pf-id="p3" data-pf-noovl="presets" data-pf-long="Month to date from the first">Month to date</button>
+    <button type="button" class="preset" data-pf-id="p4" data-pf-noovl="presets" data-pf-long="Pick a custom start and end date">Custom</button>
+  </aside>
+  <div class="main" data-pf-id="main" data-pf-noovl="cols">
+    <div class="hd" data-pf-id="hd" data-pf-noovl="hdrow">
+      <h1 data-pf-id="title" data-pf-long="Date range selection">Date range</h1>
+      <span class="range" data-pf-id="range" data-pf-noovl="hdrow" data-pf-long="Mar 3, 2024 – Mar 17, 2024 · compared to previous period">Mar 3 – Mar 17</span>
+    </div>
+    <div class="fields" data-pf-id="fields" data-pf-noovl="frow">
+      <label class="field" data-pf-id="f1" data-pf-noovl="frow">
+        <span data-pf-id="f1l" data-pf-long="Start date">From</span>
+        <input type="text" value="2024-03-03" readonly>
+      </label>
+      <label class="field" data-pf-id="f2" data-pf-noovl="frow">
+        <span data-pf-id="f2l" data-pf-long="End date">To</span>
+        <input type="text" value="2024-03-17" readonly>
+      </label>
+      <button type="button" class="apply" data-pf-id="apply" data-pf-noovl="frow" data-pf-long="Apply the selected range">Apply</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

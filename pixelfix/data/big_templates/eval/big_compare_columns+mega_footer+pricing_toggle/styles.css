@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s0 .cmp { display: flex; flex-wrap: nowrap; gap: 16px; justify-content: center; padding: 24px 16px; }
+.pf-s0 .col { flex: 0 0 180px; min-width: 0; padding: 12px; border: 1px solid #e5e7eb; border-radius: 10px; }
+.pf-s0 .col h3 { margin: 0 0 6px; overflow-wrap: anywhere; }
+.pf-s0 .col p { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .pf-s0 .cmp { flex-direction: column; }
+  .pf-s0 .col { flex-basis: auto; }
+}
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s1 .mf { display: grid; grid-template-columns: repeat(4, 150px); justify-content: space-between; gap: 16px; max-width: 900px; margin: 0 auto; padding: 32px 16px; }
+.pf-s1 .c { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pf-s1 .c h4 { margin: 0; overflow-wrap: anywhere; }
+.pf-s1 .c a { color: #4b5563; overflow-wrap: anywhere; }
+@media (max-width: 720px) { .pf-s1 .mf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .pt { max-width: 760px; margin: 24px auto; padding: 0 16px; }
+.pf-s2 .switch button { padding: 8px 14px; border: 1px solid #a78bfa; border-radius: 999px; background: #f5f3ff; font: inherit; overflow-wrap: anywhere; max-width: 100%; }
+.pf-s2 .note { padding: 8px 12px; border-radius: 8px; background: #ede9fe; overflow-wrap: anywhere; }
+.pf-s2 .tiers { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+@media (min-width: 560px) { .pf-s2 .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pf-s2 .tier { min-width: 0; padding: 16px; border: 1px solid #e5e7eb; border-radius: 12px; }
+.pf-s2 .tier h3 { margin: 0 0 6px; overflow-wrap: anywhere; }
+.pf-s2 .tier p { margin: 0; font-size: 1.5rem; font-weight: 700; }

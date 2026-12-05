@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="sc" data-pf-id="sc">
+  <div class="sc-head">
+    <h2 data-pf-id="sh" data-pf-long="Keyboard shortcuts available in this workspace">Keyboard shortcuts</h2>
+    <button type="button" class="sc-btn" data-pf-id="sb" data-pf-toggle="extra" data-pf-long="Show less used shortcuts">Show more</button>
+  </div>
+  <div class="list" data-pf-id="list" data-pf-noovl="list">
+    <div class="chip" data-pf-id="c1" data-pf-noovl="list">
+      <span class="chip-name" data-pf-id="c1n" data-pf-noovl="c1" data-pf-long="Open the global command palette">Command palette</span>
+      <span class="chip-date" data-pf-id="c1d" data-pf-noovl="c1">Updated Mar 4</span>
+    </div>
+    <div class="chip" data-pf-id="c2" data-pf-noovl="list">
+      <span class="chip-name" data-pf-id="c2n" data-pf-noovl="c2" data-pf-long="Search across all projects and files">Search everything</span>
+      <span class="chip-date" data-pf-id="c2d" data-pf-noovl="c2">Updated Feb 19</span>
+    </div>
+    <div class="chip" data-pf-id="c3" data-pf-noovl="list">
+      <span class="chip-name" data-pf-id="c3n" data-pf-noovl="c3" data-pf-long="Toggle the sidebar navigation panel">Toggle sidebar</span>
+      <span class="chip-date" data-pf-id="c3d" data-pf-noovl="c3">Updated Jan 28</span>
+    </div>
+  </div>
+  <div class="list extra" data-pf-id="extra" hidden>
+    <div class="chip" data-pf-id="ex1" data-pf-noovl="list">
+      <span class="chip-name" data-pf-id="ex1n" data-pf-noovl="e1" data-pf-long="Create a new document in the current folder">New document</span>
+      <span class="chip-date" data-pf-id="ex1d" data-pf-noovl="e1">Updated Dec 12</span>
+    </div>
+    <div class="chip" data-pf-id="ex2" data-pf-noovl="list">
+      <span class="chip-name" data-pf-id="ex2n" data-pf-noovl="e2" data-pf-long="Archive the selected items and close the panel">Archive selection</span>
+      <span class="chip-date" data-pf-id="ex2d" data-pf-noovl="e2">Updated Nov 30</span>
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

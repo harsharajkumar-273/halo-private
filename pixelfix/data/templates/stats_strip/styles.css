@@ -1,0 +1,10 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.strip { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 12px; max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+.st { flex: 0 0 130px; min-width: 0; display: flex; flex-direction: column; }
+.st b { font-size: 1.5rem; }
+.st span { color: #6b7280; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .strip { flex-wrap: wrap; }
+  .st { flex: 1 1 40%; }
+}

@@ -1,0 +1,13 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.mail { display: grid; grid-template-columns: 160px 260px minmax(0, 1fr); gap: 16px; padding: 16px; }
+.folders { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.list { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.list li { padding: 8px 0; border-bottom: 1px solid #f3f4f6; overflow-wrap: anywhere; }
+.read { min-width: 0; }
+.read h2 { margin: 0 0 8px; font-size: 1.125rem; overflow-wrap: anywhere; }
+.read p { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 860px) {
+  .mail { grid-template-columns: 1fr; }
+  .folders { flex-direction: row; }
+}

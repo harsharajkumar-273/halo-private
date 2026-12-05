@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<article class="tile" data-pf-id="tile">
+  <header class="tile__head" data-pf-id="head">
+    <div class="tile__id" data-pf-id="tid" data-pf-noovl="h">
+      <span class="tile__logo" aria-hidden="true">S</span>
+      <div class="tile__meta">
+        <h3 data-pf-id="name" data-pf-long="Stripe Payments — Production workspace">Stripe</h3>
+        <p data-pf-id="desc" data-pf-long="Connected 14 March 2024 · last synced 2 minutes ago">Connected 14 Mar 2024</p>
+      </div>
+    </div>
+    <span class="badge" data-pf-id="badge" data-pf-noovl="h" data-pf-long="Connected and healthy">Active</span>
+  </header>
+  <div class="tile__body" data-pf-id="body">
+    <dl class="facts" data-pf-id="facts">
+      <div class="fact" data-pf-id="f1" data-pf-noovl="f">
+        <dt>Owner</dt>
+        <dd data-pf-long="Priya Ramanathan, platform team">Priya Ramanathan</dd>
+      </div>
+      <div class="fact" data-pf-id="f2" data-pf-noovl="f">
+        <dt>Created</dt>
+        <dd data-pf-long="14 March 2024 at 09:41 CET">14 Mar 2024</dd>
+      </div>
+      <div class="fact" data-pf-id="f3" data-pf-noovl="f">
+        <dt>Last sync</dt>
+        <dd data-pf-long="Today at 11:58, two minutes ago">2 min ago</dd>
+      </div>
+    </dl>
+    <div class="extra" data-pf-id="extra" hidden>
+      <p data-pf-id="extrap" data-pf-long="Scopes: read payments, write refunds, read customers. Keys rotate every 90 days.">Scopes: payments, refunds, customers.</p>
+    </div>
+  </div>
+  <footer class="tile__acts" data-pf-id="acts">
+    <button type="button" class="btn btn--ghost" data-pf-id="toggle" data-pf-toggle="extra" data-pf-noovl="a" data-pf-long="Show connection details">Details</button>
+    <button type="button" class="btn btn--ghost" data-pf-id="configure" data-pf-noovl="a">Configure</button>
+    <button type="button" class="btn btn--danger" data-pf-id="disconnect" data-pf-noovl="a" data-pf-long="Disconnect this integration">Disconnect</button>
+  </footer>
+</article>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

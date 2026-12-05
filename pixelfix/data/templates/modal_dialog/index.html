@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="page">
+  <button class="open" data-pf-id="open" data-pf-toggle="dialog" data-pf-long="Open the account deletion confirmation">Delete account</button>
+  <div class="dialog" data-pf-id="dialog" hidden>
+    <h2 data-pf-id="d_title" data-pf-noovl="d" data-pf-long="Permanently delete your account and all associated data?">Delete account?</h2>
+    <p data-pf-id="d_text" data-pf-noovl="d" data-pf-long="This removes every project, invoice and API key in this workspace. Team members lose access immediately and this cannot be undone.">This cannot be undone.</p>
+    <div class="d_actions" data-pf-id="d_actions" data-pf-noovl="d">
+      <button data-pf-id="cancel" data-pf-noovl="a">Cancel</button>
+      <button class="danger" data-pf-id="confirm" data-pf-noovl="a" data-pf-long="Yes, permanently delete everything">Delete</button>
+    </div>
+  </div>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

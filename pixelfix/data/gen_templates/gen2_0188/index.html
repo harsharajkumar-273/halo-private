@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="wr" data-pf-id="wr">
+  <div class="wr-info" data-pf-id="info" data-pf-noovl="wr">
+    <p class="wr-kicker" data-pf-id="kicker" data-pf-long="Live session · Product design track">Live session</p>
+    <h2 class="wr-title" data-pf-id="title" data-pf-long="Scaling a design system across twelve product teams">Scaling a design system</h2>
+    <p class="wr-desc" data-pf-id="desc" data-pf-long="Our design leads walk through the migration playbook, the governance model that survived two reorganisations, and the metrics they used to prove it worked.">A practical walkthrough of migration, governance and the metrics that proved it worked.</p>
+    <ul class="wr-meta" data-pf-id="meta">
+      <li data-pf-id="meta-d" data-pf-long="Thursday, 14 March at 17:00 CET">Thu 14 Mar · 17:00 CET</li>
+      <li data-pf-id="meta-t" data-pf-long="60 minutes including live Q&amp;A">60 min incl. Q&amp;A</li>
+    </ul>
+    <button class="wr-toggle" type="button" data-pf-id="agenda-btn" data-pf-toggle="agenda">What we'll cover</button>
+    <ul class="wr-agenda" data-pf-id="agenda" hidden>
+      <li data-pf-id="a1" data-pf-long="Auditing an inherited component library">Auditing what you inherited</li>
+      <li data-pf-id="a2" data-pf-long="Governance that survives a reorganisation">Governance that sticks</li>
+      <li data-pf-id="a3" data-pf-long="Metrics that convince leadership">Metrics leadership believes</li>
+    </ul>
+  </div>
+  <form class="wr-form" data-pf-id="form" data-pf-noovl="wr">
+    <h3 class="wr-form-title" data-pf-id="fh">Save your seat</h3>
+    <label class="wr-field" data-pf-id="l-name">
+      <span>Full name</span>
+      <input type="text" data-pf-id="in-name" placeholder="Ada Lovelace" autocomplete="name">
+    </label>
+    <label class="wr-field" data-pf-id="l-email">
+      <span>Work email</span>
+      <input type="email" data-pf-id="in-email" placeholder="ada@example.com" autocomplete="email">
+    </label>
+    <button class="wr-submit" type="submit" data-pf-id="submit">Register free</button>
+    <p class="wr-note" data-pf-id="note" data-pf-long="We will email you the join link and the recording. No spam, unsubscribe at any time.">Join link by email. No spam.</p>
+  </form>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

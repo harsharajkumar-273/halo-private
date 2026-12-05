@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<section class="tablewrap" data-pf-id="s0_wrap">
+  <h2 data-pf-id="s0_caption" data-pf-long="Recent deployments across all production environments">Recent deployments</h2>
+  <div class="scroller" data-pf-id="s0_scroller">
+    <table>
+      <thead><tr><th>Service</th><th>Version</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td data-pf-id="s0_r1s">api</td><td>2.14.0</td><td data-pf-id="s0_r1t">ok</td></tr>
+        <tr><td data-pf-id="s0_r2s">web</td><td>5.2.1</td><td data-pf-id="s0_r2t">ok</td></tr>
+        <tr><td data-pf-id="s0_r3s">billing</td><td>1.9.3</td><td data-pf-id="s0_r3t">rolled back</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</section>
+<section class="pf-s1">
+<main class="err" data-pf-id="s1_err">
+  <p class="code" data-pf-id="s1_code" data-pf-noovl="s1_e">404</p>
+  <h1 data-pf-id="s1_eh" data-pf-noovl="s1_e" data-pf-long="We couldn't find the page you were looking for in this workspace">Page not found</h1>
+  <div class="eb" data-pf-id="s1_eb" data-pf-noovl="s1_e">
+    <a data-pf-id="s1_home" data-pf-noovl="s1_b" data-pf-long="Go back to the dashboard home page">Go home</a>
+    <a data-pf-id="s1_support" data-pf-noovl="s1_b" data-pf-long="Contact our support team">Contact support</a>
+  </div>
+</main>
+</section>
+<section class="pf-s2">
+<footer class="mf" data-pf-id="s2_mf">
+  <div class="c" data-pf-id="s2_c1" data-pf-noovl="s2_m"><h4 data-pf-id="s2_c1h">Product</h4><a data-pf-id="s2_c1a" data-pf-long="Changelog and release notes">Changelog</a></div>
+  <div class="c" data-pf-id="s2_c2" data-pf-noovl="s2_m"><h4 data-pf-id="s2_c2h">Company</h4><a data-pf-id="s2_c2a">About</a></div>
+  <div class="c" data-pf-id="s2_c3" data-pf-noovl="s2_m"><h4 data-pf-id="s2_c3h" data-pf-long="Developer resources">Developers</h4><a data-pf-id="s2_c3a" data-pf-long="API reference and SDK guides">Docs</a></div>
+  <div class="c" data-pf-id="s2_c4" data-pf-noovl="s2_m"><h4 data-pf-id="s2_c4h">Legal</h4><a data-pf-id="s2_c4a">Privacy</a></div>
+</footer>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

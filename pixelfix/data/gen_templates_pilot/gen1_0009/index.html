@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="trk" data-pf-id="trk">
+  <div class="trk-head" data-pf-id="head" data-pf-noovl="h">
+    <h2 class="trk-title" data-pf-id="ttl" data-pf-long="Aurora Supply Co. — standard delivery">Aurora Supply Co.</h2>
+    <span class="trk-num" data-pf-id="num" data-pf-long="Tracking number 1Z 999 AA1 01 2345 6784">1Z 999 AA1 01 2345 6784</span>
+  </div>
+
+  <div class="trk-row" data-pf-id="row">
+    <div class="step" data-pf-id="s1" data-pf-noovl="st">
+      <span class="step-name" data-pf-id="s1n" data-pf-long="Order confirmed by the warehouse">Ordered</span>
+      <span class="step-date" data-pf-id="s1d" data-pf-long="Monday, 12 May 2025 at 09:14">12 May, 09:14</span>
+    </div>
+    <div class="step" data-pf-id="s2" data-pf-noovl="st">
+      <span class="step-name" data-pf-id="s2n" data-pf-long="Picked up by the carrier">Shipped</span>
+      <span class="step-date" data-pf-id="s2d" data-pf-long="Tuesday, 13 May 2025 at 16:40">13 May, 16:40</span>
+    </div>
+    <div class="step step-now" data-pf-id="s3" data-pf-noovl="st">
+      <span class="step-name" data-pf-id="s3n" data-pf-long="Arrived at the local distribution centre">In transit</span>
+      <span class="step-date" data-pf-id="s3d" data-pf-long="Wednesday, 14 May 2025 at 07:22">14 May, 07:22</span>
+    </div>
+    <div class="step" data-pf-id="s4" data-pf-noovl="st">
+      <span class="step-name" data-pf-id="s4n" data-pf-long="Estimated delivery to your address">Delivered</span>
+      <span class="step-date" data-pf-id="s4d" data-pf-long="Thursday, 15 May 2025, between 10:00 and 14:00">15 May, 10–14</span>
+    </div>
+  </div>
+
+  <button type="button" class="trk-btn" data-pf-id="btn" data-pf-toggle="hist">Show full history</button>
+
+  <div class="trk-hist" data-pf-id="hist" hidden>
+    <div class="hist-line" data-pf-id="h1" data-pf-noovl="hi">
+      <span data-pf-id="h1n" data-pf-noovl="h1" data-pf-long="Departed the sorting facility in Rotterdam">Departed Rotterdam facility</span>
+      <span data-pf-id="h1d" data-pf-noovl="h1" data-pf-long="14 May 2025, 18:02">14 May, 18:02</span>
+    </div>
+    <div class="hist-line" data-pf-id="h2" data-pf-noovl="hi">
+      <span data-pf-id="h2n" data-pf-noovl="h2" data-pf-long="Scanned at the regional hub in Utrecht">Scanned at Utrecht hub</span>
+      <span data-pf-id="h2d" data-pf-noovl="h2" data-pf-long="13 May 2025, 22:47">13 May, 22:47</span>
+    </div>
+    <div class="hist-line" data-pf-id="h3" data-pf-noovl="hi">
+      <span data-pf-id="h3n" data-pf-noovl="h3" data-pf-long="Shipping label generated and paid">Label created</span>
+      <span data-pf-id="h3d" data-pf-noovl="h3" data-pf-long="12 May 2025, 09:14">12 May, 09:14</span>
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

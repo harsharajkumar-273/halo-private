@@ -1,0 +1,40 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s0 .cl { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.pf-s0 .rooms { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.pf-s0 .rooms li { overflow-wrap: anywhere; min-width: 0; }
+.pf-s0 .conv { min-width: 0; }
+.pf-s0 .conv p { overflow-wrap: anywhere; }
+.pf-s0 .conv input { width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+@media (min-width: 720px) {
+  .pf-s0 .cl { flex-direction: row; }
+  .pf-s0 .rooms { flex: 0 0 200px; flex-direction: column; }
+  .pf-s0 .conv { flex: 0 0 440px; }
+}
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s1 .pcr { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; max-width: 900px; margin: 0 auto; padding: 16px; }
+.pf-s1 .av { width: 96px; height: 96px; border-radius: 50%; background: #fecaca; }
+.pf-s1 .who { min-width: 0; }
+.pf-s1 .who h2 { margin: 0 0 4px; overflow-wrap: anywhere; }
+.pf-s1 .who p { margin: 0; overflow-wrap: anywhere; }
+@media (min-width: 640px) {
+  .pf-s1 .pcr { display: grid; grid-template-columns: 96px 360px 120px; align-items: center; gap: 16px; }
+}
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .weather { max-width: 420px; margin: 24px auto; padding: 20px; border-radius: 16px; background: linear-gradient(160deg, #60a5fa, #1e3a8a); color: #fff; }
+.pf-s2 .now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
+.pf-s2 .now span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.pf-s2 .temp { font-size: 3rem; font-weight: 700; }
+.pf-s2 .days { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 16px 0 0; padding: 0; }
+.pf-s2 .days li { flex: 1 1 80px; min-width: 0; padding: 8px; border-radius: 8px; background: rgba(255,255,255,.15); text-align: center; overflow-wrap: anywhere; }

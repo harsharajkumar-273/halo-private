@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; background: #f3f4f6; color: #111827; }
+.pf-s0 .page { padding: 24px 16px; display: flex; justify-content: center; }
+.pf-s0 .card { width: 100%; max-width: 520px; background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.pf-s0 .title { margin: 0 0 8px; font-size: 1.5rem; line-height: 1.25; overflow-wrap: anywhere; }
+.pf-s0 .desc { margin: 0 0 20px; line-height: 1.5; color: #4b5563; overflow-wrap: anywhere; }
+.pf-s0 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.pf-s0 .btn { flex: 1 1 140px; min-width: 0; padding: 10px 16px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; font: inherit; overflow-wrap: anywhere; }
+.pf-s0 .btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #0f172a; }
+.pf-s1 .pricing { max-width: 1100px; margin: 0 auto; padding: 32px 16px; }
+.pf-s1 .heading { text-align: center; margin: 0 0 24px; overflow-wrap: anywhere; }
+.pf-s1 .plans { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 720px) {
+  .pf-s1 .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.pf-s1 .plan { border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; min-width: 0; }
+.pf-s1 .plan h2 { margin: 0 0 8px; font-size: 1.25rem; overflow-wrap: anywhere; }
+.pf-s1 .price { font-size: 1.75rem; font-weight: 700; margin: 0 0 16px; }
+.pf-s1 .cta { width: 100%; padding: 10px; border: 0; border-radius: 8px; background: #0f172a; color: #fff; font: inherit; overflow-wrap: anywhere; }
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .foot { display: grid; grid-template-columns: 1fr; gap: 20px; padding: 32px 16px; background: #111827; color: #9ca3af; }
+@media (min-width: 700px) { .pf-s2 .foot { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pf-s2 .copy { grid-column: 1 / -1; } }
+.pf-s2 .col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pf-s2 .col h4 { margin: 0 0 4px; color: #f9fafb; overflow-wrap: anywhere; }
+.pf-s2 .col a { color: #9ca3af; text-decoration: none; overflow-wrap: anywhere; }
+.pf-s2 .copy { margin: 0; font-size: .8rem; overflow-wrap: anywhere; }

@@ -1,0 +1,133 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.fb {
+  box-sizing: border-box;
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #fff;
+  color: #111827;
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.fb-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.fb-head h2 {
+  margin: 0;
+  min-width: 0;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+.fb-count {
+  min-width: 0;
+  font-size: 0.8rem;
+  color: #6b7280;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.fb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name price"
+    "meta price";
+  gap: 2px 12px;
+  align-items: center;
+  min-width: 0;
+  padding: 12px 4px;
+  border-bottom: 1px solid #f3f4f6;
+}
+.row:last-child {
+  border-bottom: 0;
+}
+.name {
+  grid-area: name;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.meta {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+  font-size: 0.8rem;
+  color: #6b7280;
+  font-variant-numeric: tabular-nums;
+}
+.meta span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.price {
+  grid-area: price;
+  min-width: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+.actions button {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 8px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  color: #111827;
+  font: inherit;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+.actions button.primary {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+.total {
+  margin-left: auto;
+  min-width: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 720px) {
+  .fb {
+    padding: 20px;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr) 140px 92px;
+    grid-template-areas: "name meta price";
+    gap: 16px;
+    padding: 14px 8px;
+  }
+  .price {
+    text-align: right;
+  }
+  .meta {
+    font-size: 0.82rem;
+  }
+}

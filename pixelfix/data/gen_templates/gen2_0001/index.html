@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="storage" data-pf-id="storage">
+  <header class="storage-head" data-pf-id="hdr">
+    <h2 class="storage-title" data-pf-id="title" data-pf-long="Workspace storage usage and limits">Storage</h2>
+    <p class="storage-sub" data-pf-id="sub" data-pf-long="You are using 6.4 GB of your 10 GB plan">6.4 GB of 10 GB used</p>
+  </header>
+  <div class="storage-body" data-pf-id="body">
+    <div class="meter" data-pf-id="meter" data-pf-noovl="m">
+      <div class="seg seg-docs" data-pf-id="seg1" data-pf-noovl="m"></div>
+      <div class="seg seg-media" data-pf-id="seg2" data-pf-noovl="m"></div>
+      <div class="seg seg-other" data-pf-id="seg3" data-pf-noovl="m"></div>
+    </div>
+    <div class="legend" data-pf-id="legend">
+      <div class="legend-item" data-pf-id="item1" data-pf-noovl="lg">
+        <span class="dot dot-docs"></span>
+        <span class="legend-name" data-pf-long="Documents and spreadsheets">Documents</span>
+        <span class="legend-val">3.8 GB</span>
+      </div>
+      <div class="legend-item" data-pf-id="item2" data-pf-noovl="lg">
+        <span class="dot dot-media"></span>
+        <span class="legend-name" data-pf-long="Photos, video and audio files">Media</span>
+        <span class="legend-val">1.9 GB</span>
+      </div>
+      <div class="legend-item" data-pf-id="item3" data-pf-noovl="lg">
+        <span class="dot dot-other"></span>
+        <span class="legend-name" data-pf-long="Backups and archived projects">Other</span>
+        <span class="legend-val">0.7 GB</span>
+      </div>
+    </div>
+    <div class="breakdown" data-pf-id="breakdown" hidden>
+      <div class="bd-line">
+        <span class="bd-name" data-pf-long="Documents, spreadsheets and presentations">Documents</span>
+        <span class="bd-val">3.8 GB</span>
+      </div>
+      <div class="bd-line">
+        <span class="bd-name" data-pf-long="Photos, video and audio files">Media</span>
+        <span class="bd-val">1.9 GB</span>
+      </div>
+      <div class="bd-line">
+        <span class="bd-name" data-pf-long="Backups and archived projects">Other</span>
+        <span class="bd-val">0.7 GB</span>
+      </div>
+    </div>
+  </div>
+  <footer class="actions" data-pf-id="actions">
+    <button class="btn btn-toggle" type="button" data-pf-id="toggle" data-pf-toggle="breakdown" data-pf-noovl="a" data-pf-long="Show storage breakdown">Details</button>
+    <button class="btn btn-primary" type="button" data-pf-id="upgrade" data-pf-noovl="a" data-pf-long="Upgrade your storage plan">Upgrade plan</button>
+  </footer>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

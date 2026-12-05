@@ -1,0 +1,9 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.cart { max-width: 380px; margin: 24px auto; padding: 20px; border: 1px solid #e5e7eb; border-radius: 12px; }
+.cart h2 { margin: 0 0 12px; font-size: 1.125rem; overflow-wrap: anywhere; }
+.line { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
+.line span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.line span:last-child { flex: 0 0 auto; }
+.total { border-top: 1px solid #e5e7eb; margin-top: 6px; padding-top: 10px; font-weight: 700; }
+.cart button { width: 100%; margin-top: 12px; padding: 12px; border: 0; border-radius: 8px; background: #16a34a; color: #fff; font: inherit; overflow-wrap: anywhere; }

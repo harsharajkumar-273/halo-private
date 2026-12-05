@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s0 .content { padding: 24px 16px; overflow-wrap: anywhere; }
+.pf-s0 .cookies { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 16px; padding: 16px; border-radius: 12px; background: #1f2937; color: #f9fafb; }
+.pf-s0 .cookies p { flex: 1 1 260px; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.pf-s0 .ck_btns { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.pf-s0 .ck_btns button { min-width: 0; padding: 8px 14px; border: 1px solid #6b7280; border-radius: 8px; background: transparent; color: #f9fafb; font: inherit; overflow-wrap: anywhere; }
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s1 .features { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 1080px; margin: 0 auto; padding: 32px 16px; }
+@media (min-width: 760px) { .pf-s1 .features { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pf-s1 .f { min-width: 0; }
+.pf-s1 .icon { width: 40px; height: 40px; border-radius: 10px; background: #c4b5fd; margin-bottom: 12px; }
+.pf-s1 .f h3 { margin: 0 0 6px; overflow-wrap: anywhere; }
+.pf-s1 .f p { margin: 0; color: #4b5563; overflow-wrap: anywhere; }
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .profile { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 24px 16px; max-width: 960px; margin: 0 auto; }
+.pf-s2 .pic { flex: 0 0 72px; height: 72px; border-radius: 50%; background: #86efac; }
+.pf-s2 .who { flex: 1 1 220px; min-width: 0; }
+.pf-s2 .who h1 { margin: 0; font-size: 1.5rem; overflow-wrap: anywhere; }
+.pf-s2 .who p { margin: 4px 0 0; color: #6b7280; overflow-wrap: anywhere; }
+.pf-s2 .pbtns { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.pf-s2 .pbtns button { min-width: 0; padding: 8px 16px; border: 1px solid #d1d5db; border-radius: 999px; background: #fff; font: inherit; overflow-wrap: anywhere; }

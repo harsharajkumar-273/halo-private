@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="onb" data-pf-id="onb">
+  <div class="intro" data-pf-id="intro" data-pf-noovl="split">
+    <p class="eyebrow" data-pf-id="eyebrow">Getting started</p>
+    <h1 class="title" data-pf-id="title" data-pf-long="Set up your workspace in three short steps">Set up your workspace</h1>
+    <p class="lede" data-pf-id="lede" data-pf-long="Finish each step to unlock the full dashboard. Your progress saves automatically, so you can come back at any time.">Finish each step to unlock the dashboard.</p>
+    <button class="toggle" type="button" data-pf-id="toggle" data-pf-toggle="details">Show details</button>
+  </div>
+  <div class="steps" data-pf-id="steps" data-pf-noovl="split">
+    <ul class="list">
+      <li class="row" data-pf-id="r1" data-pf-noovl="rows">
+        <span class="mark done" aria-hidden="true"></span>
+        <span class="name" data-pf-id="n1" data-pf-noovl="r1" data-pf-long="Invite your teammates and assign their roles">Invite your team</span>
+        <span class="date" data-pf-id="d1" data-pf-noovl="r1">Jan 12</span>
+      </li>
+      <li class="row" data-pf-id="r2" data-pf-noovl="rows">
+        <span class="mark done" aria-hidden="true"></span>
+        <span class="name" data-pf-id="n2" data-pf-noovl="r2" data-pf-long="Connect your calendar so meetings appear automatically">Connect calendar</span>
+        <span class="date" data-pf-id="d2" data-pf-noovl="r2">Jan 15</span>
+      </li>
+      <li class="row" data-pf-id="r3" data-pf-noovl="rows">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="name" data-pf-id="n3" data-pf-noovl="r3" data-pf-long="Publish your first shared page and invite reviewers">Publish first page</span>
+        <span class="date" data-pf-id="d3" data-pf-noovl="r3">Jan 19</span>
+      </li>
+    </ul>
+    <div class="details" data-pf-id="details" hidden>
+      <p data-pf-id="dtext" data-pf-long="Owner: Priya Raman. Steps unlock on Jan 12, Jan 15 and Jan 19; reminders go out the day before each one.">Owner: Priya Raman · Due Jan 19</p>
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

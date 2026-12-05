@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<article class="row" data-pf-id="s0_row">
+  <div class="thumb" data-pf-id="s0_thumb" data-pf-noovl="s0_r"></div>
+  <div class="txt" data-pf-id="s0_txt" data-pf-noovl="s0_r">
+    <h3 data-pf-id="s0_rt" data-pf-long="A field guide to debugging flaky end-to-end tests in CI">Debugging flaky tests</h3>
+    <p data-pf-id="s0_rd" data-pf-long="Timeouts, shared state and clock skew cause most of them. Here is how we found and fixed forty in two weeks.">Most are timeouts.</p>
+  </div>
+</article>
+</section>
+<section class="pf-s1">
+<div class="shell" data-pf-id="s1_shell">
+  <aside class="side" data-pf-id="s1_side" data-pf-noovl="s1_s">
+    <strong data-pf-id="s1_brand">Acme</strong>
+    <a data-pf-id="s1_nav1" data-pf-long="Overview of every workspace">Overview</a>
+    <a data-pf-id="s1_nav2" data-pf-long="Billing and invoices">Billing</a>
+    <a data-pf-id="s1_nav3">Team</a>
+  </aside>
+  <main class="main" data-pf-id="s1_main" data-pf-noovl="s1_s">
+    <h1 data-pf-id="s1_title" data-pf-long="Workspace overview for the last thirty days">Overview</h1>
+    <p data-pf-id="s1_lede" data-pf-long="Requests, errors and spend across every project in this workspace, refreshed every five minutes.">Usage this month.</p>
+  </main>
+</div>
+</section>
+<section class="pf-s2">
+<div class="app" data-pf-id="s2_app">
+  <aside class="side" data-pf-id="s2_side" data-pf-noovl="s2_a">
+    <a data-pf-id="s2_nav_home" data-pf-long="Home and recent activity">Home</a>
+    <a data-pf-id="s2_nav_projects" data-pf-long="All projects you belong to">Projects</a>
+    <a data-pf-id="s2_nav_settings">Settings</a>
+  </aside>
+  <main class="content" data-pf-id="s2_content" data-pf-noovl="s2_a">
+    <h1 data-pf-id="s2_page_title" data-pf-long="Quarterly planning workspace for the platform team">Projects</h1>
+    <p data-pf-id="s2_page_text" data-pf-long="Everything your team is working on this quarter, grouped by milestone, with owners and due dates visible at a glance.">Everything your team is working on.</p>
+  </main>
+</div>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

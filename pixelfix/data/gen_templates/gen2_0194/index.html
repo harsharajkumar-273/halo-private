@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="billing" data-pf-id="billing">
+  <header class="b-head" data-pf-id="bhead">
+    <div class="b-title">
+      <h2 data-pf-id="bh2">Billing history</h2>
+      <p data-pf-id="bdesc" data-pf-long="Every invoice and receipt for this workspace, newest first. Statements are generated on the first day of each month.">Invoices and receipts, newest first.</p>
+    </div>
+    <div class="b-period" data-pf-id="bperiod" data-pf-long="Showing January 2024 – December 2024">2024</div>
+  </header>
+
+  <div class="b-list" data-pf-id="blist">
+    <div class="b-row b-row--head" data-pf-id="browh" data-pf-noovl="rows">
+      <span>Date</span>
+      <span>Description</span>
+      <span class="c-amt">Amount</span>
+      <span>Status</span>
+      <span></span>
+    </div>
+    <div class="b-row" data-pf-id="r1" data-pf-noovl="rows">
+      <span class="c-date">12 Dec 2024</span>
+      <span class="c-desc" data-pf-id="r1desc" data-pf-long="Pro plan — monthly subscription with extra workspace seats">Pro plan — monthly</span>
+      <span class="c-amt" data-pf-id="r1amt">$240.00</span>
+      <span class="c-status"><span class="badge badge--paid">Paid</span></span>
+      <span class="c-act"><a href="#">Invoice</a></span>
+    </div>
+    <div class="b-row" data-pf-id="r2" data-pf-noovl="rows">
+      <span class="c-date">12 Nov 2024</span>
+      <span class="c-desc" data-pf-id="r2desc" data-pf-long="Pro plan — monthly subscription with extra workspace seats">Pro plan — monthly</span>
+      <span class="c-amt" data-pf-id="r2amt">$240.00</span>
+      <span class="c-status"><span class="badge badge--paid">Paid</span></span>
+      <span class="c-act"><a href="#">Invoice</a></span>
+    </div>
+    <div class="b-row" data-pf-id="r3" data-pf-noovl="rows">
+      <span class="c-date">12 Oct 2024</span>
+      <span class="c-desc" data-pf-id="r3desc" data-pf-long="Pro plan — monthly subscription plus one-time storage add-on">Pro plan — monthly</span>
+      <span class="c-amt" data-pf-id="r3amt">$265.00</span>
+      <span class="c-status"><span class="badge badge--due">Due</span></span>
+      <span class="c-act"><a href="#">Invoice</a></span>
+    </div>
+  </div>
+
+  <footer class="b-foot" data-pf-id="bfoot">
+    <span class="hint" data-pf-noovl="foot">Invoices are kept for 7 years.</span>
+    <div class="b-actions" data-pf-noovl="foot">
+      <button type="button" class="btn" data-pf-id="bexport" data-pf-noovl="fbtns">Export CSV</button>
+      <button type="button" class="btn btn--primary" data-pf-id="bmanage" data-pf-noovl="fbtns">Payment methods</button>
+    </div>
+  </footer>
+</section>
+</body>
+</html>

@@ -1,0 +1,132 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.trk {
+  box-sizing: border-box;
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #0f172a;
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.trk *,
+.trk *::before,
+.trk *::after {
+  box-sizing: border-box;
+}
+.trk-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eef2f7;
+}
+.trk-title {
+  margin: 0;
+  min-width: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.trk-num {
+  min-width: 0;
+  color: #64748b;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+.trk-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 18px 20px;
+  padding: 18px 0;
+}
+.step {
+  display: flex;
+  flex: 1 1 140px;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding-left: 12px;
+  border-left: 2px solid #e2e8f0;
+}
+.step-now {
+  border-left-color: #16a34a;
+}
+.step-name {
+  min-width: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.step-now .step-name {
+  color: #15803d;
+}
+.step-date {
+  min-width: 0;
+  color: #64748b;
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+.trk-btn {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  margin: 0 0 4px;
+  padding: 10px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #0f172a;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.trk-hist {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #eef2f7;
+}
+.hist-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 14px;
+  padding: 7px 0;
+}
+.hist-line span:first-child {
+  flex: 1 1 160px;
+  min-width: 0;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+.hist-line span:last-child {
+  flex: 0 0 auto;
+  min-width: 0;
+  color: #64748b;
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  .trk {
+    margin: 16px auto;
+    padding: 16px;
+  }
+  .trk-row {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .step {
+    flex: 1 1 auto;
+  }
+  .trk-btn {
+    max-width: none;
+  }
+}

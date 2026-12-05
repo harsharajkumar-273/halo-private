@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<div class="layout" data-pf-id="s0_layout">
+  <article class="post" data-pf-id="s0_post" data-pf-noovl="s0_l">
+    <h1 data-pf-id="s0_ph" data-pf-long="Why we rewrote our ingestion pipeline in a single quarter">Rewriting ingestion</h1>
+    <p data-pf-id="s0_pp" data-pf-long="The old pipeline buffered every event in memory before flushing, which meant a single slow consumer could stall the whole fleet for minutes at a time.">The old pipeline buffered too much.</p>
+  </article>
+  <aside class="aside" data-pf-id="s0_aside" data-pf-noovl="s0_l">
+    <h2 data-pf-id="s0_ah">Related</h2>
+    <a data-pf-id="s0_al1" data-pf-long="Backpressure in streaming systems, explained">Backpressure</a>
+    <a data-pf-id="s0_al2">Batching</a>
+  </aside>
+</div>
+</section>
+<section class="pf-s1">
+<section class="faq">
+  <h1 data-pf-id="s1_faq_title" data-pf-long="Frequently asked questions about billing and accounts">FAQ</h1>
+  <div class="item">
+    <button class="q" data-pf-id="s1_q1" data-pf-toggle="s1_a1" data-pf-long="Can I change my plan in the middle of a billing cycle?">Can I change plans?</button>
+    <div class="a" id="a1" data-pf-id="s1_a1" hidden data-pf-long="Yes. Upgrades take effect immediately and are prorated; downgrades take effect at the start of your next billing cycle, and any unused credit carries over.">Yes, at any time. Changes are prorated.</div>
+  </div>
+  <div class="item">
+    <button class="q" data-pf-id="s1_q2" data-pf-toggle="s1_a2" data-pf-long="How do I export all of my data before cancelling?">How do I export data?</button>
+    <div class="a" id="a2" data-pf-id="s1_a2" hidden data-pf-long="Open Settings, choose Export, and pick CSV or JSON. Large workspaces are exported in the background and we email you a download link when it is ready.">Settings, then Export.</div>
+  </div>
+</section>
+</section>
+<section class="pf-s2">
+<section class="board" data-pf-id="s2_board">
+  <div class="col" data-pf-id="s2_todo" data-pf-noovl="s2_c"><h3 data-pf-id="s2_todo_h">To do</h3><div class="card" data-pf-id="s2_k1" data-pf-long="Migrate the session store from Redis 6 to Redis 7 with zero downtime">Migrate session store</div></div>
+  <div class="col" data-pf-id="s2_doing" data-pf-noovl="s2_c"><h3 data-pf-id="s2_doing_h" data-pf-long="In progress this sprint">Doing</h3><div class="card" data-pf-id="s2_k2" data-pf-long="Add per-tenant rate limits to the public ingestion API">Tenant rate limits</div></div>
+  <div class="col" data-pf-id="s2_done" data-pf-noovl="s2_c"><h3 data-pf-id="s2_done_h">Done</h3><div class="card" data-pf-id="s2_k3">Fix flaky e2e test</div></div>
+</section>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

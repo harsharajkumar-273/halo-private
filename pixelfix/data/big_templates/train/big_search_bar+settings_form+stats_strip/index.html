@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<header class="top">
+  <form class="search" data-pf-id="s0_search" onsubmit="return false">
+    <input class="q" data-pf-id="s0_query" data-pf-noovl="s0_s" placeholder="Search">
+    <select data-pf-id="s0_scope" data-pf-noovl="s0_s"><option>All</option><option>Docs</option></select>
+    <button data-pf-id="s0_go" data-pf-noovl="s0_s" data-pf-long="Search the documentation">Search</button>
+  </form>
+  <p class="hint" data-pf-id="s0_hint" data-pf-long="Tip: use quotes for exact phrases, a minus sign to exclude words, and site: to limit results to one section.">Tip: use quotes for exact phrases.</p>
+</header>
+</section>
+<section class="pf-s1">
+<form class="settings" data-pf-id="s1_settings" onsubmit="return false">
+  <div class="setting" data-pf-id="s1_row1" data-pf-noovl="s1_r"><span data-pf-id="s1_row1l" data-pf-noovl="s1_r1" data-pf-long="Email me a weekly summary of incidents and response times">Weekly summary</span><input type="checkbox" data-pf-id="s1_row1c" data-pf-noovl="s1_r1" checked></div>
+  <div class="setting" data-pf-id="s1_row2" data-pf-noovl="s1_r"><span data-pf-id="s1_row2l" data-pf-noovl="s1_r2" data-pf-long="Send push notifications for high-severity alerts outside working hours">Night alerts</span><input type="checkbox" data-pf-id="s1_row2c" data-pf-noovl="s1_r2"></div>
+  <div class="setting" data-pf-id="s1_row3" data-pf-noovl="s1_r"><span data-pf-id="s1_row3l" data-pf-noovl="s1_r3" data-pf-long="Show experimental features before they are generally available">Beta features</span><input type="checkbox" data-pf-id="s1_row3c" data-pf-noovl="s1_r3"></div>
+  <button data-pf-id="s1_save" data-pf-noovl="s1_r" data-pf-long="Save notification preferences">Save</button>
+</form>
+</section>
+<section class="pf-s2">
+<section class="strip" data-pf-id="s2_strip">
+  <div class="st" data-pf-id="s2_s1" data-pf-noovl="s2_s"><b data-pf-id="s2_s1v">99.99%</b><span data-pf-id="s2_s1l" data-pf-long="Uptime over the trailing twelve months">Uptime</span></div>
+  <div class="st" data-pf-id="s2_s2" data-pf-noovl="s2_s"><b data-pf-id="s2_s2v">42ms</b><span data-pf-id="s2_s2l">p50</span></div>
+  <div class="st" data-pf-id="s2_s3" data-pf-noovl="s2_s"><b data-pf-id="s2_s3v">1.2B</b><span data-pf-id="s2_s3l" data-pf-long="Events processed every day">Events/day</span></div>
+  <div class="st" data-pf-id="s2_s4" data-pf-noovl="s2_s"><b data-pf-id="s2_s4v">180</b><span data-pf-id="s2_s4l">Regions</span></div>
+</section>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

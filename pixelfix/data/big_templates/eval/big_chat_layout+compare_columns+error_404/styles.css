@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s0 .cl { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.pf-s0 .rooms { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.pf-s0 .rooms li { overflow-wrap: anywhere; min-width: 0; }
+.pf-s0 .conv { min-width: 0; }
+.pf-s0 .conv p { overflow-wrap: anywhere; }
+.pf-s0 .conv input { width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+@media (min-width: 720px) {
+  .pf-s0 .cl { flex-direction: row; }
+  .pf-s0 .rooms { flex: 0 0 200px; flex-direction: column; }
+  .pf-s0 .conv { flex: 0 0 440px; }
+}
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s1 .cmp { display: flex; flex-wrap: nowrap; gap: 16px; justify-content: center; padding: 24px 16px; }
+.pf-s1 .col { flex: 0 0 180px; min-width: 0; padding: 12px; border: 1px solid #e5e7eb; border-radius: 10px; }
+.pf-s1 .col h3 { margin: 0 0 6px; overflow-wrap: anywhere; }
+.pf-s1 .col p { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .pf-s1 .cmp { flex-direction: column; }
+  .pf-s1 .col { flex-basis: auto; }
+}
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .err { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 64px 16px; text-align: center; }
+.pf-s2 .code { margin: 0; font-size: 4rem; font-weight: 800; color: #e11d48; }
+.pf-s2 .err h1 { margin: 0; max-width: 560px; overflow-wrap: anywhere; }
+.pf-s2 .eb { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
+.pf-s2 .eb a { max-width: 100%; padding: 10px 16px; border-radius: 8px; border: 1px solid #fda4af; overflow-wrap: anywhere; }

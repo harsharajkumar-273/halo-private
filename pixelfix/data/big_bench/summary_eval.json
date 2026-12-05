@@ -1,0 +1,10 @@
+{
+  "eval": {
+    "tasks": 128,
+    "templates": 16,
+    "by_k": {
+      "multi3": 64,
+      "multi4": 64
+    }
+  }
+}

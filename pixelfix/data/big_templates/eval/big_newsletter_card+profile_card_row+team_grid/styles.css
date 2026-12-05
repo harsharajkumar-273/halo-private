@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; background: #f3f4f6; color: #111827; }
+.pf-s0 .page { padding: 24px 16px; display: flex; justify-content: center; }
+.pf-s0 .card { width: 100%; max-width: 520px; background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.pf-s0 .title { margin: 0 0 8px; font-size: 1.5rem; line-height: 1.25; overflow-wrap: anywhere; }
+.pf-s0 .desc { margin: 0 0 20px; line-height: 1.5; color: #4b5563; overflow-wrap: anywhere; }
+.pf-s0 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.pf-s0 .btn { flex: 1 1 140px; min-width: 0; padding: 10px 16px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; font: inherit; overflow-wrap: anywhere; }
+.pf-s0 .btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s1 .pcr { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; max-width: 900px; margin: 0 auto; padding: 16px; }
+.pf-s1 .av { width: 96px; height: 96px; border-radius: 50%; background: #fecaca; }
+.pf-s1 .who { min-width: 0; }
+.pf-s1 .who h2 { margin: 0 0 4px; overflow-wrap: anywhere; }
+.pf-s1 .who p { margin: 0; overflow-wrap: anywhere; }
+@media (min-width: 640px) {
+  .pf-s1 .pcr { display: grid; grid-template-columns: 96px 360px 120px; align-items: center; gap: 16px; }
+}
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .team { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
+.pf-s2 .m { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; min-width: 0; }
+.pf-s2 .face { width: 80px; height: 80px; border-radius: 50%; background: #fbcfe8; }
+.pf-s2 .m strong, .pf-s2 .m span { max-width: 100%; overflow-wrap: anywhere; }
+.pf-s2 .m span { color: #6b7280; font-size: .875rem; }

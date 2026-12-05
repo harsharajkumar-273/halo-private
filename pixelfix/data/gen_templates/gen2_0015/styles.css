@@ -1,0 +1,133 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.rev {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 640px;
+  margin: 24px auto;
+  padding: 18px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px 20px;
+  background: #ffffff;
+  border: 1px solid #e6e8ee;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  color: #1f2430;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.rev-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.rev-av {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8edff;
+  color: #3b5bdb;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.rev-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rev-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.rev-date {
+  color: #6b7280;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.rev-body {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.rev-stars {
+  color: #f59e0b;
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  overflow-wrap: anywhere;
+}
+
+.rev-title {
+  margin: 4px 0 6px;
+  font-size: 1rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.rev-text {
+  margin: 0;
+  color: #4a5163;
+  overflow-wrap: anywhere;
+}
+
+.rev-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.rev-btn {
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 14px;
+  border: 1px solid #d7dbe6;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1f2430;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.rev-btn:hover {
+  background: #f4f6fb;
+}
+
+.rev-count {
+  color: #6b7280;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .rev {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
+
+  .rev-body {
+    flex: 1 1 auto;
+  }
+
+  .rev-actions {
+    justify-content: flex-start;
+  }
+}

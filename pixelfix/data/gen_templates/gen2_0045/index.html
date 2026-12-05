@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="tip" data-pf-id="tip">
+  <header class="thead">
+    <h2 class="ttl" data-pf-id="tiph" data-pf-long="Tip calculator for splitting the bill evenly">Tip calculator</h2>
+    <p class="sub" data-pf-id="tipsub" data-pf-long="Enter the bill, choose a tip and split it between everyone">Split it fairly</p>
+  </header>
+
+  <div class="form">
+    <div class="field" data-pf-id="billf" data-pf-noovl="f">
+      <label class="flabel" for="bill" data-pf-id="billl" data-pf-long="Bill amount before the tip is added">Bill amount</label>
+      <div class="inputwrap">
+        <span class="cur" aria-hidden="true">$</span>
+        <input class="input" id="bill" data-pf-id="bill" type="text" inputmode="decimal" value="84.50" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="field" data-pf-id="tipf" data-pf-noovl="f">
+      <span class="flabel">Tip</span>
+      <div class="chips" data-pf-id="chips">
+        <button type="button" class="chip" data-pf-noovl="c">10%</button>
+        <button type="button" class="chip is-on" data-pf-id="chip15" data-pf-noovl="c">15%</button>
+        <button type="button" class="chip" data-pf-noovl="c">20%</button>
+        <button type="button" class="chip" data-pf-noovl="c">Custom</button>
+      </div>
+    </div>
+
+    <div class="field" data-pf-id="splitf" data-pf-noovl="f">
+      <span class="flabel">Split between</span>
+      <div class="chips" data-pf-id="people">
+        <button type="button" class="chip" data-pf-noovl="p">1</button>
+        <button type="button" class="chip is-on" data-pf-noovl="p">2</button>
+        <button type="button" class="chip" data-pf-noovl="p">3</button>
+        <button type="button" class="chip" data-pf-noovl="p">4</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="res" data-pf-id="res" data-pf-noovl="r">
+    <div class="rline" data-pf-id="r1" data-pf-noovl="rl"><span>Tip</span><span>$12.68</span></div>
+    <div class="rline" data-pf-id="r2" data-pf-noovl="rl"><span>Total</span><span>$97.18</span></div>
+    <div class="rline big" data-pf-id="r3" data-pf-noovl="rl">
+      <span>Each pays</span><span data-pf-id="eachv" data-pf-long="$48.59">$48.59</span>
+    </div>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s0 .cart { max-width: 380px; margin: 24px auto; padding: 20px; border: 1px solid #e5e7eb; border-radius: 12px; }
+.pf-s0 .cart h2 { margin: 0 0 12px; font-size: 1.125rem; overflow-wrap: anywhere; }
+.pf-s0 .line { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
+.pf-s0 .line span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.pf-s0 .line span:last-child { flex: 0 0 auto; }
+.pf-s0 .total { border-top: 1px solid #e5e7eb; margin-top: 6px; padding-top: 10px; font-weight: 700; }
+.pf-s0 .cart button { width: 100%; margin-top: 12px; padding: 12px; border: 0; border-radius: 8px; background: #16a34a; color: #fff; font: inherit; overflow-wrap: anywhere; }
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s1 .mb { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 16px; }
+.pf-s1 .tile { min-width: 0; padding: 12px; border-radius: 10px; background: #f1f5f9; display: flex; flex-direction: column; }
+.pf-s1 .tile span { color: #64748b; overflow-wrap: anywhere; }
+.pf-s1 .tile b { font-size: 1.5rem; }
+@media (min-width: 880px) { .pf-s1 .mb { grid-template-columns: repeat(4, 190px); justify-content: center; } }
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .track { display: flex; flex-wrap: nowrap; gap: 12px; max-width: 760px; margin: 24px auto; padding: 0 16px; list-style: none; }
+.pf-s2 .track li { flex: 0 0 140px; min-width: 0; padding: 10px; border-top: 4px solid #22c55e; display: flex; flex-direction: column; }
+.pf-s2 .track b { overflow-wrap: anywhere; }
+.pf-s2 .track span { color: #6b7280; }
+@media (max-width: 660px) {
+  .pf-s2 .track { flex-direction: column; }
+  .pf-s2 .track li { flex-basis: auto; }
+}

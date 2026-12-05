@@ -1,0 +1,11 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.shop { padding: 24px 16px; }
+.product { display: flex; flex-direction: column; gap: 16px; max-width: 720px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }
+@media (min-width: 640px) { .product { flex-direction: row; } }
+.thumb { flex: 0 0 160px; height: 160px; border-radius: 8px; background: linear-gradient(135deg, #fde68a, #f59e0b); }
+.info { flex: 1 1 auto; min-width: 0; }
+.info h2 { margin: 0 0 4px; font-size: 1.25rem; overflow-wrap: anywhere; }
+.price { margin: 0 0 8px; font-weight: 700; }
+.info p { overflow-wrap: anywhere; }
+.info button { padding: 10px 16px; border: 0; border-radius: 8px; background: #111827; color: #fff; font: inherit; overflow-wrap: anywhere; max-width: 100%; }

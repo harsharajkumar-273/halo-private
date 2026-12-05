@@ -1,0 +1,28 @@
+/* Source: https://github.com/mdn/css-examples/blob/65b08d2236b304d50d28a807a48c35f6889d902d/learn/rwd/float-based-rwd.html (CC0-1.0); converted for PixelFix */
+body {
+        font:
+          1.2em Helvetica,
+          Arial,
+          sans-serif;
+        margin: 20px;
+        padding: 0;
+        background-color: #eee;
+      }
+      .wrapper {
+        max-width: 960px;
+        margin: 2em auto;
+      }
+      .col1,
+      .col2 {
+        background-color: #fff;
+      }
+      @media screen and (min-width: 600px) {
+        .col1 {
+          width: 31.24999999%;
+          float: left;
+        }
+        .col2 {
+          width: 64.58333331%;
+          float: right;
+        }
+      }

@@ -1,0 +1,137 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.share {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  gap: 24px;
+  align-items: start;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #111827;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.share,
+.share-main,
+.share-stats,
+.targets,
+.stat,
+.chip {
+  box-sizing: border-box;
+}
+
+.share-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  margin: 0;
+  color: #6b7280;
+  overflow-wrap: anywhere;
+}
+
+.targets {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
+  gap: 8px;
+}
+
+.targets li {
+  display: flex;
+  min-width: 0;
+}
+
+.chip {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #111827;
+  font: inherit;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: #f3f4f6;
+}
+
+.share-stats {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #f9fafb;
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.stat-label {
+  min-width: 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.val {
+  flex: 0 0 auto;
+  min-width: 0;
+  font-weight: 600;
+  color: #111827;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.stat.total {
+  margin-top: 2px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.stat.total .stat-label {
+  color: #111827;
+  font-weight: 600;
+}
+
+.stat.total .val {
+  color: #15803d;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 720px) {
+  .share {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px;
+  }
+}

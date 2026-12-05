@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell" data-pf-id="shell">
+  <aside class="side" data-pf-id="side" data-pf-noovl="s">
+    <p class="side-title" data-pf-long="Mailbox folders">Folders</p>
+    <nav class="folders">
+      <span data-pf-noovl="fd" data-pf-long="Inbox — 12 unread messages">Inbox</span>
+      <span data-pf-noovl="fd" data-pf-long="Drafts — 3 saved messages">Drafts</span>
+      <span data-pf-noovl="fd" data-pf-long="Sent messages">Sent</span>
+      <span data-pf-noovl="fd" data-pf-long="Archive of older conversations">Archive</span>
+    </nav>
+  </aside>
+
+  <main class="main" data-pf-id="main" data-pf-noovl="s">
+    <h1 data-pf-id="ttl" data-pf-long="Compose a new message">New message</h1>
+
+    <label class="row">
+      <span data-pf-noovl="r1" data-pf-long="Recipients">To</span>
+      <input data-pf-id="to" data-pf-noovl="r1" type="text" placeholder="name@example.com">
+    </label>
+
+    <label class="row">
+      <span data-pf-noovl="r2" data-pf-long="Subject line">Subject</span>
+      <input data-pf-id="subj" data-pf-noovl="r2" type="text" placeholder="Subject">
+    </label>
+
+    <button type="button" class="more" data-pf-id="more" data-pf-toggle="cc" data-pf-long="Add a Cc or Bcc recipient">Add Cc / Bcc</button>
+
+    <div class="extra" data-pf-id="cc" hidden>
+      <label class="row">
+        <span data-pf-noovl="r3" data-pf-long="Carbon copy">Cc</span>
+        <input data-pf-id="ccin" data-pf-noovl="r3" type="text" placeholder="name@example.com">
+      </label>
+    </div>
+
+    <textarea data-pf-id="body" rows="7" placeholder="Write your message…"></textarea>
+
+    <div class="actions" data-pf-id="acts" data-pf-noovl="a">
+      <button type="button" class="send" data-pf-id="send" data-pf-noovl="a" data-pf-long="Send this message now">Send</button>
+      <button type="button" class="draft" data-pf-id="draft" data-pf-noovl="a" data-pf-long="Save this message as a draft">Save draft</button>
+    </div>
+  </main>
+</div>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

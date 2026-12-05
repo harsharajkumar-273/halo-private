@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<section class="faq">
+  <h1 data-pf-id="s0_faq_title" data-pf-long="Frequently asked questions about billing and accounts">FAQ</h1>
+  <div class="item">
+    <button class="q" data-pf-id="s0_q1" data-pf-toggle="s0_a1" data-pf-long="Can I change my plan in the middle of a billing cycle?">Can I change plans?</button>
+    <div class="a" id="a1" data-pf-id="s0_a1" hidden data-pf-long="Yes. Upgrades take effect immediately and are prorated; downgrades take effect at the start of your next billing cycle, and any unused credit carries over.">Yes, at any time. Changes are prorated.</div>
+  </div>
+  <div class="item">
+    <button class="q" data-pf-id="s0_q2" data-pf-toggle="s0_a2" data-pf-long="How do I export all of my data before cancelling?">How do I export data?</button>
+    <div class="a" id="a2" data-pf-id="s0_a2" hidden data-pf-long="Open Settings, choose Export, and pick CSV or JSON. Large workspaces are exported in the background and we email you a download link when it is ready.">Settings, then Export.</div>
+  </div>
+</section>
+</section>
+<section class="pf-s1">
+<header class="profile" data-pf-id="s1_profile">
+  <div class="pic" data-pf-id="s1_pic" data-pf-noovl="s1_p"></div>
+  <div class="who" data-pf-id="s1_who" data-pf-noovl="s1_p">
+    <h1 data-pf-id="s1_pname" data-pf-long="Dr. Oluwaseun Adebayo-Fitzgerald">Seun Adebayo</h1>
+    <p data-pf-id="s1_role" data-pf-long="Principal Engineer, Distributed Storage and Replication">Principal Engineer</p>
+  </div>
+  <div class="pbtns" data-pf-id="s1_pbtns" data-pf-noovl="s1_p">
+    <button data-pf-id="s1_follow" data-pf-noovl="s1_b">Follow</button>
+    <button data-pf-id="s1_message" data-pf-noovl="s1_b" data-pf-long="Send a direct message">Message</button>
+  </div>
+</header>
+</section>
+<section class="pf-s2">
+<div class="set" data-pf-id="s2_set">
+  <nav class="snav" data-pf-id="s2_snav" data-pf-noovl="s2_s"><a data-pf-id="s2_n1">Profile</a><a data-pf-id="s2_n2">Security</a><a data-pf-id="s2_n3" data-pf-long="Notification preferences">Alerts</a></nav>
+  <section class="panel" data-pf-id="s2_panel" data-pf-noovl="s2_s">
+    <h2 data-pf-id="s2_ph" data-pf-long="Two-factor authentication and recovery codes">Security</h2>
+    <p data-pf-id="s2_pp" data-pf-long="Store your recovery codes somewhere safe. Each code works once and lets you sign in if you lose your device.">Keep codes safe.</p>
+    <button data-pf-id="s2_more" data-pf-toggle="s2_adv" type="button">Advanced</button>
+    <div data-pf-id="s2_adv" hidden><p data-pf-id="s2_advp" data-pf-long="Revoke every active session on every device, including this one.">Sign out everywhere.</p></div>
+  </section>
+</div>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

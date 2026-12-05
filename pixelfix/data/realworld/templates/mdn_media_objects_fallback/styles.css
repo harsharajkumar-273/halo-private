@@ -1,0 +1,69 @@
+/* Source: https://github.com/mdn/css-examples/blob/65b08d2236b304d50d28a807a48c35f6889d902d/css-cookbook/media-objects-fallback--download.html (CC0-1.0); converted for PixelFix */
+body {
+        background-color: #fff;
+        color: #333;
+        font:
+          1.2em / 1.5 Helvetica Neue,
+          Helvetica,
+          Arial,
+          sans-serif;
+        padding: 0;
+        margin: 0;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      p {
+        margin: 0 0 1em 0;
+      }
+      @media (min-width: 500px) {
+        /* clearfix*/
+        .media:after {
+          content: "";
+          display: table;
+          clear: both;
+        }
+        .media {
+          display: grid;
+          grid-template-columns: fit-content(200px) 1fr;
+          grid-template-rows: 1fr auto;
+          grid-template-areas:
+            "image content"
+            "image footer";
+          grid-gap: 20px;
+          margin-bottom: 4em;
+        }
+        .media-flip {
+          grid-template-columns: 1fr fit-content(200px);
+          grid-template-areas:
+            "content image"
+            "footer image";
+        }
+        .img {
+          float: left;
+          margin-right: 20px;
+          max-width: 200px;
+          grid-area: image;
+        }
+        .media-flip .img {
+          float: right;
+          margin: 0 0 0 20px;
+        }
+        .content {
+          grid-area: content;
+        }
+        .footer {
+          grid-area: footer;
+        }
+        @supports (display: grid) {
+          .media:after {
+            content: none;
+          }
+          .img,
+          .media-flip .img {
+            max-width: 100%;
+            margin: 0;
+          }
+        }
+      }

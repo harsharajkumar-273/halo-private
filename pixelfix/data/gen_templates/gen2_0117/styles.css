@@ -1,0 +1,139 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.status {
+  box-sizing: border-box;
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 20px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #17212b;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.shead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  min-width: 0;
+}
+
+.stitle {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.sbtn {
+  box-sizing: border-box;
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 7px 14px;
+  border: 1px solid #cdd6e0;
+  border-radius: 999px;
+  background: #f2f5f9;
+  color: #1f2a37;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.sbtn:hover {
+  background: #e6ecf3;
+}
+
+.sdetails {
+  box-sizing: border-box;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid #dbe3ec;
+  border-radius: 10px;
+  background: #f7f9fc;
+}
+
+.sdetails p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #4a5765;
+  overflow-wrap: anywhere;
+}
+
+.slist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.scard {
+  box-sizing: border-box;
+  flex: 1 1 240px;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 12px 14px;
+  border: 1px solid #e1e7ee;
+  border-radius: 10px;
+  background: #fbfcfe;
+}
+
+.sname {
+  flex: 1 1 130px;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.sstate {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.sstate::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sstate.ok {
+  color: #0f7b4f;
+  background: #e3f5eb;
+}
+
+.sstate.warn {
+  color: #8a5a00;
+  background: #fdf0d5;
+}
+
+.sdate {
+  flex: 1 1 100%;
+  min-width: 0;
+  font-size: 0.78rem;
+  color: #6b7784;
+  overflow-wrap: anywhere;
+}

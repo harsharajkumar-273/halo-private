@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<div class="mail" data-pf-id="s0_mail">
+  <nav class="folders" data-pf-id="s0_folders" data-pf-noovl="s0_m"><a data-pf-id="s0_inbox">Inbox</a><a data-pf-id="s0_sent">Sent</a></nav>
+  <ul class="list" data-pf-id="s0_list" data-pf-noovl="s0_m">
+    <li data-pf-id="s0_m1" data-pf-long="Quarterly planning: please review the draft roadmap before Thursday">Quarterly planning</li>
+    <li data-pf-id="s0_m2">Lunch?</li>
+  </ul>
+  <article class="read" data-pf-id="s0_read" data-pf-noovl="s0_m">
+    <h2 data-pf-id="s0_rh" data-pf-long="Quarterly planning: please review the draft roadmap before Thursday">Quarterly planning</h2>
+    <p data-pf-id="s0_rp" data-pf-long="Hi all, the draft is in the shared folder. Comments inline are best; I will consolidate everything on Friday morning.">Draft is in the folder.</p>
+  </article>
+</div>
+</section>
+<section class="pf-s1">
+<section class="notes" data-pf-id="s1_notes">
+  <h2 data-pf-id="s1_nh" data-pf-long="Notifications from the last seven days">Notifications</h2>
+  <div class="n" data-pf-id="s1_n1" data-pf-noovl="s1_n"><span class="dot"></span><p data-pf-id="s1_n1t" data-pf-long="Your export of 48,000 rows from the billing workspace is ready to download.">Your export is ready.</p><time data-pf-id="s1_n1w">2m</time></div>
+  <div class="n" data-pf-id="s1_n2" data-pf-noovl="s1_n"><span class="dot"></span><p data-pf-id="s1_n2t" data-pf-long="Alexandra mentioned you in a comment on the retry-logic design document.">Alex mentioned you.</p><time data-pf-id="s1_n2w">1h</time></div>
+  <div class="n" data-pf-id="s1_n3" data-pf-noovl="s1_n"><span class="dot"></span><p data-pf-id="s1_n3t">Invoice paid.</p><time data-pf-id="s1_n3w">3d</time></div>
+</section>
+</section>
+<section class="pf-s2">
+<section class="quote" data-pf-id="s2_quote">
+  <div class="avatar" data-pf-id="s2_avatar" data-pf-noovl="s2_q"></div>
+  <blockquote class="body" data-pf-id="s2_body" data-pf-noovl="s2_q">
+    <p data-pf-id="s2_text" data-pf-long="We moved our entire on-call rotation over in a single afternoon, and for the first time in years nobody dreads their pager week. The escalation rules just work.">It just works. Our on-call is calm again.</p>
+    <footer data-pf-id="s2_author" data-pf-long="Priya Raman, Staff Site Reliability Engineer at Fieldstone">Priya Raman, SRE</footer>
+  </blockquote>
+</section>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

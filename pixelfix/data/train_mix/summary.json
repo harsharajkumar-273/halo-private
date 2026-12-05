@@ -1,0 +1,33 @@
+{
+  "inputs": {
+    "data/bench/train.jsonl": {
+      "tasks": 380,
+      "templates": 43
+    },
+    "data/gen_bench/train.jsonl": {
+      "tasks": 2076,
+      "templates": 234
+    },
+    "data/hard_bench/train.jsonl": {
+      "tasks": 344,
+      "templates": 43
+    },
+    "data/big_bench/train.jsonl": {
+      "tasks": 320,
+      "templates": 40
+    }
+  },
+  "tasks": 3120,
+  "templates": 317,
+  "by_class": {
+    "multi3": 332,
+    "overlap": 1093,
+    "overflow": 1104,
+    "responsive": 259,
+    "multi4": 160,
+    "multi2": 172
+  },
+  "shuffle_seed": 0,
+  "epochs": 2,
+  "halo_rows": 6240
+}

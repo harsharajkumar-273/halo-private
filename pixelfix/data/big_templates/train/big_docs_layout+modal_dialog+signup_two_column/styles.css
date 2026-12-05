@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s0 .docs { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+.pf-s0 .toc, .pf-s0 .otp { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pf-s0 .toc a, .pf-s0 .otp a { overflow-wrap: anywhere; }
+.pf-s0 .body { min-width: 0; }
+.pf-s0 .body h1 { margin: 0 0 8px; overflow-wrap: anywhere; }
+.pf-s0 .body p { margin: 0; overflow-wrap: anywhere; }
+@media (min-width: 1000px) {
+  .pf-s0 .docs { display: grid; grid-template-columns: 240px minmax(0, 1fr) 200px; gap: 32px; }
+}
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s1 .page { padding: 24px 16px; }
+.pf-s1 .open { padding: 10px 16px; border: 1px solid #fca5a5; border-radius: 8px; background: #fff; color: #b91c1c; font: inherit; overflow-wrap: anywhere; max-width: 100%; }
+.pf-s1 .dialog { margin: 24px auto 0; max-width: 440px; padding: 20px; border-radius: 12px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+.pf-s1 .dialog h2 { margin: 0 0 8px; font-size: 1.25rem; overflow-wrap: anywhere; }
+.pf-s1 .dialog p { margin: 0 0 16px; color: #4b5563; overflow-wrap: anywhere; }
+.pf-s1 .d_actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.pf-s1 .d_actions button { min-width: 0; padding: 8px 14px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; font: inherit; overflow-wrap: anywhere; }
+.pf-s1 .d_actions .danger { background: #dc2626; border-color: #dc2626; color: #fff; }
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .signup { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 960px; margin: 0 auto; padding: 32px 16px; }
+@media (min-width: 800px) { .pf-s2 .signup { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; } }
+.pf-s2 .pitch h1 { margin: 0 0 8px; font-size: 2rem; overflow-wrap: anywhere; }
+.pf-s2 .pitch p { margin: 0; color: #4b5563; overflow-wrap: anywhere; }
+.pf-s2 .form { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid #e5e7eb; border-radius: 12px; min-width: 0; }
+.pf-s2 .form input { padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; min-width: 0; }
+.pf-s2 .form button { padding: 12px; border: 0; border-radius: 8px; background: #059669; color: #fff; font: inherit; overflow-wrap: anywhere; }

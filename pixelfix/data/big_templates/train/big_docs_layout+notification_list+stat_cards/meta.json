@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "docs_layout",
+    "notification_list",
+    "stat_cards"
+  ],
+  "split": "train"
+}

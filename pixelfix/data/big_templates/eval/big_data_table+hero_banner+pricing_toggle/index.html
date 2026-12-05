@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<section class="tablewrap" data-pf-id="s0_wrap">
+  <h2 data-pf-id="s0_caption" data-pf-long="Recent deployments across all production environments">Recent deployments</h2>
+  <div class="scroller" data-pf-id="s0_scroller">
+    <table>
+      <thead><tr><th>Service</th><th>Version</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td data-pf-id="s0_r1s">api</td><td>2.14.0</td><td data-pf-id="s0_r1t">ok</td></tr>
+        <tr><td data-pf-id="s0_r2s">web</td><td>5.2.1</td><td data-pf-id="s0_r2t">ok</td></tr>
+        <tr><td data-pf-id="s0_r3s">billing</td><td>1.9.3</td><td data-pf-id="s0_r3t">rolled back</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</section>
+<section class="pf-s1">
+<section class="hero" data-pf-id="s1_hero">
+  <h1 data-pf-id="s1_h" data-pf-noovl="s1_h" data-pf-long="The observability platform engineers actually enjoy using every day">Observability you'll enjoy</h1>
+  <p data-pf-id="s1_p" data-pf-noovl="s1_h" data-pf-long="Traces, logs and metrics in one place, with queries that answer real questions in seconds instead of dashboards nobody reads.">Traces, logs and metrics in one place.</p>
+  <div class="ctas" data-pf-id="s1_ctas" data-pf-noovl="s1_h">
+    <a class="btn" data-pf-id="s1_start" data-pf-noovl="s1_c" data-pf-long="Start a free thirty-day trial">Start free</a>
+    <a class="btn ghost" data-pf-id="s1_demo" data-pf-noovl="s1_c" data-pf-long="Book a live demo with our team">Book a demo</a>
+  </div>
+</section>
+</section>
+<section class="pf-s2">
+<section class="pt" data-pf-id="s2_pt">
+  <div class="switch" data-pf-id="s2_switch">
+    <button data-pf-id="s2_yearly_btn" data-pf-toggle="s2_yearly_note" data-pf-long="Show the discount for yearly billing">Yearly billing</button>
+  </div>
+  <p class="note" data-pf-id="s2_yearly_note" hidden data-pf-long="Pay yearly and get two months free on every plan, billed once per year with a full refund available within the first thirty days.">Save 2 months with yearly billing.</p>
+  <div class="tiers" data-pf-id="s2_tiers">
+    <div class="tier" data-pf-id="s2_tier_a" data-pf-noovl="s2_t"><h3 data-pf-id="s2_ta" data-pf-long="Starter for side projects">Starter</h3><p data-pf-id="s2_tap">$0</p></div>
+    <div class="tier" data-pf-id="s2_tier_b" data-pf-noovl="s2_t"><h3 data-pf-id="s2_tb" data-pf-long="Business for growing companies">Business</h3><p data-pf-id="s2_tbp">$49</p></div>
+  </div>
+</section>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

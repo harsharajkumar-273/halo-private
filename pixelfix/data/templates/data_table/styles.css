@@ -1,0 +1,8 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.tablewrap { max-width: 900px; margin: 0 auto; padding: 16px; }
+.tablewrap h2 { margin: 0 0 12px; font-size: 1.25rem; overflow-wrap: anywhere; }
+.scroller { max-width: 100%; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e5e7eb; overflow-wrap: anywhere; }
+th { font-size: .8rem; color: #6b7280; }

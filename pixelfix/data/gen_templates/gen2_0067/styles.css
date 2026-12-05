@@ -1,0 +1,148 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.tracker {
+  max-width: 880px;
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #111827;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.thead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ttl {
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.ttl h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.ttl p {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  color: #6b7280;
+  overflow-wrap: anywhere;
+}
+
+.tbtn {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111827;
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.steps {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.dot {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #d1d5db;
+  color: #374151;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.lbl {
+  min-width: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.step.done {
+  border-color: #a7f3d0;
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.step.done .dot {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.step.active {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.step.active .dot {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.details {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px dashed #d1d5db;
+  border-radius: 10px;
+  background: #f9fafb;
+}
+
+.details p {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #4b5563;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .thead {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tbtn {
+    align-self: flex-start;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

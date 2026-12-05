@@ -1,0 +1,153 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.psp {
+  box-sizing: border-box;
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 20px;
+  display: grid;
+  gap: 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #111827;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+}
+
+.psp-head,
+.psp-meter,
+.psp-score,
+.psp-req,
+.psp-note {
+  min-width: 0;
+}
+
+.psp-head h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.psp-head p {
+  margin: 4px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: #6b7280;
+  overflow-wrap: anywhere;
+}
+
+.psp-meter {
+  display: flex;
+  gap: 6px;
+}
+
+.psp-meter .seg {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 8px;
+  border-radius: 999px;
+  background: #e5e7eb;
+}
+
+.psp-meter .seg.on {
+  background: #16a34a;
+}
+
+.psp-score {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.psp-score span:first-child {
+  min-width: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.psp-score span:last-child {
+  flex: 0 0 auto;
+  font-size: 0.75rem;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.psp-req {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.psp-req li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.psp-req li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.psp-req li span:first-child {
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.psp-req li span:last-child {
+  flex: 0 0 auto;
+  font-size: 0.75rem;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.psp-note {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: #4b5563;
+  background: #f9fafb;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 720px) {
+  .psp {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    align-items: start;
+    padding: 24px;
+  }
+
+  .psp-head {
+    grid-column: 1 / -1;
+  }
+
+  .psp-meter {
+    grid-column: 1;
+  }
+
+  .psp-score {
+    grid-column: 1;
+  }
+
+  .psp-req {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
+
+  .psp-note {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,124 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.rv {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+  max-width: 640px;
+  margin: 24px auto;
+  padding: 18px;
+  border: 1px solid #e3e6ea;
+  border-radius: 12px;
+  background: #fff;
+  color: #1f2933;
+  font-family: system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.rv-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.av {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e8eefc;
+  color: #2b4bd0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.who span:first-child {
+  font-weight: 600;
+}
+
+.who span:last-child {
+  color: #6b7785;
+  font-size: 13px;
+}
+
+.rv-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.stars {
+  max-width: 100%;
+  color: #f2a516;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+}
+
+.stars span {
+  margin-left: 6px;
+  color: #6b7785;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.rv-body p {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.rv-body button {
+  max-width: 100%;
+  padding: 6px 12px;
+  border: 1px solid #cdd4dd;
+  border-radius: 8px;
+  background: #f7f9fb;
+  color: #2b4bd0;
+  font: inherit;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.det {
+  max-width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f4f6f8;
+  color: #47525e;
+  font-size: 13px;
+}
+
+.det p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 560px) {
+  .rv-meta {
+    flex: 0 0 150px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .rv-body {
+    flex: 1 1 260px;
+  }
+}

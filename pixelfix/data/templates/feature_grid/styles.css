@@ -1,0 +1,8 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.features { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 1080px; margin: 0 auto; padding: 32px 16px; }
+@media (min-width: 760px) { .features { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.f { min-width: 0; }
+.icon { width: 40px; height: 40px; border-radius: 10px; background: #c4b5fd; margin-bottom: 12px; }
+.f h3 { margin: 0 0 6px; overflow-wrap: anywhere; }
+.f p { margin: 0; color: #4b5563; overflow-wrap: anywhere; }

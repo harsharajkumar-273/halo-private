@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <div class="palette" data-pf-id="palette" role="dialog" aria-label="Command palette">
+    <div class="pal-head" data-pf-id="pal-head">
+      <span class="pal-ico" aria-hidden="true">⌕</span>
+      <input class="pal-input" data-pf-id="pal-input" type="search" placeholder="Search commands or files…" aria-label="Search commands or files" />
+      <kbd class="pal-kbd" data-pf-id="pal-esc">Esc</kbd>
+    </div>
+
+    <div class="pal-chips" data-pf-id="pal-chips">
+      <button class="chip chip-on" data-pf-id="chip-all" data-pf-noovl="chips" type="button">All</button>
+      <button class="chip" data-pf-id="chip-cmd" data-pf-noovl="chips" type="button">Commands</button>
+      <button class="chip" data-pf-id="chip-files" data-pf-noovl="chips" type="button" data-pf-long="Files and folders">Files</button>
+      <button class="chip" data-pf-noovl="chips" type="button">People</button>
+      <button class="chip" data-pf-noovl="chips" type="button">Settings</button>
+      <button class="chip" data-pf-noovl="chips" type="button">Recent</button>
+    </div>
+
+    <div class="pal-results" data-pf-id="pal-results">
+      <p class="pal-group" data-pf-id="grp-sug" data-pf-long="Suggested actions for you">Suggested</p>
+
+      <button class="res" type="button">
+        <span class="res-ico" aria-hidden="true">＋</span>
+        <span class="res-main" data-pf-id="res1t" data-pf-long="Create a new blank document in this workspace">New document</span>
+        <kbd class="res-kbd">N</kbd>
+      </button>
+      <button class="res" type="button">
+        <span class="res-ico" aria-hidden="true">✉</span>
+        <span class="res-main" data-pf-id="res2t" data-pf-long="Invite a teammate to collaborate on this workspace">Invite teammate</span>
+        <kbd class="res-kbd">I</kbd>
+      </button>
+      <button class="res" type="button">
+        <span class="res-ico" aria-hidden="true">◐</span>
+        <span class="res-main" data-pf-id="res3t" data-pf-long="Switch between light and dark appearance">Toggle theme</span>
+        <kbd class="res-kbd">T</kbd>
+      </button>
+      <button class="res" type="button">
+        <span class="res-ico" aria-hidden="true">⚙</span>
+        <span class="res-main" data-pf-id="res4t" data-pf-long="Open workspace settings and preferences">Open settings</span>
+        <kbd class="res-kbd">,</kbd>
+      </button>
+
+      <p class="pal-group" data-pf-id="grp-recent" data-pf-long="Recently opened documents">Recent</p>
+
+      <button class="res" type="button">
+        <span class="res-ico" aria-hidden="true">▤</span>
+        <span class="res-main">Q3 roadmap</span>
+        <kbd class="res-kbd">↩</kbd>
+      </button>
+      <button class="res" type="button">
+        <span class="res-ico" aria-hidden="true">▤</span>
+        <span class="res-main">Design sync notes</span>
+        <kbd class="res-kbd">↩</kbd>
+      </button>
+    </div>
+
+    <div class="pal-foot" data-pf-id="pal-foot">
+      <span data-pf-id="foot-nav" data-pf-long="Use the arrow keys to move through results">↑↓ to navigate</span>
+      <span data-pf-id="foot-open" data-pf-long="Press enter to open the highlighted result">↵ to open</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

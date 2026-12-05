@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="onb" data-pf-id="onb">
+  <div class="onb-head" data-pf-id="head">
+    <h2 class="onb-title" data-pf-id="title" data-pf-long="Get your workspace ready for the whole team">Get set up</h2>
+    <p class="onb-sub" data-pf-id="sub" data-pf-long="2 of 4 steps complete — about 7 minutes left">2 of 4 done</p>
+  </div>
+  <div class="bar" aria-hidden="true"><div class="bar-fill"></div></div>
+  <ul class="steps" data-pf-id="steps">
+    <li class="step" data-pf-id="s1">
+      <span class="tick" aria-hidden="true">✓</span>
+      <span class="step-txt" data-pf-id="x1" data-pf-long="Create your account and confirm your email address" data-pf-noovl="r1">Create account</span>
+      <span class="step-meta" data-pf-noovl="r1">Done</span>
+    </li>
+    <li class="step" data-pf-id="s2">
+      <span class="tick" aria-hidden="true">✓</span>
+      <span class="step-txt" data-pf-id="x2" data-pf-long="Invite the teammates who will be editing boards with you" data-pf-noovl="r2">Invite teammates</span>
+      <span class="step-meta" data-pf-noovl="r2">Done</span>
+    </li>
+    <li class="step" data-pf-id="s3">
+      <span class="tick tick-off" aria-hidden="true">•</span>
+      <span class="step-txt" data-pf-id="x3" data-pf-long="Connect a data source so your metrics update automatically" data-pf-noovl="r3">Connect a source</span>
+      <span class="step-meta" data-pf-noovl="r3">2 min</span>
+    </li>
+    <li class="step" data-pf-id="s4">
+      <span class="tick tick-off" aria-hidden="true">•</span>
+      <span class="step-txt" data-pf-id="x4" data-pf-long="Publish your first board and share the link with your team" data-pf-noovl="r4">Publish a board</span>
+      <span class="step-meta" data-pf-noovl="r4">5 min</span>
+    </li>
+  </ul>
+  <button class="tg" type="button" data-pf-id="tg" data-pf-toggle="extra">Show setup tips</button>
+  <div class="extra" data-pf-id="extra" hidden>
+    <p class="extra-p" data-pf-id="extp" data-pf-long="You can pause this checklist at any time from the workspace menu and pick it up later.">You can pause this checklist any time from the workspace menu.</p>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

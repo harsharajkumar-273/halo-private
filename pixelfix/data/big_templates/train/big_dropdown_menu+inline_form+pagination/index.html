@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<header class="hdr" data-pf-id="s0_hdr">
+  <span class="logo" data-pf-id="s0_logo" data-pf-noovl="s0_h" data-pf-long="Fieldstone Incident Management">Fieldstone</span>
+  <div class="menu" data-pf-id="s0_menu" data-pf-noovl="s0_h">
+    <button data-pf-id="s0_avatar_btn" data-pf-toggle="s0_menu_list" data-pf-long="Account menu for Priya Raman">Account</button>
+    <ul class="list" data-pf-id="s0_menu_list" hidden>
+      <li data-pf-id="s0_m_profile" data-pf-long="Your profile and notification preferences">Profile</li>
+      <li data-pf-id="s0_m_billing" data-pf-long="Billing, invoices and payment methods">Billing</li>
+      <li data-pf-id="s0_m_logout">Log out</li>
+    </ul>
+  </div>
+</header>
+</section>
+<section class="pf-s1">
+<form class="inl" data-pf-id="s1_inl">
+  <label data-pf-id="s1_nl" data-pf-noovl="s1_r1">Full name</label><input data-pf-id="s1_ni" data-pf-noovl="s1_r1">
+  <label data-pf-id="s1_el" data-pf-noovl="s1_r2" data-pf-long="Work email address (we never share it)">Email</label><input data-pf-id="s1_ei" data-pf-noovl="s1_r2">
+  <button data-pf-id="s1_go" type="button">Save</button>
+</form>
+</section>
+<section class="pf-s2">
+<nav class="pager" data-pf-id="s2_pager">
+  <a data-pf-id="s2_prev" data-pf-noovl="s2_p" data-pf-long="Previous page of results">Previous</a>
+  <div class="pages" data-pf-id="s2_pages" data-pf-noovl="s2_p">
+    <a data-pf-id="s2_pg1" data-pf-noovl="s2_n">1</a><a data-pf-id="s2_pg2" data-pf-noovl="s2_n" class="on">2</a><a data-pf-id="s2_pg3" data-pf-noovl="s2_n">3</a><a data-pf-id="s2_pg4" data-pf-noovl="s2_n">4</a>
+  </div>
+  <a data-pf-id="s2_next" data-pf-noovl="s2_p" data-pf-long="Next page of results">Next</a>
+</nav>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="legend" data-pf-id="lg">
+  <div class="lg-head" data-pf-id="lgh" data-pf-noovl="h">
+    <h2 data-pf-id="lgt" data-pf-long="Revenue breakdown by acquisition channel">Legend</h2>
+    <button type="button" class="lg-btn" data-pf-id="lgb" data-pf-toggle="lgd">Details</button>
+  </div>
+  <ul class="lg-list" data-pf-id="lgl" data-pf-noovl="h">
+    <li class="lg-item" data-pf-id="i1" data-pf-noovl="i">
+      <span class="dot d1" data-pf-id="i1d"></span>
+      <span class="lbl" data-pf-id="i1l" data-pf-long="Organic search traffic">Organic</span>
+      <span class="val" data-pf-id="i1v" data-pf-noovl="i1">42%</span>
+    </li>
+    <li class="lg-item" data-pf-id="i2" data-pf-noovl="i">
+      <span class="dot d2" data-pf-id="i2d"></span>
+      <span class="lbl" data-pf-id="i2l" data-pf-long="Paid social campaigns">Paid social</span>
+      <span class="val" data-pf-id="i2v" data-pf-noovl="i2">28%</span>
+    </li>
+    <li class="lg-item" data-pf-id="i3" data-pf-noovl="i">
+      <span class="dot d3" data-pf-id="i3d"></span>
+      <span class="lbl" data-pf-id="i3l" data-pf-long="Direct visits and bookmarks">Direct</span>
+      <span class="val" data-pf-id="i3v" data-pf-noovl="i3">19%</span>
+    </li>
+    <li class="lg-item" data-pf-id="i4" data-pf-noovl="i">
+      <span class="dot d4" data-pf-id="i4d"></span>
+      <span class="lbl" data-pf-id="i4l" data-pf-long="Referrals from partner sites">Referral</span>
+      <span class="val" data-pf-id="i4v" data-pf-noovl="i4">11%</span>
+    </li>
+  </ul>
+  <div class="lg-details" data-pf-id="lgd" hidden>
+    <p data-pf-id="lgdp" data-pf-long="Percentages are rounded and may not add up to exactly 100%. Data covers the last 30 days and refreshes every hour.">Rounded to the nearest percent, last 30 days.</p>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

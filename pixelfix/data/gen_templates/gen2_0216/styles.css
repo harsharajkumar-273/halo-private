@@ -1,0 +1,171 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.label {
+  max-width: 420px;
+  margin: 24px auto;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  color: #111827;
+  font: 15px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.lhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #111827;
+}
+
+.ltitle {
+  min-width: 0;
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.lserv {
+  min-width: 0;
+  margin: 0;
+  font-size: 0.8rem;
+  color: #6b7280;
+  overflow-wrap: anywhere;
+}
+
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  padding-top: 14px;
+}
+
+.col {
+  display: flex;
+  flex: 1 1 180px;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.colhead {
+  min-width: 0;
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7280;
+  overflow-wrap: anywhere;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 3px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.rname {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rval {
+  flex: 0 0 auto;
+  color: #374151;
+  font-variant-numeric: tabular-nums;
+}
+
+.dv {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dvtop {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+.dvname {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dvval {
+  flex: 0 0 auto;
+  color: #374151;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  height: 6px;
+  border-radius: 999px;
+  background: #eef2f0;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #16a34a;
+}
+
+.b12 {
+  width: 12%;
+}
+
+.b31 {
+  width: 31%;
+}
+
+.b48 {
+  width: 48%;
+}
+
+.note {
+  min-width: 0;
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  color: #6b7280;
+  overflow-wrap: anywhere;
+}
+
+.lfoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 2px solid #111827;
+  font-size: 0.78rem;
+}
+
+.fname {
+  min-width: 0;
+  color: #6b7280;
+  overflow-wrap: anywhere;
+}
+
+.fval {
+  flex: 0 0 auto;
+  font-weight: 600;
+}

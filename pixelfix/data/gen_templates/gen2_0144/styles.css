@@ -1,0 +1,157 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.devices,
+.devices * {
+  box-sizing: border-box;
+}
+
+.devices {
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.45;
+}
+
+.dev-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dev-headtext {
+  min-width: 0;
+}
+
+.dev-headtext h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.dev-headtext p {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  color: #64748b;
+  overflow-wrap: anywhere;
+}
+
+.dev-toggle {
+  flex: 0 0 auto;
+  max-width: 100%;
+  padding: 8px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #0f172a;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.dev-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.dev-card {
+  flex: 1 1 280px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.dev-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dev-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.dev-meta {
+  font-size: 0.8125rem;
+  color: #64748b;
+  overflow-wrap: anywhere;
+}
+
+.dev-revoke {
+  flex: 0 0 auto;
+  max-width: 100%;
+  padding: 6px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.dev-offline {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.dev-offline h3 {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: #334155;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .devices {
+    margin: 12px;
+    padding: 16px;
+  }
+
+  .dev-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .dev-toggle {
+    width: 100%;
+  }
+
+  .dev-list {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .dev-card {
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .dev-revoke {
+    width: 100%;
+  }
+}

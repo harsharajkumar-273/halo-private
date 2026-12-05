@@ -1,0 +1,27 @@
+{
+ "spec": {
+  "component": "transaction list",
+  "layout": "a vertical stack",
+  "responsive": "fluid: no media queries, intrinsic sizing only (flex-wrap, minmax, min-width: 0)",
+  "toggle": true,
+  "content": "a mix of short and medium text"
+ },
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "base_url": "https://api.tokenfactory.nebius.com/v1",
+ "seed": 2,
+ "temperature": 0.9,
+ "time": "2026-12-03T23:29:58",
+ "sanitize": [],
+ "max_eval_sim": [
+  0.217,
+  "tabs_panel"
+ ],
+ "layout_invariants": 67,
+ "tasks": 6,
+ "system_prompt": "You write small, self-contained, production-quality web components for a layout test suite.\nOutput exactly two fenced code blocks and nothing else: first ```html (only the markup that goes inside\n<body>, no <html>/<head>/<body>/<script>/<link>/<img> tags), then ```css (the whole stylesheet).\n\nRules:\n- The layout must be robust: no horizontal scrolling, nothing clipped, overlapping or covered at ANY\n  width from 300px to 1600px, with short or long text, and with toggles open or closed.\n- Tag 6-20 meaningful elements with data-pf-id=\"<unique short id>\". Siblings that must never overlap\n  share data-pf-noovl=\"<group>\". Leaf text elements (no child tags) may carry\n  data-pf-long=\"<a much longer version of their text>\".\n- Optional: a <button type=\"button\" data-pf-id=\"...\" data-pf-toggle=\"<id of a hidden element>\"> and a\n  matching element with that data-pf-id and the hidden attribute. Do not write the script.\n- Plain CSS only: class selectors, flexbox/grid, overflow-wrap: anywhere on text, min-width: 0 on\n  flex/grid children. No external fonts, URLs, images, animations or !important.\n",
+ "user_prompt": "Component: transaction list. Layout: a vertical stack. Responsive strategy: fluid: no media queries, intrinsic sizing only (flex-wrap, minmax, min-width: 0). Content: a mix of short and medium text. Include one toggle button and the element it shows/hides. Make it look like a real product UI.",
+ "fewshot": [
+  "settings_side",
+  "cart_summary"
+ ]
+}

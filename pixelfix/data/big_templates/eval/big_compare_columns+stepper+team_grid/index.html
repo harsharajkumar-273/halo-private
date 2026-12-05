@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<section class="cmp" data-pf-id="s0_cmp">
+  <div class="col" data-pf-id="s0_a" data-pf-noovl="s0_c"><h3 data-pf-id="s0_ah">Basic</h3><p data-pf-id="s0_ap" data-pf-long="Up to three projects with community support">3 projects</p></div>
+  <div class="col" data-pf-id="s0_b" data-pf-noovl="s0_c"><h3 data-pf-id="s0_bh">Plus</h3><p data-pf-id="s0_bp" data-pf-long="Unlimited projects, audit log and single sign-on">Unlimited</p></div>
+  <div class="col" data-pf-id="s0_c" data-pf-noovl="s0_c"><h3 data-pf-id="s0_ch">Max</h3><p data-pf-id="s0_cp">Dedicated</p></div>
+</section>
+</section>
+<section class="pf-s1">
+<nav class="steps" data-pf-id="s1_steps">
+  <div class="step done" data-pf-id="s1_st1" data-pf-noovl="s1_s"><span class="n">1</span><span data-pf-id="s1_st1l" data-pf-long="Shipping address and delivery preferences">Shipping</span></div>
+  <div class="step current" data-pf-id="s1_st2" data-pf-noovl="s1_s"><span class="n">2</span><span data-pf-id="s1_st2l" data-pf-long="Payment method and billing details">Payment</span></div>
+  <div class="step" data-pf-id="s1_st3" data-pf-noovl="s1_s"><span class="n">3</span><span data-pf-id="s1_st3l" data-pf-long="Review your order and confirm">Review</span></div>
+</nav>
+</section>
+<section class="pf-s2">
+<section class="team" data-pf-id="s2_team">
+  <div class="m" data-pf-id="s2_p1" data-pf-noovl="s2_t"><div class="face"></div><strong data-pf-id="s2_p1n" data-pf-long="Margarethe Vandenberghe-Okafor">Greta V.</strong><span data-pf-id="s2_p1r" data-pf-long="Head of Developer Experience">DevEx</span></div>
+  <div class="m" data-pf-id="s2_p2" data-pf-noovl="s2_t"><div class="face"></div><strong data-pf-id="s2_p2n" data-pf-long="Rajasekharan Subramaniam">Raj S.</strong><span data-pf-id="s2_p2r" data-pf-long="Staff Engineer, Query Planner">Engineering</span></div>
+  <div class="m" data-pf-id="s2_p3" data-pf-noovl="s2_t"><div class="face"></div><strong data-pf-id="s2_p3n">Lee Chen</strong><span data-pf-id="s2_p3r" data-pf-long="Product Design Lead, Onboarding">Design</span></div>
+  <div class="m" data-pf-id="s2_p4" data-pf-noovl="s2_t"><div class="face"></div><strong data-pf-id="s2_p4n">Ana Ruiz</strong><span data-pf-id="s2_p4r" data-pf-long="Customer Success, Enterprise Accounts">Success</span></div>
+</section>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

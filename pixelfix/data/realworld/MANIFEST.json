@@ -1,0 +1,290 @@
+{
+  "mdn_breadcrumb": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "css-cookbook/breadcrumb-navigation--download.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 12,
+    "long_variants": 5
+  },
+  "mdn_card": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "css-cookbook/card--download.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 27,
+    "long_variants": 7
+  },
+  "mdn_columns_flex": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "css-cookbook/columns-flexbox--download.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 4,
+    "long_variants": 0
+  },
+  "mdn_columns_flex_wrap": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "css-cookbook/columns-flexbox-wrapping--download.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 4,
+    "long_variants": 0
+  },
+  "mdn_columns_grid": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "css-cookbook/columns-grid--download.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 4,
+    "long_variants": 0
+  },
+  "mdn_grid_wrapper": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "css-cookbook/grid-wrapper--download.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 9,
+    "long_variants": 2
+  },
+  "mdn_list_badges": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "css-cookbook/list-group-badges--download.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 9,
+    "long_variants": 4
+  },
+  "mdn_media_objects": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "css-cookbook/media-objects--download.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 30,
+    "long_variants": 2
+  },
+  "mdn_pagination": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "css-cookbook/pagination--download.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 22,
+    "long_variants": 6
+  },
+  "mdn_split_nav": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "css-cookbook/split-navigation--download.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 10,
+    "long_variants": 4
+  },
+  "mdn_sticky_footer_flex": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "css-cookbook/sticky-footer-flexbox--download.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 5,
+    "long_variants": 2
+  },
+  "mdn_fx_cards": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "flexbox/use-cases/cards.html",
+    "license": "CC0-1.0",
+    "kind": "playable",
+    "tracked": 9,
+    "long_variants": 3
+  },
+  "mdn_fx_input_button": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "flexbox/use-cases/input-button.html",
+    "license": "CC0-1.0",
+    "kind": "playable",
+    "tracked": 4,
+    "long_variants": 0
+  },
+  "mdn_fx_label_input_button": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "flexbox/use-cases/label-input-button.html",
+    "license": "CC0-1.0",
+    "kind": "playable",
+    "tracked": 5,
+    "long_variants": 1
+  },
+  "mdn_fx_media": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "flexbox/use-cases/media.html",
+    "license": "CC0-1.0",
+    "kind": "playable",
+    "tracked": 4,
+    "long_variants": 0
+  },
+  "mdn_fx_navigation": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "flexbox/use-cases/navigation.html",
+    "license": "CC0-1.0",
+    "kind": "playable",
+    "tracked": 10,
+    "long_variants": 4
+  },
+  "mdn_fx_navigation_flex": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "flexbox/use-cases/navigation-flex.html",
+    "license": "CC0-1.0",
+    "kind": "playable",
+    "tracked": 10,
+    "long_variants": 4
+  },
+  "mdn_rwd_flex": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "learn/rwd/flex-based-rwd.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 6,
+    "long_variants": 0
+  },
+  "mdn_rwd_grid": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "learn/rwd/grid-based-rwd.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 6,
+    "long_variants": 0
+  },
+  "mdn_rwd_float": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "learn/rwd/float-based-rwd.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 6,
+    "long_variants": 0
+  },
+  "mdn_mq_grid": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "learn/media-queries/grid.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 48,
+    "long_variants": 15
+  },
+  "mdn_mq_step3": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "learn/media-queries/step3.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 34,
+    "long_variants": 10
+  },
+  "mdn_mq_max_width": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "learn/media-queries/max-width.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 2,
+    "long_variants": 0
+  },
+  "mdn_mq_step2": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "learn/media-queries/step2.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 34,
+    "long_variants": 10
+  },
+  "mdn_mq_and": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "learn/media-queries/and.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 2,
+    "long_variants": 0
+  },
+  "mdn_mq_or": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "learn/media-queries/or.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 2,
+    "long_variants": 0
+  },
+  "mdn_rwd_type": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "learn/rwd/type-rwd.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 7,
+    "long_variants": 1
+  },
+  "mdn_media_objects_fallback": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "css-cookbook/media-objects-fallback--download.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 30,
+    "long_variants": 2
+  },
+  "mdn_vf_sample_page": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "variable-fonts/sample-page.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 13,
+    "long_variants": 4
+  },
+  "mdn_layers_media_order": {
+    "repo": "https://github.com/mdn/css-examples",
+    "commit": "65b08d2236b304d50d28a807a48c35f6889d902d",
+    "path": "learn/layers/media-order.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 2,
+    "long_variants": 1
+  },
+  "mdn_tabbed_info_box": {
+    "repo": "https://github.com/mdn/learning-area",
+    "commit": "21973263ba859ff3477919087b488157f9d618a6",
+    "path": "css/css-layout/practical-positioning-examples/tabbed-info-box.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 22,
+    "long_variants": 9
+  },
+  "mdn_fixed_info_box": {
+    "repo": "https://github.com/mdn/learning-area",
+    "commit": "21973263ba859ff3477919087b488157f9d618a6",
+    "path": "css/css-layout/practical-positioning-examples/fixed-info-box.html",
+    "license": "CC0-1.0",
+    "kind": "doc",
+    "tracked": 32,
+    "long_variants": 10
+  }
+}

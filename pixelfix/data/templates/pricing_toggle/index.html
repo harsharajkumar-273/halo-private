@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="pt" data-pf-id="pt">
+  <div class="switch" data-pf-id="switch">
+    <button data-pf-id="yearly_btn" data-pf-toggle="yearly_note" data-pf-long="Show the discount for yearly billing">Yearly billing</button>
+  </div>
+  <p class="note" data-pf-id="yearly_note" hidden data-pf-long="Pay yearly and get two months free on every plan, billed once per year with a full refund available within the first thirty days.">Save 2 months with yearly billing.</p>
+  <div class="tiers" data-pf-id="tiers">
+    <div class="tier" data-pf-id="tier_a" data-pf-noovl="t"><h3 data-pf-id="ta" data-pf-long="Starter for side projects">Starter</h3><p data-pf-id="tap">$0</p></div>
+    <div class="tier" data-pf-id="tier_b" data-pf-noovl="t"><h3 data-pf-id="tb" data-pf-long="Business for growing companies">Business</h3><p data-pf-id="tbp">$49</p></div>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

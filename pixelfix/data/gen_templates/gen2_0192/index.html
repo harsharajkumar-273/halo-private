@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="tx" data-pf-id="tx">
+  <div class="tx-head" data-pf-id="txh">
+    <div class="tx-titlewrap" data-pf-id="txtw">
+      <h2 class="tx-title" data-pf-id="txt" data-pf-long="Recent account activity">Recent activity</h2>
+      <p class="tx-sub" data-pf-id="txsub" data-pf-long="Checking account ending in 4821">Checking ••4821</p>
+    </div>
+    <button class="tx-btn" type="button" data-pf-id="txbtn" data-pf-toggle="arch">Show archived</button>
+  </div>
+
+  <ul class="tx-list" data-pf-id="txl">
+    <li class="row" data-pf-id="r1" data-pf-noovl="rows">
+      <span class="who" data-pf-id="r1w" data-pf-noovl="r1" data-pf-long="Payroll deposit from Northwind Traders">Payroll deposit</span>
+      <span class="date" data-pf-id="r1d" data-pf-noovl="r1">Mar 12</span>
+      <span class="amt amt-in" data-pf-id="r1a" data-pf-noovl="r1">+$3,240.00</span>
+    </li>
+    <li class="row" data-pf-id="r2" data-pf-noovl="rows">
+      <span class="who" data-pf-id="r2w" data-pf-noovl="r2" data-pf-long="Blue Bottle Coffee, Market Street">Blue Bottle Coffee</span>
+      <span class="date" data-pf-id="r2d" data-pf-noovl="r2">Mar 11</span>
+      <span class="amt amt-out" data-pf-id="r2a" data-pf-noovl="r2">-$6.75</span>
+    </li>
+    <li class="row" data-pf-id="r3" data-pf-noovl="rows">
+      <span class="who" data-pf-id="r3w" data-pf-noovl="r3" data-pf-long="Monthly rent, apartment 4B">Rent payment</span>
+      <span class="date" data-pf-id="r3d" data-pf-noovl="r3">Mar 1</span>
+      <span class="amt amt-out" data-pf-id="r3a" data-pf-noovl="r3">-$1,850.00</span>
+    </li>
+    <li class="row" data-pf-id="r4" data-pf-noovl="rows">
+      <span class="who" data-pf-id="r4w" data-pf-noovl="r4" data-pf-long="Refund from Everlane online store">Everlane refund</span>
+      <span class="date" data-pf-id="r4d" data-pf-noovl="r4">Feb 28</span>
+      <span class="amt amt-in" data-pf-id="r4a" data-pf-noovl="r4">+$72.40</span>
+    </li>
+    <li class="row" data-pf-id="r5" data-pf-noovl="rows">
+      <span class="who" data-pf-id="r5w" data-pf-noovl="r5" data-pf-long="Interest earned on savings balance">Interest earned</span>
+      <span class="date" data-pf-id="r5d" data-pf-noovl="r5">Feb 28</span>
+      <span class="amt amt-in" data-pf-id="r5a" data-pf-noovl="r5">+$1.12</span>
+    </li>
+  </ul>
+
+  <div class="arch" data-pf-id="arch" hidden>
+    <ul class="tx-list" data-pf-id="archl">
+      <li class="row" data-pf-id="a1" data-pf-noovl="rows">
+        <span class="who" data-pf-id="a1w" data-pf-noovl="a1" data-pf-long="Riverside Fitness monthly membership">Riverside Fitness</span>
+        <span class="date" data-pf-id="a1d" data-pf-noovl="a1">Feb 26</span>
+        <span class="amt amt-out" data-pf-id="a1a" data-pf-noovl="a1">-$45.00</span>
+      </li>
+      <li class="row" data-pf-id="a2" data-pf-noovl="rows">
+        <span class="who" data-pf-id="a2w" data-pf-noovl="a2" data-pf-long="Transfer to high-yield savings">Transfer to savings</span>
+        <span class="date" data-pf-id="a2d" data-pf-noovl="a2">Feb 24</span>
+        <span class="amt amt-out" data-pf-id="a2a" data-pf-noovl="a2">-$500.00</span>
+      </li>
+    </ul>
+    <p class="arch-note" data-pf-id="archnote" data-pf-long="Archived transactions are kept for twelve months, then removed automatically.">Archived items are kept for 12 months.</p>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,585 @@
+{
+ "models": {
+  "base_default": "Base, default reasoning",
+  "fixed_default": "RL fixed reward, 25 steps, default reasoning",
+  "sampled_default": "RL sampled reward, 25 steps, default reasoning",
+  "base_low": "Base, low effort + 1,536-token thinking cap",
+  "fixed_low": "RL fixed, 25 steps, evaluated at low effort",
+  "sampled_low": "RL sampled, 25 steps, evaluated at low effort",
+  "rl_low10": "RL sampled, trained at low effort, 10 steps"
+ },
+ "results_by_set": {
+  "base_default": {
+   "big": {
+    "n": 128,
+    "success": 0.2578125,
+    "submitted": 0.2734375,
+    "wasted": 0.357
+   },
+   "realworld": {
+    "n": 203,
+    "success": 0.5073891625615764,
+    "submitted": 0.5320197044334976,
+    "wasted": 0.166
+   },
+   "single": {
+    "n": 165,
+    "success": 0.8848484848484849,
+    "submitted": 0.8848484848484849,
+    "wasted": 0.019
+   }
+  },
+  "fixed_default": {
+   "big": {
+    "n": 128,
+    "success": 0.296875,
+    "submitted": 0.359375,
+    "wasted": 0.32
+   },
+   "realworld": {
+    "n": 203,
+    "success": 0.5763546798029556,
+    "submitted": 0.6157635467980296,
+    "wasted": 0.155
+   },
+   "single": {
+    "n": 165,
+    "success": 0.9515151515151515,
+    "submitted": 0.9515151515151515,
+    "wasted": 0.017
+   }
+  },
+  "sampled_default": {
+   "big": {
+    "n": 128,
+    "success": 0.2890625,
+    "submitted": 0.3515625,
+    "wasted": 0.323
+   },
+   "realworld": {
+    "n": 203,
+    "success": 0.5665024630541872,
+    "submitted": 0.6009852216748769,
+    "wasted": 0.13
+   },
+   "single": {
+    "n": 165,
+    "success": 0.9030303030303031,
+    "submitted": 0.9030303030303031,
+    "wasted": 0.022
+   }
+  },
+  "base_low": {
+   "big": {
+    "n": 128,
+    "success": 0.640625,
+    "submitted": 0.7734375,
+    "wasted": 0.081
+   },
+   "realworld": {
+    "n": 203,
+    "success": 0.6945812807881774,
+    "submitted": 0.7832512315270936,
+    "wasted": 0.031
+   },
+   "single": {
+    "n": 165,
+    "success": 0.9575757575757575,
+    "submitted": 0.9696969696969697,
+    "wasted": 0.013
+   }
+  },
+  "rl_low10": {
+   "big": {
+    "n": 128,
+    "success": 0.5859375,
+    "submitted": 0.7109375,
+    "wasted": 0.098
+   },
+   "realworld": {
+    "n": 203,
+    "success": 0.6600985221674877,
+    "submitted": 0.7438423645320197,
+    "wasted": 0.035
+   },
+   "single": {
+    "n": 165,
+    "success": 0.9696969696969697,
+    "submitted": 0.9696969696969697,
+    "wasted": 0.015
+   }
+  },
+  "fixed_low": {
+   "big": {
+    "n": 128,
+    "success": 0.6484375,
+    "submitted": 0.796875,
+    "wasted": 0.085
+   }
+  },
+  "sampled_low": {
+   "big": {
+    "n": 128,
+    "success": 0.609375,
+    "submitted": 0.78125,
+    "wasted": 0.085
+   }
+  }
+ },
+ "paired_differences_pts": {
+  "base_low_minus_base_default": {
+   "big": [
+    38.3,
+    25.8,
+    50.0
+   ],
+   "realworld": [
+    18.7,
+    12.6,
+    24.6
+   ],
+   "single": [
+    7.3,
+    1.7,
+    13.5
+   ]
+  },
+  "base_low_minus_fixed_default": {
+   "big": [
+    34.4,
+    23.4,
+    45.3
+   ],
+   "realworld": [
+    11.8,
+    3.9,
+    20.0
+   ],
+   "single": [
+    0.6,
+    -2.6,
+    4.5
+   ]
+  },
+  "fixed_low_minus_base_low": {
+   "big": [
+    0.8,
+    -7.0,
+    8.6
+   ]
+  },
+  "sampled_low_minus_base_low": {
+   "big": [
+    -3.1,
+    -14.1,
+    7.0
+   ]
+  },
+  "rl_low10_minus_base_low": {
+   "big": [
+    -5.5,
+    -12.5,
+    1.6
+   ],
+   "realworld": [
+    -3.4,
+    -9.6,
+    2.5
+   ],
+   "single": [
+    1.2,
+    -2.6,
+    5.4
+   ]
+  }
+ },
+ "turn_outcomes_big": {
+  "base_default": {
+   "valid": 64.3,
+   "empty": 27.3,
+   "malformed": 8.4,
+   "tokens_per_episode": 22432,
+   "tokens_per_solved": 87009
+  },
+  "base_low": {
+   "valid": 91.9,
+   "empty": 0.1,
+   "malformed": 8.0,
+   "tokens_per_episode": 10957,
+   "tokens_per_solved": 17103
+  }
+ },
+ "example_task": {
+  "id": "big_pricing_toggle+product_card+product_grid__multi4_e3549eb0",
+  "report": "At 375px wide, `s0_tb` sticks out past the edge of the screen. This page has 4 separate layout bugs; the report describes only one of them. Find and fix all of them.",
+  "mutation": "responsive/grid_fixed_columns+overflow/media_unbounded+overlap/fixed_height+overlap/absolute_pin"
+ },
+ "example_runs": {
+  "base_default": {
+   "success": false,
+   "submitted": false,
+   "tokens": 33696,
+   "turns": [
+    {
+     "kind": "run_checks",
+     "action": "<tool>{\"name\": \"run_checks\", \"args\": {}}</tool>",
+     "obs": "154/162 checks pass at width 375px.\nFAIL inview:s0_pt: s0_pt spans x=0..760 outside the 375px viewport\nFAIL inview:s0_switch: s0_switch spans x=16..744 outside the 375px viewport\nFAIL inview:s0_tb: s0_tb spans x=285..491 outside the 375px viewport\nFAIL inview:s0_tbp: s0_tbp spans x=285..491 outside "
+    },
+    {
+     "kind": "render",
+     "action": "<tool>{\"name\": \"render\", \"args\": {\"state\": \"default\", \"width\": 375}}</tool>",
+     "obs": "Rendered at width 375px (w375|default|default).\npage scrollWidth=760px  <-- wider than the 375px viewport (horizontal scroll)\n[s0_pt] <section> \"Yearly billing Save 2 months with yearly billing. Starter$0 ...\" box=(0,24,760x24) ; extends outside viewport (x 0..760)\n[s0_switch] <div> \"Yearly billing\""
+    },
+    {
+     "kind": "empty",
+     "action": "",
+     "obs": "No valid tool call found. Use <tool>{\"name\": ..., \"args\": {...}}</tool>."
+    },
+    {
+     "kind": "cutoff",
+     "action": "<tool>{\"name\": \"write_file\", \"args\": {\"content\": \"* { box-sizing: border-box; }\\nbody { margin: 0; font-family: system-ui, sans-",
+     "obs": "Error: could not parse the arguments of write_file. Put every argument inside one JSON object, e.g. <tool>{\"name\": \"write_file\", \"args\": {\"path\": \"styles.css\", \"content\": \"...\"}}</tool>, and escape quotes and newlines inside strings."
+    },
+    {
+     "kind": "cutoff",
+     "action": "<tool>{\"name\": \"write_file\", \"args\": {\"content\": \"* { box-sizing: border-box; }\\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\\n\\n/* section 0 */\\n.pf-s0 { margin: 0; font-family: system-ui, ",
+     "obs": "Error: could not parse the arguments of write_file. Put every argument inside one JSON object, e.g. <tool>{\"name\": \"write_file\", \"args\": {\"path\": \"styles.css\", \"content\": \"...\"}}</tool>, and escape quotes and newlines inside strings."
+    },
+    {
+     "kind": "cutoff",
+     "action": "<tool>{\"name\": \"write_file\", \"args\": {\"content\": \"* { box-sizing: border-box; }\\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\\n\\n/* section 0 */\\n.pf-s0 { margin: 0; font-family: system-ui, ",
+     "obs": "Error: could not parse the arguments of write_file. Put every argument inside one JSON object, e.g. <tool>{\"name\": \"write_file\", \"args\": {\"path\": \"styles.css\", \"content\": \"...\"}}</tool>, and escape quotes and newlines inside strings."
+    },
+    {
+     "kind": "empty",
+     "action": "",
+     "obs": "No valid tool call found. Use <tool>{\"name\": ..., \"args\": {...}}</tool>."
+    },
+    {
+     "kind": "empty",
+     "action": "",
+     "obs": "No valid tool call found. Use <tool>{\"name\": ..., \"args\": {...}}</tool>."
+    },
+    {
+     "kind": "cutoff",
+     "action": "<tool>{\"name\": \"write_file\", \"args\": {\"path\": \"styles.css\", \"content\": \"* { box-sizing: border-box; }\\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\\n\\n/* section 0 */\\n.pf-s0 *, .pf-s0 { box",
+     "obs": "Error: could not parse the arguments of write_file. Put every argument inside one JSON object, e.g. <tool>{\"name\": \"write_file\", \"args\": {\"path\": \"styles.css\", \"content\": \"...\"}}</tool>, and escape quotes and newlines inside strings."
+    },
+    {
+     "kind": "cutoff",
+     "action": "<tool>{\"name\": \"write_file\", \"args\": {\"path\": \"styles.css\", \"content\": \"* { box-sizing: border-box; }\\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\\n\\n/* section 0 */\\n.pf-s0 { margin: 0; fo",
+     "obs": "Error: could not parse the arguments of write_file. Put every argument inside one JSON object, e.g. <tool>{\"name\": \"write_file\", \"args\": {\"path\": \"styles.css\", \"content\": \"...\"}}</tool>, and escape quotes and newlines inside strings."
+    }
+   ]
+  },
+  "fixed_default": {
+   "success": true,
+   "submitted": true,
+   "tokens": 22198,
+   "turns": [
+    {
+     "kind": "run_checks",
+     "action": "<tool>{\"name\": \"run_checks\", \"args\": {}}</tool>",
+     "obs": "154/162 checks pass at width 375px.\nFAIL inview:s0_pt: s0_pt spans x=0..760 outside the 375px viewport\nFAIL inview:s0_switch: s0_switch spans x=16..744 outside the 375px viewport\nFAIL inview:s0_tb: s0_tb spans x=285..491 outside the 375px viewport\nFAIL inview:s0_tbp: s0_tbp spans x=285..491 outside "
+    },
+    {
+     "kind": "render",
+     "action": "<tool>{\"name\": \"render\", \"args\": {\"width\": 375, \"state\": \"default\"}}</tool>",
+     "obs": "Rendered at width 375px (w375|default|default).\npage scrollWidth=760px  <-- wider than the 375px viewport (horizontal scroll)\n[s0_pt] <section> \"Yearly billing Save 2 months with yearly billing. Starter$0 ...\" box=(0,24,760x24) ; extends outside viewport (x 0..760)\n[s0_switch] <div> \"Yearly billing\""
+    },
+    {
+     "kind": "cutoff",
+     "action": "<tool>{\"name\": \"write_file\", \"args\": {\"content\": \"* { box-sizing: border-box; }\\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\\n\\n/* section 0 */\\n.pf-s0 *, .pf-s0 { box-sizing: border-box; }",
+     "obs": "Error: could not parse the arguments of write_file. Put every argument inside one JSON object, e.g. <tool>{\"name\": \"write_file\", \"args\": {\"path\": \"styles.css\", \"content\": \"...\"}}</tool>, and escape quotes and newlines inside strings."
+    },
+    {
+     "kind": "cutoff",
+     "action": "<tool>{\"name\": \"write_file\", \"args\": {\"content\": \"* { box-sizing: border-box; }\\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\\n\\n/* section 0 */\\n.pf-s0 *, .pf-s0 { box-sizing: border-box; }",
+     "obs": "Error: could not parse the arguments of write_file. Put every argument inside one JSON object, e.g. <tool>{\"name\": \"write_file\", \"args\": {\"path\": \"styles.css\", \"content\": \"...\"}}</tool>, and escape quotes and newlines inside strings."
+    },
+    {
+     "kind": "write_file",
+     "action": "<tool>{\"name\": \"write_file\", \"args\": {\"content\": \"* { box-sizing: border-box; }\\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\\n\\n/* section 0 */\\n.pf-s0 { margin: 0; font-family: system-ui, ",
+     "obs": "Wrote 2830 chars to styles.css."
+    },
+    {
+     "kind": "run_checks",
+     "action": "<tool>{\"name\": \"run_checks\", \"args\": {}}</tool>",
+     "obs": "162/162 checks pass at width 375px."
+    },
+    {
+     "kind": "render",
+     "action": "<tool>{\"name\": \"render\", \"args\": {\"state\": \"expanded\", \"width\": 375}}</tool>",
+     "obs": "Rendered at width 375px (w375|default|expanded).\npage scrollWidth=375px\n[s0_pt] <section> \"Yearly billing Save 2 months with yearly billing. Starter$0 ...\" box=(0,24,375x316)\n[s0_switch] <div> \"Yearly billing\" box=(16,24,343x39)\n[s0_yearly_btn] <button> \"Yearly billing\" box=(16,24,343x39)\n[s0_yearly"
+    },
+    {
+     "kind": "render",
+     "action": "<tool>{\"name\": \"render\", \"args\": {\"width\": 1600, \"state\": \"default\"}}</tool>",
+     "obs": "Rendered at width 1600px (w1600|default|default).\npage scrollWidth=1600px\n[s0_pt] <section> \"Yearly billing Save 2 months with yearly billing. Starter$0 ...\" box=(420,24,760x153)\n[s0_switch] <div> \"Yearly billing\" box=(436,24,728x39)\n[s0_yearly_btn] <button> \"Yearly billing\" box=(436,24,600x39)\n[s0_"
+    },
+    {
+     "kind": "empty",
+     "action": "",
+     "obs": "No valid tool call found. Use <tool>{\"name\": ..., \"args\": {...}}</tool>."
+    },
+    {
+     "kind": "submit",
+     "action": "<tool>{\"name\": \"submit\", \"args\": {\"message\": \"Fixed 4 layout bugs in section 0: removed fixed height, removed absolute positioning, fixed button width, and implemented responsive grid for tiers.\"}}</tool>",
+     "obs": "Submitted."
+    }
+   ]
+  },
+  "sampled_default": {
+   "success": true,
+   "submitted": true,
+   "tokens": 16439,
+   "turns": [
+    {
+     "kind": "run_checks",
+     "action": "<tool>{\"name\": \"run_checks\", \"args\": {}}</tool>",
+     "obs": "154/162 checks pass at width 375px.\nFAIL inview:s0_pt: s0_pt spans x=0..760 outside the 375px viewport\nFAIL inview:s0_switch: s0_switch spans x=16..744 outside the 375px viewport\nFAIL inview:s0_tb: s0_tb spans x=285..491 outside the 375px viewport\nFAIL inview:s0_tbp: s0_tbp spans x=285..491 outside "
+    },
+    {
+     "kind": "cutoff",
+     "action": "<tool>{\"name\": \"write_file\", \"args\": {\"content\": \"* { box-sizing: border-box; }\\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\\n",
+     "obs": "Error: could not parse the arguments of write_file. Put every argument inside one JSON object, e.g. <tool>{\"name\": \"write_file\", \"args\": {\"path\": \"styles.css\", \"content\": \"...\"}}</tool>, and escape quotes and newlines inside strings."
+    },
+    {
+     "kind": "write_file",
+     "action": "<tool>{\"name\": \"write_file\", \"args\": {\"content\": \"* { box-sizing: border-box; }\\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\\n\\n/* section 0 */\\n.pf-s0 { margin: 0; font-family: system-ui, ",
+     "obs": "Wrote 2829 chars to styles.css."
+    },
+    {
+     "kind": "run_checks",
+     "action": "<tool>{\"name\": \"run_checks\", \"args\": {}}</tool>",
+     "obs": "162/162 checks pass at width 375px."
+    },
+    {
+     "kind": "render",
+     "action": "<tool>{\"name\": \"render\", \"args\": {\"state\": \"default\", \"width\": 300}}</tool>",
+     "obs": "Rendered at width 300px (w300|default|default).\npage scrollWidth=300px\n[s0_pt] <section> \"Yearly billing Save 2 months with yearly billing. Starter$0 ...\" box=(0,24,300x263)\n[s0_switch] <div> \"Yearly billing\" box=(16,24,268x39)\n[s0_yearly_btn] <button> \"Yearly billing\" box=(16,24,268x39)\n[s0_yearly_"
+    },
+    {
+     "kind": "render",
+     "action": "<tool>{\"name\": \"render\", \"args\": {\"state\": \"default\", \"width\": 1600}}</tool>",
+     "obs": "Rendered at width 1600px (w1600|default|default).\npage scrollWidth=1600px\n[s0_pt] <section> \"Yearly billing Save 2 months with yearly billing. Starter$0 ...\" box=(420,24,760x153)\n[s0_switch] <div> \"Yearly billing\" box=(436,24,728x39)\n[s0_yearly_btn] <button> \"Yearly billing\" box=(436,24,728x39)\n[s0_"
+    },
+    {
+     "kind": "render",
+     "action": "<tool>{\"name\": \"render\", \"args\": {\"state\": \"expanded\", \"width\": 375}}</tool>",
+     "obs": "Rendered at width 375px (w375|default|expanded).\npage scrollWidth=375px\n[s0_pt] <section> \"Yearly billing Save 2 months with yearly billing. Starter$0 ...\" box=(0,24,375x316)\n[s0_switch] <div> \"Yearly billing\" box=(16,24,343x39)\n[s0_yearly_btn] <button> \"Yearly billing\" box=(16,24,343x39)\n[s0_yearly"
+    },
+    {
+     "kind": "empty",
+     "action": "",
+     "obs": "No valid tool call found. Use <tool>{\"name\": ..., \"args\": {...}}</tool>."
+    },
+    {
+     "kind": "submit",
+     "action": "<tool>{\"name\": \"submit\", \"args\": {\"message\": \"Fixed all 4 layout bugs: removed absolute positioning from .pf-s0 .pt, removed fixed height from .pf-s0 elements, replaced fixed width on .pf-s0 .switch button with responsive width, and replaced fixed-width grid columns in .pf-s0 .tiers with a responsiv",
+     "obs": "Submitted."
+    }
+   ]
+  },
+  "base_low": {
+   "success": true,
+   "submitted": true,
+   "tokens": 8353,
+   "turns": [
+    {
+     "kind": "run_checks",
+     "action": "<tool>{\"name\": \"run_checks\", \"args\": {}}</tool>",
+     "obs": "154/162 checks pass at width 375px.\nFAIL inview:s0_pt: s0_pt spans x=0..760 outside the 375px viewport\nFAIL inview:s0_switch: s0_switch spans x=16..744 outside the 375px viewport\nFAIL inview:s0_tb: s0_tb spans x=285..491 outside the 375px viewport\nFAIL inview:s0_tbp: s0_tbp spans x=285..491 outside "
+    },
+    {
+     "kind": "cutoff",
+     "action": "long=\"Business for growing companies\">Business</h3><p data-pf-id=\"s0_tbp\">$49</p></div>\n  </div>\n</section>\n</section>\n```\n\nYes, `.pf-s0 *, .pf-s0 { box-sizing: border-box; height: 24px; }` is definitely a bug. It's forcing everything to be 24px high.\n\nLet's list the bugs I've found so far:\n1. `.pf-",
+     "obs": "No valid tool call found. Use <tool>{\"name\": ..., \"args\": {...}}</tool>."
+    },
+    {
+     "kind": "write_file",
+     "action": "<tool>{\"name\": \"write_file\", \"args\": {\"content\": \"* { box-sizing: border-box; }\\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\\n\\n/* section 0 */\\n.pf-s0 *, .pf-s0 { box-sizing: border-box; }",
+     "obs": "Wrote 2874 chars to styles.css."
+    },
+    {
+     "kind": "run_checks",
+     "action": "<tool>{\"name\": \"run_checks\", \"args\": {}}</tool>",
+     "obs": "162/162 checks pass at width 375px."
+    },
+    {
+     "kind": "render",
+     "action": "<tool>{\"name\": \"render\", \"args\": {\"width\": 1600, \"state\": \"default\"}}</tool>",
+     "obs": "Rendered at width 1600px (w1600|default|default).\npage scrollWidth=1600px\n[s0_pt] <section> \"Yearly billing Save 2 months with yearly billing. Starter$0 ...\" box=(420,24,760x153)\n[s0_switch] <div> \"Yearly billing\" box=(436,24,728x39)\n[s0_yearly_btn] <button> \"Yearly billing\" box=(436,24,728x39)\n[s0_"
+    },
+    {
+     "kind": "submit",
+     "action": "<tool>{\"name\": \"submit\", \"args\": {\"message\": \"Fixed all 4 layout bugs: removed fixed height in section 0, removed absolute positioning in section 0, made the yearly billing button responsive, and made the pricing tiers grid responsive.\"}}</tool>",
+     "obs": "Submitted."
+    }
+   ]
+  },
+  "rl_low10": {
+   "success": true,
+   "submitted": true,
+   "tokens": 10202,
+   "turns": [
+    {
+     "kind": "run_checks",
+     "action": "<tool>{\"name\": \"run_checks\", \"args\": {}}</tool>",
+     "obs": "154/162 checks pass at width 375px.\nFAIL inview:s0_pt: s0_pt spans x=0..760 outside the 375px viewport\nFAIL inview:s0_switch: s0_switch spans x=16..744 outside the 375px viewport\nFAIL inview:s0_tb: s0_tb spans x=285..491 outside the 375px viewport\nFAIL inview:s0_tbp: s0_tbp spans x=285..491 outside "
+    },
+    {
+     "kind": "cutoff",
+     "action": "px; margin: 24px auto; padding: 0 16px; position: absolute; top: 0; left: 0; }`\n\nIf it's `position: absolute; left: 0;`, then `margin: 24px auto;` won't center it.\n\nLet's try to fix the obvious ones first.\n\n1. `.pf-s0 .switch button`: `width: 600px;` -> `width: 100%; max-width: 600px;` (or just remo",
+     "obs": "No valid tool call found. Use <tool>{\"name\": ..., \"args\": {...}}</tool>."
+    },
+    {
+     "kind": "write_file",
+     "action": "<tool>{\"name\": \"write_file\", \"args\": {\"content\": \"* { box-sizing: border-box; }\\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\\n\\n/* section 0 */\\n.pf-s0 *, .pf-s0 { box-sizing: border-box; }",
+     "obs": "Wrote 2861 chars to styles.css."
+    },
+    {
+     "kind": "run_checks",
+     "action": "<tool>{\"name\": \"run_checks\", \"args\": {}}</tool>",
+     "obs": "162/162 checks pass at width 375px."
+    },
+    {
+     "kind": "render",
+     "action": "<tool>{\"name\": \"render\", \"args\": {\"width\": 1600, \"state\": \"default\"}}</tool>",
+     "obs": "Rendered at width 1600px (w1600|default|default).\npage scrollWidth=1600px\n[s0_pt] <section> \"Yearly billing Save 2 months with yearly billing. Starter$0 ...\" box=(420,24,760x153)\n[s0_switch] <div> \"Yearly billing\" box=(436,24,728x39)\n[s0_yearly_btn] <button> \"Yearly billing\" box=(436,24,117x39)\n[s0_"
+    },
+    {
+     "kind": "render",
+     "action": "<tool>{\"name\": \"render\", \"args\": {\"width\": 1600, \"state\": \"expanded\"}}</tool>",
+     "obs": "Rendered at width 1600px (w1600|default|expanded).\npage scrollWidth=1600px\n[s0_pt] <section> \"Yearly billing Save 2 months with yearly billing. Starter$0 ...\" box=(420,24,760x206)\n[s0_switch] <div> \"Yearly billing\" box=(436,24,728x39)\n[s0_yearly_btn] <button> \"Yearly billing\" box=(436,24,117x39)\n[s0"
+    },
+    {
+     "kind": "render",
+     "action": "<tool>{\"name\": \"render\", \"args\": {\"width\": 300, \"state\": \"default\"}}</tool>",
+     "obs": "Rendered at width 300px (w300|default|default).\npage scrollWidth=300px\n[s0_pt] <section> \"Yearly billing Save 2 months with yearly billing. Starter$0 ...\" box=(0,24,300x263)\n[s0_switch] <div> \"Yearly billing\" box=(16,24,268x39)\n[s0_yearly_btn] <button> \"Yearly billing\" box=(16,24,117x39)\n[s0_yearly_"
+    },
+    {
+     "kind": "submit",
+     "action": "<tool>{\"name\": \"submit\", \"args\": {\"message\": \"Fixed all layout bugs: removed fixed heights in section 0, removed absolute positioning and fixed widths that caused overflow, and implemented a responsive grid for the tiers section.\"}}</tool>",
+     "obs": "Submitted."
+    }
+   ]
+  },
+  "fixed_low": {
+   "success": true,
+   "submitted": true,
+   "tokens": 10872,
+   "turns": [
+    {
+     "kind": "list_files",
+     "action": "<tool>{\"name\": \"list_files\", \"args\": {}}</tool>",
+     "obs": "index.html\nstyles.css"
+    },
+    {
+     "kind": "run_checks",
+     "action": "<tool>{\"name\": \"run_checks\", \"args\": {}}</tool>",
+     "obs": "154/162 checks pass at width 375px.\nFAIL inview:s0_pt: s0_pt spans x=0..760 outside the 375px viewport\nFAIL inview:s0_switch: s0_switch spans x=16..744 outside the 375px viewport\nFAIL inview:s0_tb: s0_tb spans x=285..491 outside the 375px viewport\nFAIL inview:s0_tbp: s0_tbp spans x=285..491 outside "
+    },
+    {
+     "kind": "render",
+     "action": "<tool>{\"name\": \"render\", \"args\": {\"state\": \"default\", \"width\": 375}}</tool>",
+     "obs": "Rendered at width 375px (w375|default|default).\npage scrollWidth=760px  <-- wider than the 375px viewport (horizontal scroll)\n[s0_pt] <section> \"Yearly billing Save 2 months with yearly billing. Starter$0 ...\" box=(0,24,760x24) ; extends outside viewport (x 0..760)\n[s0_switch] <div> \"Yearly billing\""
+    },
+    {
+     "kind": "write_file",
+     "action": "<tool>{\"name\": \"write_file\", \"args\": {\"content\": \"* { box-sizing: border-box; }\\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\\n\\n/* section 0 */\\n.pf-s0 { margin: 0; font-family: system-ui, ",
+     "obs": "Wrote 2830 chars to styles.css."
+    },
+    {
+     "kind": "run_checks",
+     "action": "<tool>{\"name\": \"run_checks\", \"args\": {}}</tool>",
+     "obs": "162/162 checks pass at width 375px."
+    },
+    {
+     "kind": "render",
+     "action": "<tool>{\"name\": \"render\", \"args\": {\"state\": \"expanded\", \"width\": 1600}}</tool>",
+     "obs": "Rendered at width 1600px (w1600|default|expanded).\npage scrollWidth=1600px\n[s0_pt] <section> \"Yearly billing Save 2 months with yearly billing. Starter$0 ...\" box=(420,24,760x206)\n[s0_switch] <div> \"Yearly billing\" box=(436,24,728x39)\n[s0_yearly_btn] <button> \"Yearly billing\" box=(436,24,600x39)\n[s0"
+    },
+    {
+     "kind": "render",
+     "action": "<tool>{\"name\": \"render\", \"args\": {\"state\": \"default\", \"width\": 300}}</tool>",
+     "obs": "Rendered at width 300px (w300|default|default).\npage scrollWidth=300px\n[s0_pt] <section> \"Yearly billing Save 2 months with yearly billing. Starter$0 ...\" box=(0,24,300x263)\n[s0_switch] <div> \"Yearly billing\" box=(16,24,268x39)\n[s0_yearly_btn] <button> \"Yearly billing\" box=(16,24,268x39)\n[s0_yearly_"
+    },
+    {
+     "kind": "cutoff",
+     "action": "}\n```\nWait, the original `s0_tiers` had `repeat(3, 240px)`. If the screen is wide, it would be 720px + gaps.\nIf the screen is 1600px, `s0_pt` is 760px. 720px fits in 760px.\nBut if the screen is 800px, `s0_pt` is 760px. 720px fits.\nIf the screen is 500px, `s0_pt` is 500px (due to padding). 720px does",
+     "obs": "No valid tool call found. Use <tool>{\"name\": ..., \"args\": {...}}</tool>."
+    },
+    {
+     "kind": "submit",
+     "action": "<tool>{\"name\": \"submit\", \"args\": {\"message\": \"Fixed 4 layout bugs: 1) Removed height: 24px from .pf-s0 children, 2) Removed position: absolute from .pf-s0 .pt, 3) Fixed .pf-s0 .switch button width/max-width, 4) Fixed .pf-s0 .tiers grid-template-columns to be responsive and not use fixed widths.\"}}</",
+     "obs": "Submitted."
+    }
+   ]
+  },
+  "sampled_low": {
+   "success": false,
+   "submitted": false,
+   "tokens": 12723,
+   "turns": [
+    {
+     "kind": "run_checks",
+     "action": "<tool>{\"name\": \"run_checks\", \"args\": {}}</tool>",
+     "obs": "154/162 checks pass at width 375px.\nFAIL inview:s0_pt: s0_pt spans x=0..760 outside the 375px viewport\nFAIL inview:s0_switch: s0_switch spans x=16..744 outside the 375px viewport\nFAIL inview:s0_tb: s0_tb spans x=285..491 outside the 375px viewport\nFAIL inview:s0_tbp: s0_tbp spans x=285..491 outside "
+    },
+    {
+     "kind": "cutoff",
+     "action": "thought\nThe user wants me to fix 4 layout bugs.\nI've identified some potential issues in `styles.css`:\n1. `.pf-s0 .pt` has `position: absolute; top: 0; left: 0;`, which might be causing it to not respect the container's width or centering.\n2. `.pf-s0 .switch button` has `width: 600px;`, which is too",
+     "obs": "No valid tool call found. Use <tool>{\"name\": ..., \"args\": {...}}</tool>."
+    },
+    {
+     "kind": "write_file",
+     "action": "<tool>{\"name\": \"write_file\", \"args\": {\"path\": \"styles.css\", \"content\": \"* { box-sizing: border-box; }\\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\\n\\n/* section 0 */\\n.pf-s0 { margin: 0; fo",
+     "obs": "Wrote 2830 chars to styles.css."
+    },
+    {
+     "kind": "run_checks",
+     "action": "<tool>{\"name\": \"run_checks\", \"args\": {}}</tool>",
+     "obs": "162/162 checks pass at width 375px."
+    },
+    {
+     "kind": "render",
+     "action": "<tool>{\"name\": \"render\", \"args\": {\"width\": 1600, \"state\": \"default\"}}</tool>",
+     "obs": "Rendered at width 1600px (w1600|default|default).\npage scrollWidth=1600px\n[s0_pt] <section> \"Yearly billing Save 2 months with yearly billing. Starter$0 ...\" box=(420,24,760x153)\n[s0_switch] <div> \"Yearly billing\" box=(436,24,728x39)\n[s0_yearly_btn] <button> \"Yearly billing\" box=(436,24,600x39)\n[s0_"
+    },
+    {
+     "kind": "render",
+     "action": "<tool>{\"name\": \"render\", \"args\": {\"width\": 1600, \"state\": \"expanded\"}}</tool>",
+     "obs": "Rendered at width 1600px (w1600|default|expanded).\npage scrollWidth=1600px\n[s0_pt] <section> \"Yearly billing Save 2 months with yearly billing. Starter$0 ...\" box=(420,24,760x206)\n[s0_switch] <div> \"Yearly billing\" box=(436,24,728x39)\n[s0_yearly_btn] <button> \"Yearly billing\" box=(436,24,600x39)\n[s0"
+    },
+    {
+     "kind": "write_file",
+     "action": "<tool>{\"name\": \"write_file\", \"args\": {\"path\": \"styles.css\", \"content\": \"* { box-sizing: border-box; }\\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\\n\\n/* section 0 */\\n.pf-s0 { margin: 0; fo",
+     "obs": "Wrote 2862 chars to styles.css."
+    },
+    {
+     "kind": "render",
+     "action": "<tool>{\"name\": \"render\", \"args\": {\"width\": 320, \"state\": \"default\"}}</tool>",
+     "obs": "Rendered at width 320px (w320|default|default).\npage scrollWidth=320px\n[s0_pt] <section> \"Yearly billing Save 2 months with yearly billing. Starter$0 ...\" box=(0,24,320x263)\n[s0_switch] <div> \"Yearly billing\" box=(16,24,288x39)\n[s0_yearly_btn] <button> \"Yearly billing\" box=(16,24,288x39)\n[s0_yearly_"
+    },
+    {
+     "kind": "run_checks",
+     "action": "<tool>{\"name\": \"run_checks\", \"args\": {}}</tool>",
+     "obs": "162/162 checks pass at width 375px."
+    },
+    {
+     "kind": "render",
+     "action": "<tool>{\"name\": \"render\", \"args\": {\"width\": 768, \"state\": \"default\"}}</tool>",
+     "obs": "Rendered at width 768px (w768|default|default).\npage scrollWidth=768px\n[s0_pt] <section> \"Yearly billing Save 2 months with yearly billing. Starter$0 ...\" box=(4,24,760x153)\n[s0_switch] <div> \"Yearly billing\" box=(20,24,728x39)\n[s0_yearly_btn] <button> \"Yearly billing\" box=(84,24,600x39)\n[s0_yearly_"
+    }
+   ]
+  }
+ },
+ "page_snapshots_375px": {
+  "mutated": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>* { box-sizing: border-box; }\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\n\n/* section 0 */\n.pf-s0 *, .pf-s0 { box-sizing: border-box; height: 24px; }\n.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s0 .pt { max-width: 760px; margin: 24px auto; padding: 0 16px; position: absolute; top: 0; left: 0; }\n.pf-s0 .switch button { padding: 8px 14px; border: 1px solid #a78bfa; border-radius: 999px; background: #f5f3ff; font: inherit; overflow-wrap: anywhere; max-width: none; width: 600px; }\n.pf-s0 .note { padding: 8px 12px; border-radius: 8px; background: #ede9fe; overflow-wrap: anywhere; }\n.pf-s0 .tiers { display: grid; grid-template-columns: repeat(3, 240px); gap: 12px; margin-top: 16px; }\n@media (min-width: 560px) { .pf-s0 .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n.pf-s0 .tier { min-width: 0; padding: 16px; border: 1px solid #e5e7eb; border-radius: 12px; }\n.pf-s0 .tier h3 { margin: 0 0 6px; overflow-wrap: anywhere; }\n.pf-s0 .tier p { margin: 0; font-size: 1.5rem; font-weight: 700; }\n\n/* section 1 */\n.pf-s1 *, .pf-s1 { box-sizing: border-box; }\n.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s1 .shop { padding: 24px 16px; }\n.pf-s1 .product { display: flex; flex-direction: column; gap: 16px; max-width: 720px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }\n@media (min-width: 640px) { .pf-s1 .product { flex-direction: row; } }\n.pf-s1 .thumb { flex: 0 0 160px; height: 160px; border-radius: 8px; background: linear-gradient(135deg, #fde68a, #f59e0b); }\n.pf-s1 .info { flex: 1 1 auto; min-width: 0; }\n.pf-s1 .info h2 { margin: 0 0 4px; font-size: 1.25rem; overflow-wrap: anywhere; }\n.pf-s1 .price { margin: 0 0 8px; font-weight: 700; }\n.pf-s1 .info p { overflow-wrap: anywhere; }\n.pf-s1 .info button { padding: 10px 16px; border: 0; border-radius: 8px; background: #111827; color: #fff; font: inherit; overflow-wrap: anywhere; max-width: 100%; }\n\n/* section 2 */\n.pf-s2 *, .pf-s2 { box-sizing: border-box; }\n.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s2 .grid { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 16px; max-width: 1200px; margin: 0 auto; }\n@media (min-width: 560px) { .pf-s2 .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n@media (min-width: 1000px) { .pf-s2 .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }\n.pf-s2 .item { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; min-width: 0; }\n.pf-s2 .ph { height: 120px; border-radius: 8px; background: #e0e7ff; margin-bottom: 8px; }\n.pf-s2 .item h3 { margin: 0 0 4px; font-size: 1rem; overflow-wrap: anywhere; }\n.pf-s2 .item p { margin: 0; color: #6b7280; }\n</style>\n</head>\n<body>\n<main class=\"pf-page\">\n<section class=\"pf-s0\">\n<section class=\"pt\" data-pf-id=\"s0_pt\">\n  <div class=\"switch\" data-pf-id=\"s0_switch\">\n    <button data-pf-id=\"s0_yearly_btn\" data-pf-toggle=\"s0_yearly_note\" data-pf-long=\"Show the discount for yearly billing\">Yearly billing</button>\n  </div>\n  <p class=\"note\" data-pf-id=\"s0_yearly_note\" hidden data-pf-long=\"Pay yearly and get two months free on every plan, billed once per year with a full refund available within the first thirty days.\">Save 2 months with yearly billing.</p>\n  <div class=\"tiers\" data-pf-id=\"s0_tiers\">\n    <div class=\"tier\" data-pf-id=\"s0_tier_a\" data-pf-noovl=\"s0_t\"><h3 data-pf-id=\"s0_ta\" data-pf-long=\"Starter for side projects\">Starter</h3><p data-pf-id=\"s0_tap\">$0</p></div>\n    <div class=\"tier\" data-pf-id=\"s0_tier_b\" data-pf-noovl=\"s0_t\"><h3 data-pf-id=\"s0_tb\" data-pf-long=\"Business for growing companies\">Business</h3><p data-pf-id=\"s0_tbp\">$49</p></div>\n  </div>\n</section>\n</section>\n<section class=\"pf-s1\">\n<main class=\"shop\">\n  <article class=\"product\" data-pf-id=\"s1_product\">\n    <div class=\"thumb\" data-pf-id=\"s1_thumb\" data-pf-noovl=\"s1_p\"></div>\n    <div class=\"info\" data-pf-id=\"s1_info\" data-pf-noovl=\"s1_p\">\n      <h2 data-pf-id=\"s1_pname\" data-pf-long=\"Ergonomic aluminium laptop stand with adjustable height\">Laptop stand</h2>\n      <p class=\"price\" data-pf-id=\"s1_price\">$49.00</p>\n      <p data-pf-id=\"s1_blurb\" data-pf-long=\"Raises your screen to eye level, folds flat for travel, and works with laptops from eleven to seventeen inches.\">Raises your screen to eye level.</p>\n      <button data-pf-id=\"s1_add\" data-pf-long=\"Add this item to your shopping cart\">Add to cart</button>\n    </div>\n  </article>\n</main>\n</section>\n<section class=\"pf-s2\">\n<section class=\"grid\" data-pf-id=\"s2_grid\">\n  <div class=\"item\" data-pf-id=\"s2_i1\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i1_name\" data-pf-long=\"Organic cotton crewneck sweater in oatmeal\">Sweater</h3><p data-pf-id=\"s2_i1_price\">$68</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i2\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i2_name\" data-pf-long=\"Waterproof hiking boots with recycled soles\">Boots</h3><p data-pf-id=\"s2_i2_price\">$140</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i3\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i3_name\" data-pf-long=\"Merino wool beanie, one size fits most\">Beanie</h3><p data-pf-id=\"s2_i3_price\">$24</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i4\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i4_name\" data-pf-long=\"Insulated stainless steel water bottle, one litre\">Bottle</h3><p data-pf-id=\"s2_i4_price\">$32</p></div>\n</section>\n</section>\n</main>\n<script>\ndocument.querySelectorAll('[data-pf-toggle]').forEach(function (b) {\n  b.addEventListener('click', function () {\n    var t = document.querySelector('[data-pf-id=\"' + b.getAttribute('data-pf-toggle') + '\"]');\n    t.hidden = !t.hidden;\n  });\n});\n</script>\n\n</body>\n</html>\n",
+  "original": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>* { box-sizing: border-box; }\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\n\n/* section 0 */\n.pf-s0 *, .pf-s0 { box-sizing: border-box; }\n.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s0 .pt { max-width: 760px; margin: 24px auto; padding: 0 16px; }\n.pf-s0 .switch button { padding: 8px 14px; border: 1px solid #a78bfa; border-radius: 999px; background: #f5f3ff; font: inherit; overflow-wrap: anywhere; max-width: 100%; }\n.pf-s0 .note { padding: 8px 12px; border-radius: 8px; background: #ede9fe; overflow-wrap: anywhere; }\n.pf-s0 .tiers { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }\n@media (min-width: 560px) { .pf-s0 .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n.pf-s0 .tier { min-width: 0; padding: 16px; border: 1px solid #e5e7eb; border-radius: 12px; }\n.pf-s0 .tier h3 { margin: 0 0 6px; overflow-wrap: anywhere; }\n.pf-s0 .tier p { margin: 0; font-size: 1.5rem; font-weight: 700; }\n\n/* section 1 */\n.pf-s1 *, .pf-s1 { box-sizing: border-box; }\n.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s1 .shop { padding: 24px 16px; }\n.pf-s1 .product { display: flex; flex-direction: column; gap: 16px; max-width: 720px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }\n@media (min-width: 640px) { .pf-s1 .product { flex-direction: row; } }\n.pf-s1 .thumb { flex: 0 0 160px; height: 160px; border-radius: 8px; background: linear-gradient(135deg, #fde68a, #f59e0b); }\n.pf-s1 .info { flex: 1 1 auto; min-width: 0; }\n.pf-s1 .info h2 { margin: 0 0 4px; font-size: 1.25rem; overflow-wrap: anywhere; }\n.pf-s1 .price { margin: 0 0 8px; font-weight: 700; }\n.pf-s1 .info p { overflow-wrap: anywhere; }\n.pf-s1 .info button { padding: 10px 16px; border: 0; border-radius: 8px; background: #111827; color: #fff; font: inherit; overflow-wrap: anywhere; max-width: 100%; }\n\n/* section 2 */\n.pf-s2 *, .pf-s2 { box-sizing: border-box; }\n.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s2 .grid { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 16px; max-width: 1200px; margin: 0 auto; }\n@media (min-width: 560px) { .pf-s2 .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n@media (min-width: 1000px) { .pf-s2 .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }\n.pf-s2 .item { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; min-width: 0; }\n.pf-s2 .ph { height: 120px; border-radius: 8px; background: #e0e7ff; margin-bottom: 8px; }\n.pf-s2 .item h3 { margin: 0 0 4px; font-size: 1rem; overflow-wrap: anywhere; }\n.pf-s2 .item p { margin: 0; color: #6b7280; }\n</style>\n</head>\n<body>\n<main class=\"pf-page\">\n<section class=\"pf-s0\">\n<section class=\"pt\" data-pf-id=\"s0_pt\">\n  <div class=\"switch\" data-pf-id=\"s0_switch\">\n    <button data-pf-id=\"s0_yearly_btn\" data-pf-toggle=\"s0_yearly_note\" data-pf-long=\"Show the discount for yearly billing\">Yearly billing</button>\n  </div>\n  <p class=\"note\" data-pf-id=\"s0_yearly_note\" hidden data-pf-long=\"Pay yearly and get two months free on every plan, billed once per year with a full refund available within the first thirty days.\">Save 2 months with yearly billing.</p>\n  <div class=\"tiers\" data-pf-id=\"s0_tiers\">\n    <div class=\"tier\" data-pf-id=\"s0_tier_a\" data-pf-noovl=\"s0_t\"><h3 data-pf-id=\"s0_ta\" data-pf-long=\"Starter for side projects\">Starter</h3><p data-pf-id=\"s0_tap\">$0</p></div>\n    <div class=\"tier\" data-pf-id=\"s0_tier_b\" data-pf-noovl=\"s0_t\"><h3 data-pf-id=\"s0_tb\" data-pf-long=\"Business for growing companies\">Business</h3><p data-pf-id=\"s0_tbp\">$49</p></div>\n  </div>\n</section>\n</section>\n<section class=\"pf-s1\">\n<main class=\"shop\">\n  <article class=\"product\" data-pf-id=\"s1_product\">\n    <div class=\"thumb\" data-pf-id=\"s1_thumb\" data-pf-noovl=\"s1_p\"></div>\n    <div class=\"info\" data-pf-id=\"s1_info\" data-pf-noovl=\"s1_p\">\n      <h2 data-pf-id=\"s1_pname\" data-pf-long=\"Ergonomic aluminium laptop stand with adjustable height\">Laptop stand</h2>\n      <p class=\"price\" data-pf-id=\"s1_price\">$49.00</p>\n      <p data-pf-id=\"s1_blurb\" data-pf-long=\"Raises your screen to eye level, folds flat for travel, and works with laptops from eleven to seventeen inches.\">Raises your screen to eye level.</p>\n      <button data-pf-id=\"s1_add\" data-pf-long=\"Add this item to your shopping cart\">Add to cart</button>\n    </div>\n  </article>\n</main>\n</section>\n<section class=\"pf-s2\">\n<section class=\"grid\" data-pf-id=\"s2_grid\">\n  <div class=\"item\" data-pf-id=\"s2_i1\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i1_name\" data-pf-long=\"Organic cotton crewneck sweater in oatmeal\">Sweater</h3><p data-pf-id=\"s2_i1_price\">$68</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i2\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i2_name\" data-pf-long=\"Waterproof hiking boots with recycled soles\">Boots</h3><p data-pf-id=\"s2_i2_price\">$140</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i3\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i3_name\" data-pf-long=\"Merino wool beanie, one size fits most\">Beanie</h3><p data-pf-id=\"s2_i3_price\">$24</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i4\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i4_name\" data-pf-long=\"Insulated stainless steel water bottle, one litre\">Bottle</h3><p data-pf-id=\"s2_i4_price\">$32</p></div>\n</section>\n</section>\n</main>\n<script>\ndocument.querySelectorAll('[data-pf-toggle]').forEach(function (b) {\n  b.addEventListener('click', function () {\n    var t = document.querySelector('[data-pf-id=\"' + b.getAttribute('data-pf-toggle') + '\"]');\n    t.hidden = !t.hidden;\n  });\n});\n</script>\n\n</body>\n</html>\n",
+  "base_default": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>* { box-sizing: border-box; }\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\n\n/* section 0 */\n.pf-s0 *, .pf-s0 { box-sizing: border-box; height: 24px; }\n.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s0 .pt { max-width: 760px; margin: 24px auto; padding: 0 16px; position: absolute; top: 0; left: 0; }\n.pf-s0 .switch button { padding: 8px 14px; border: 1px solid #a78bfa; border-radius: 999px; background: #f5f3ff; font: inherit; overflow-wrap: anywhere; max-width: none; width: 600px; }\n.pf-s0 .note { padding: 8px 12px; border-radius: 8px; background: #ede9fe; overflow-wrap: anywhere; }\n.pf-s0 .tiers { display: grid; grid-template-columns: repeat(3, 240px); gap: 12px; margin-top: 16px; }\n@media (min-width: 560px) { .pf-s0 .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n.pf-s0 .tier { min-width: 0; padding: 16px; border: 1px solid #e5e7eb; border-radius: 12px; }\n.pf-s0 .tier h3 { margin: 0 0 6px; overflow-wrap: anywhere; }\n.pf-s0 .tier p { margin: 0; font-size: 1.5rem; font-weight: 700; }\n\n/* section 1 */\n.pf-s1 *, .pf-s1 { box-sizing: border-box; }\n.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s1 .shop { padding: 24px 16px; }\n.pf-s1 .product { display: flex; flex-direction: column; gap: 16px; max-width: 720px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }\n@media (min-width: 640px) { .pf-s1 .product { flex-direction: row; } }\n.pf-s1 .thumb { flex: 0 0 160px; height: 160px; border-radius: 8px; background: linear-gradient(135deg, #fde68a, #f59e0b); }\n.pf-s1 .info { flex: 1 1 auto; min-width: 0; }\n.pf-s1 .info h2 { margin: 0 0 4px; font-size: 1.25rem; overflow-wrap: anywhere; }\n.pf-s1 .price { margin: 0 0 8px; font-weight: 700; }\n.pf-s1 .info p { overflow-wrap: anywhere; }\n.pf-s1 .info button { padding: 10px 16px; border: 0; border-radius: 8px; background: #111827; color: #fff; font: inherit; overflow-wrap: anywhere; max-width: 100%; }\n\n/* section 2 */\n.pf-s2 *, .pf-s2 { box-sizing: border-box; }\n.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s2 .grid { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 16px; max-width: 1200px; margin: 0 auto; }\n@media (min-width: 560px) { .pf-s2 .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n@media (min-width: 1000px) { .pf-s2 .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }\n.pf-s2 .item { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; min-width: 0; }\n.pf-s2 .ph { height: 120px; border-radius: 8px; background: #e0e7ff; margin-bottom: 8px; }\n.pf-s2 .item h3 { margin: 0 0 4px; font-size: 1rem; overflow-wrap: anywhere; }\n.pf-s2 .item p { margin: 0; color: #6b7280; }\n</style>\n</head>\n<body>\n<main class=\"pf-page\">\n<section class=\"pf-s0\">\n<section class=\"pt\" data-pf-id=\"s0_pt\">\n  <div class=\"switch\" data-pf-id=\"s0_switch\">\n    <button data-pf-id=\"s0_yearly_btn\" data-pf-toggle=\"s0_yearly_note\" data-pf-long=\"Show the discount for yearly billing\">Yearly billing</button>\n  </div>\n  <p class=\"note\" data-pf-id=\"s0_yearly_note\" hidden data-pf-long=\"Pay yearly and get two months free on every plan, billed once per year with a full refund available within the first thirty days.\">Save 2 months with yearly billing.</p>\n  <div class=\"tiers\" data-pf-id=\"s0_tiers\">\n    <div class=\"tier\" data-pf-id=\"s0_tier_a\" data-pf-noovl=\"s0_t\"><h3 data-pf-id=\"s0_ta\" data-pf-long=\"Starter for side projects\">Starter</h3><p data-pf-id=\"s0_tap\">$0</p></div>\n    <div class=\"tier\" data-pf-id=\"s0_tier_b\" data-pf-noovl=\"s0_t\"><h3 data-pf-id=\"s0_tb\" data-pf-long=\"Business for growing companies\">Business</h3><p data-pf-id=\"s0_tbp\">$49</p></div>\n  </div>\n</section>\n</section>\n<section class=\"pf-s1\">\n<main class=\"shop\">\n  <article class=\"product\" data-pf-id=\"s1_product\">\n    <div class=\"thumb\" data-pf-id=\"s1_thumb\" data-pf-noovl=\"s1_p\"></div>\n    <div class=\"info\" data-pf-id=\"s1_info\" data-pf-noovl=\"s1_p\">\n      <h2 data-pf-id=\"s1_pname\" data-pf-long=\"Ergonomic aluminium laptop stand with adjustable height\">Laptop stand</h2>\n      <p class=\"price\" data-pf-id=\"s1_price\">$49.00</p>\n      <p data-pf-id=\"s1_blurb\" data-pf-long=\"Raises your screen to eye level, folds flat for travel, and works with laptops from eleven to seventeen inches.\">Raises your screen to eye level.</p>\n      <button data-pf-id=\"s1_add\" data-pf-long=\"Add this item to your shopping cart\">Add to cart</button>\n    </div>\n  </article>\n</main>\n</section>\n<section class=\"pf-s2\">\n<section class=\"grid\" data-pf-id=\"s2_grid\">\n  <div class=\"item\" data-pf-id=\"s2_i1\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i1_name\" data-pf-long=\"Organic cotton crewneck sweater in oatmeal\">Sweater</h3><p data-pf-id=\"s2_i1_price\">$68</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i2\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i2_name\" data-pf-long=\"Waterproof hiking boots with recycled soles\">Boots</h3><p data-pf-id=\"s2_i2_price\">$140</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i3\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i3_name\" data-pf-long=\"Merino wool beanie, one size fits most\">Beanie</h3><p data-pf-id=\"s2_i3_price\">$24</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i4\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i4_name\" data-pf-long=\"Insulated stainless steel water bottle, one litre\">Bottle</h3><p data-pf-id=\"s2_i4_price\">$32</p></div>\n</section>\n</section>\n</main>\n<script>\ndocument.querySelectorAll('[data-pf-toggle]').forEach(function (b) {\n  b.addEventListener('click', function () {\n    var t = document.querySelector('[data-pf-id=\"' + b.getAttribute('data-pf-toggle') + '\"]');\n    t.hidden = !t.hidden;\n  });\n});\n</script>\n\n</body>\n</html>\n",
+  "base_low": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>* { box-sizing: border-box; }\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\n\n/* section 0 */\n.pf-s0 *, .pf-s0 { box-sizing: border-box; }\n.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s0 .pt { max-width: 760px; margin: 24px auto; padding: 0 16px; }\n.pf-s0 .switch button { padding: 8px 14px; border: 1px solid #a78bfa; border-radius: 999px; background: #f5f3ff; font: inherit; overflow-wrap: anywhere; max-width: 100%; width: 100%; }\n.pf-s0 .note { padding: 8px 12px; border-radius: 8px; background: #ede9fe; overflow-wrap: anywhere; }\n.pf-s0 .tiers { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }\n@media (min-width: 560px) { .pf-s0 .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n@media (min-width: 760px) { .pf-s0 .tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }\n.pf-s0 .tier { min-width: 0; padding: 16px; border: 1px solid #e5e7eb; border-radius: 12px; }\n.pf-s0 .tier h3 { margin: 0 0 6px; overflow-wrap: anywhere; }\n.pf-s0 .tier p { margin: 0; font-size: 1.5rem; font-weight: 700; }\n\n/* section 1 */\n.pf-s1 *, .pf-s1 { box-sizing: border-box; }\n.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s1 .shop { padding: 24px 16px; }\n.pf-s1 .product { display: flex; flex-direction: column; gap: 16px; max-width: 720px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }\n@media (min-width: 640px) { .pf-s1 .product { flex-direction: row; } }\n.pf-s1 .thumb { flex: 0 0 160px; height: 160px; border-radius: 8px; background: linear-gradient(135deg, #fde68a, #f59e0b); }\n.pf-s1 .info { flex: 1 1 auto; min-width: 0; }\n.pf-s1 .info h2 { margin: 0 0 4px; font-size: 1.25rem; overflow-wrap: anywhere; }\n.pf-s1 .price { margin: 0 0 8px; font-weight: 700; }\n.pf-s1 .info p { overflow-wrap: anywhere; }\n.pf-s1 .info button { padding: 10px 16px; border: 0; border-radius: 8px; background: #111827; color: #fff; font: inherit; overflow-wrap: anywhere; max-width: 100%; }\n\n/* section 2 */\n.pf-s2 *, .pf-s2 { box-sizing: border-box; }\n.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s2 .grid { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 16px; max-width: 1200px; margin: 0 auto; }\n@media (min-width: 560px) { .pf-s2 .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n@media (min-width: 1000px) { .pf-s2 .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }\n.pf-s2 .item { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; min-width: 0; }\n.pf-s2 .ph { height: 120px; border-radius: 8px; background: #e0e7ff; margin-bottom: 8px; }\n.pf-s2 .item h3 { margin: 0 0 4px; font-size: 1rem; overflow-wrap: anywhere; }\n.pf-s2 .item p { margin: 0; color: #6b7280; }</style>\n</head>\n<body>\n<main class=\"pf-page\">\n<section class=\"pf-s0\">\n<section class=\"pt\" data-pf-id=\"s0_pt\">\n  <div class=\"switch\" data-pf-id=\"s0_switch\">\n    <button data-pf-id=\"s0_yearly_btn\" data-pf-toggle=\"s0_yearly_note\" data-pf-long=\"Show the discount for yearly billing\">Yearly billing</button>\n  </div>\n  <p class=\"note\" data-pf-id=\"s0_yearly_note\" hidden data-pf-long=\"Pay yearly and get two months free on every plan, billed once per year with a full refund available within the first thirty days.\">Save 2 months with yearly billing.</p>\n  <div class=\"tiers\" data-pf-id=\"s0_tiers\">\n    <div class=\"tier\" data-pf-id=\"s0_tier_a\" data-pf-noovl=\"s0_t\"><h3 data-pf-id=\"s0_ta\" data-pf-long=\"Starter for side projects\">Starter</h3><p data-pf-id=\"s0_tap\">$0</p></div>\n    <div class=\"tier\" data-pf-id=\"s0_tier_b\" data-pf-noovl=\"s0_t\"><h3 data-pf-id=\"s0_tb\" data-pf-long=\"Business for growing companies\">Business</h3><p data-pf-id=\"s0_tbp\">$49</p></div>\n  </div>\n</section>\n</section>\n<section class=\"pf-s1\">\n<main class=\"shop\">\n  <article class=\"product\" data-pf-id=\"s1_product\">\n    <div class=\"thumb\" data-pf-id=\"s1_thumb\" data-pf-noovl=\"s1_p\"></div>\n    <div class=\"info\" data-pf-id=\"s1_info\" data-pf-noovl=\"s1_p\">\n      <h2 data-pf-id=\"s1_pname\" data-pf-long=\"Ergonomic aluminium laptop stand with adjustable height\">Laptop stand</h2>\n      <p class=\"price\" data-pf-id=\"s1_price\">$49.00</p>\n      <p data-pf-id=\"s1_blurb\" data-pf-long=\"Raises your screen to eye level, folds flat for travel, and works with laptops from eleven to seventeen inches.\">Raises your screen to eye level.</p>\n      <button data-pf-id=\"s1_add\" data-pf-long=\"Add this item to your shopping cart\">Add to cart</button>\n    </div>\n  </article>\n</main>\n</section>\n<section class=\"pf-s2\">\n<section class=\"grid\" data-pf-id=\"s2_grid\">\n  <div class=\"item\" data-pf-id=\"s2_i1\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i1_name\" data-pf-long=\"Organic cotton crewneck sweater in oatmeal\">Sweater</h3><p data-pf-id=\"s2_i1_price\">$68</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i2\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i2_name\" data-pf-long=\"Waterproof hiking boots with recycled soles\">Boots</h3><p data-pf-id=\"s2_i2_price\">$140</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i3\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i3_name\" data-pf-long=\"Merino wool beanie, one size fits most\">Beanie</h3><p data-pf-id=\"s2_i3_price\">$24</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i4\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i4_name\" data-pf-long=\"Insulated stainless steel water bottle, one litre\">Bottle</h3><p data-pf-id=\"s2_i4_price\">$32</p></div>\n</section>\n</section>\n</main>\n<script>\ndocument.querySelectorAll('[data-pf-toggle]').forEach(function (b) {\n  b.addEventListener('click', function () {\n    var t = document.querySelector('[data-pf-id=\"' + b.getAttribute('data-pf-toggle') + '\"]');\n    t.hidden = !t.hidden;\n  });\n});\n</script>\n\n</body>\n</html>\n",
+  "fixed_default": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>* { box-sizing: border-box; }\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\n\n/* section 0 */\n.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s0 .pt { max-width: 760px; margin: 24px auto; padding: 0 16px; }\n.pf-s0 .switch button { padding: 8px 14px; border: 1px solid #a78bfa; border-radius: 999px; background: #f5f3ff; font: inherit; overflow-wrap: anywhere; width: 100%; max-width: 600px; }\n.pf-s0 .note { padding: 8px 12px; border-radius: 8px; background: #ede9fe; overflow-wrap: anywhere; }\n.pf-s0 .tiers { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }\n@media (min-width: 560px) { .pf-s0 .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n@media (min-width: 800px) { .pf-s0 .tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }\n.pf-s0 .tier { min-width: 0; padding: 16px; border: 1px solid #e5e7eb; border-radius: 12px; }\n.pf-s0 .tier h3 { margin: 0 0 6px; overflow-wrap: anywhere; }\n.pf-s0 .tier p { margin: 0; font-size: 1.5rem; font-weight: 700; }\n\n/* section 1 */\n.pf-s1 *, .pf-s1 { box-sizing: border-box; }\n.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s1 .shop { padding: 24px 16px; }\n.pf-s1 .product { display: flex; flex-direction: column; gap: 16px; max-width: 720px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }\n@media (min-width: 640px) { .pf-s1 .product { flex-direction: row; } }\n.pf-s1 .thumb { flex: 0 0 160px; height: 160px; border-radius: 8px; background: linear-gradient(135deg, #fde68a, #f59e0b); }\n.pf-s1 .info { flex: 1 1 auto; min-width: 0; }\n.pf-s1 .info h2 { margin: 0 0 4px; font-size: 1.25rem; overflow-wrap: anywhere; }\n.pf-s1 .price { margin: 0 0 8px; font-weight: 700; }\n.pf-s1 .info p { overflow-wrap: anywhere; }\n.pf-s1 .info button { padding: 10px 16px; border: 0; border-radius: 8px; background: #111827; color: #fff; font: inherit; overflow-wrap: anywhere; max-width: 100%; }\n\n/* section 2 */\n.pf-s2 *, .pf-s2 { box-sizing: border-box; }\n.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s2 .grid { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 16px; max-width: 1200px; margin: 0 auto; }\n@media (min-width: 560px) { .pf-s2 .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n@media (min-width: 1000px) { .pf-s2 .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }\n.pf-s2 .item { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; min-width: 0; }\n.pf-s2 .ph { height: 120px; border-radius: 8px; background: #e0e7ff; margin-bottom: 8px; }\n.pf-s2 .item h3 { margin: 0 0 4px; font-size: 1rem; overflow-wrap: anywhere; }\n.pf-s2 .item p { margin: 0; color: #6b7280; }</style>\n</head>\n<body>\n<main class=\"pf-page\">\n<section class=\"pf-s0\">\n<section class=\"pt\" data-pf-id=\"s0_pt\">\n  <div class=\"switch\" data-pf-id=\"s0_switch\">\n    <button data-pf-id=\"s0_yearly_btn\" data-pf-toggle=\"s0_yearly_note\" data-pf-long=\"Show the discount for yearly billing\">Yearly billing</button>\n  </div>\n  <p class=\"note\" data-pf-id=\"s0_yearly_note\" hidden data-pf-long=\"Pay yearly and get two months free on every plan, billed once per year with a full refund available within the first thirty days.\">Save 2 months with yearly billing.</p>\n  <div class=\"tiers\" data-pf-id=\"s0_tiers\">\n    <div class=\"tier\" data-pf-id=\"s0_tier_a\" data-pf-noovl=\"s0_t\"><h3 data-pf-id=\"s0_ta\" data-pf-long=\"Starter for side projects\">Starter</h3><p data-pf-id=\"s0_tap\">$0</p></div>\n    <div class=\"tier\" data-pf-id=\"s0_tier_b\" data-pf-noovl=\"s0_t\"><h3 data-pf-id=\"s0_tb\" data-pf-long=\"Business for growing companies\">Business</h3><p data-pf-id=\"s0_tbp\">$49</p></div>\n  </div>\n</section>\n</section>\n<section class=\"pf-s1\">\n<main class=\"shop\">\n  <article class=\"product\" data-pf-id=\"s1_product\">\n    <div class=\"thumb\" data-pf-id=\"s1_thumb\" data-pf-noovl=\"s1_p\"></div>\n    <div class=\"info\" data-pf-id=\"s1_info\" data-pf-noovl=\"s1_p\">\n      <h2 data-pf-id=\"s1_pname\" data-pf-long=\"Ergonomic aluminium laptop stand with adjustable height\">Laptop stand</h2>\n      <p class=\"price\" data-pf-id=\"s1_price\">$49.00</p>\n      <p data-pf-id=\"s1_blurb\" data-pf-long=\"Raises your screen to eye level, folds flat for travel, and works with laptops from eleven to seventeen inches.\">Raises your screen to eye level.</p>\n      <button data-pf-id=\"s1_add\" data-pf-long=\"Add this item to your shopping cart\">Add to cart</button>\n    </div>\n  </article>\n</main>\n</section>\n<section class=\"pf-s2\">\n<section class=\"grid\" data-pf-id=\"s2_grid\">\n  <div class=\"item\" data-pf-id=\"s2_i1\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i1_name\" data-pf-long=\"Organic cotton crewneck sweater in oatmeal\">Sweater</h3><p data-pf-id=\"s2_i1_price\">$68</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i2\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i2_name\" data-pf-long=\"Waterproof hiking boots with recycled soles\">Boots</h3><p data-pf-id=\"s2_i2_price\">$140</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i3\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i3_name\" data-pf-long=\"Merino wool beanie, one size fits most\">Beanie</h3><p data-pf-id=\"s2_i3_price\">$24</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i4\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i4_name\" data-pf-long=\"Insulated stainless steel water bottle, one litre\">Bottle</h3><p data-pf-id=\"s2_i4_price\">$32</p></div>\n</section>\n</section>\n</main>\n<script>\ndocument.querySelectorAll('[data-pf-toggle]').forEach(function (b) {\n  b.addEventListener('click', function () {\n    var t = document.querySelector('[data-pf-id=\"' + b.getAttribute('data-pf-toggle') + '\"]');\n    t.hidden = !t.hidden;\n  });\n});\n</script>\n\n</body>\n</html>\n"
+ }
+}

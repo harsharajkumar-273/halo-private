@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<section class="up" data-pf-id="s0_up">
+  <div class="drop" data-pf-id="s0_drop">
+    <p data-pf-id="s0_drop_text" data-pf-long="Drag CSV, JSON or Parquet files here, up to two gigabytes each, or choose them from your computer">Drag files here</p>
+    <button data-pf-id="s0_browse" data-pf-long="Choose files from your computer">Browse</button>
+  </div>
+  <div class="file" data-pf-id="s0_file1" data-pf-noovl="s0_f"><span data-pf-id="s0_f1name" data-pf-noovl="s0_fx" data-pf-long="customer_transactions_2026_q3_cleaned_final_v2.parquet">data.csv</span><span data-pf-id="s0_f1size" data-pf-noovl="s0_fx">1.2 MB</span></div>
+</section>
+</section>
+<section class="pf-s1">
+<section class="notes" data-pf-id="s1_notes">
+  <h2 data-pf-id="s1_nh" data-pf-long="Notifications from the last seven days">Notifications</h2>
+  <div class="n" data-pf-id="s1_n1" data-pf-noovl="s1_n"><span class="dot"></span><p data-pf-id="s1_n1t" data-pf-long="Your export of 48,000 rows from the billing workspace is ready to download.">Your export is ready.</p><time data-pf-id="s1_n1w">2m</time></div>
+  <div class="n" data-pf-id="s1_n2" data-pf-noovl="s1_n"><span class="dot"></span><p data-pf-id="s1_n2t" data-pf-long="Alexandra mentioned you in a comment on the retry-logic design document.">Alex mentioned you.</p><time data-pf-id="s1_n2w">1h</time></div>
+  <div class="n" data-pf-id="s1_n3" data-pf-noovl="s1_n"><span class="dot"></span><p data-pf-id="s1_n3t">Invoice paid.</p><time data-pf-id="s1_n3w">3d</time></div>
+</section>
+</section>
+<section class="pf-s2">
+<header class="profile" data-pf-id="s2_profile">
+  <div class="pic" data-pf-id="s2_pic" data-pf-noovl="s2_p"></div>
+  <div class="who" data-pf-id="s2_who" data-pf-noovl="s2_p">
+    <h1 data-pf-id="s2_pname" data-pf-long="Dr. Oluwaseun Adebayo-Fitzgerald">Seun Adebayo</h1>
+    <p data-pf-id="s2_role" data-pf-long="Principal Engineer, Distributed Storage and Replication">Principal Engineer</p>
+  </div>
+  <div class="pbtns" data-pf-id="s2_pbtns" data-pf-noovl="s2_p">
+    <button data-pf-id="s2_follow" data-pf-noovl="s2_b">Follow</button>
+    <button data-pf-id="s2_message" data-pf-noovl="s2_b" data-pf-long="Send a direct message">Message</button>
+  </div>
+</header>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

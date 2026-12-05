@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s0 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+.pf-s0 .post { min-width: 0; }
+.pf-s0 .post h1 { margin: 0 0 12px; overflow-wrap: anywhere; }
+.pf-s0 .post p { margin: 0; line-height: 1.6; overflow-wrap: anywhere; }
+.pf-s0 .aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pf-s0 .aside h2 { margin: 0; font-size: 1rem; }
+.pf-s0 .aside a { overflow-wrap: anywhere; }
+@media (max-width: 760px) { .pf-s0 .layout { grid-template-columns: 1fr; } }
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; }
+.pf-s1 .faq { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+.pf-s1 .faq h1 { margin: 0 0 16px; overflow-wrap: anywhere; }
+.pf-s1 .item { border-bottom: 1px solid #e5e7eb; padding: 8px 0; }
+.pf-s1 .q { display: block; width: 100%; text-align: left; padding: 12px 0; border: 0; background: none; font: inherit; font-weight: 600; overflow-wrap: anywhere; }
+.pf-s1 .a { padding: 0 0 12px; line-height: 1.5; color: #4b5563; overflow-wrap: anywhere; }
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .board { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+@media (min-width: 720px) { .pf-s2 .board { flex-direction: row; align-items: flex-start; } }
+.pf-s2 .col { flex: 1 1 0; min-width: 0; padding: 12px; border-radius: 10px; background: #f1f5f9; }
+.pf-s2 .col h3 { margin: 0 0 8px; font-size: .9rem; overflow-wrap: anywhere; }
+.pf-s2 .card { padding: 10px; border-radius: 8px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.1); overflow-wrap: anywhere; }

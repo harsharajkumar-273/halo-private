@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="psp" data-pf-id="psp">
+  <aside class="side" data-pf-id="side" data-pf-noovl="cols">
+    <h2 class="side-title" data-pf-id="sidet" data-pf-long="Account security checklist">Checklist</h2>
+    <ul class="checks">
+      <li data-pf-id="c1" data-pf-long="Use at least twelve characters">12+ characters</li>
+      <li data-pf-id="c2" data-pf-long="Mix uppercase and lowercase letters">Mixed case</li>
+      <li data-pf-id="c3" data-pf-long="Include at least one number">A number</li>
+      <li data-pf-id="c4" data-pf-long="Include at least one symbol">A symbol</li>
+    </ul>
+  </aside>
+  <section class="main" data-pf-id="main" data-pf-noovl="cols">
+    <h1 data-pf-id="ttl" data-pf-long="Choose a strong password for your account">Password strength</h1>
+    <p class="hint" data-pf-id="hint" data-pf-long="A strong password is long, unique, and hard to guess. Avoid reusing passwords across sites.">Make it long and unique.</p>
+    <label class="field" data-pf-id="field">
+      <span data-pf-id="flabel" data-pf-long="Your new password">New password</span>
+      <input data-pf-id="input" type="password" placeholder="Password" autocomplete="new-password" />
+    </label>
+    <div class="meter" data-pf-id="meter" data-pf-noovl="m" aria-hidden="true">
+      <span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg"></span>
+    </div>
+    <p class="strength" data-pf-id="strength" data-pf-long="Strength: good — add a symbol to make it stronger">Good</p>
+    <button type="button" class="toggle" data-pf-id="toggle" data-pf-toggle="reqs" data-pf-long="Hide password requirements">Show requirements</button>
+    <div class="reqs" data-pf-id="reqs" hidden>
+      <p data-pf-id="reqp" data-pf-long="Requirements: at least twelve characters, mixed case, a number, and a symbol. Avoid names and common words.">At least 12 characters, mixed case, a number, and a symbol.</p>
+    </div>
+  </section>
+</div>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

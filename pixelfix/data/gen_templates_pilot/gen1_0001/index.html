@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="album" data-pf-id="album">
+  <div class="art" data-pf-id="art" aria-hidden="true"></div>
+  <div class="meta" data-pf-id="meta">
+    <h1 data-pf-id="title" data-pf-long="Live at the Hammersmith Apollo: 25th Anniversary Remastered Edition">Live at the Apollo</h1>
+    <p data-pf-id="artist" data-pf-long="The Midnight Skyline Orchestra featuring Nia Okafor">Midnight Skyline</p>
+    <ul class="chips" data-pf-id="chips" data-pf-noovl="m">
+      <li data-pf-id="chip1" data-pf-long="Progressive dream pop">Dream pop</li>
+      <li data-pf-id="chip2">1998</li>
+      <li data-pf-id="chip3" data-pf-long="12 tracks, 54 minutes total">12 tracks</li>
+      <li data-pf-id="chip4">Hi-Res</li>
+    </ul>
+    <div class="actions" data-pf-id="actions" data-pf-noovl="m">
+      <button type="button" data-pf-id="toggle" data-pf-toggle="more">Tracklist</button>
+    </div>
+    <div class="more" data-pf-id="more" hidden>
+      <p data-pf-id="moretxt" data-pf-long="Includes two previously unreleased encore performances recorded on the final night.">2 bonus tracks.</p>
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

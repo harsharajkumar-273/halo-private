@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<div class="docs" data-pf-id="s0_docs">
+  <nav class="toc" data-pf-id="s0_toc" data-pf-noovl="s0_d"><a data-pf-id="s0_t1">Install</a><a data-pf-id="s0_t2" data-pf-long="Configuration reference">Configure</a></nav>
+  <main class="body" data-pf-id="s0_body" data-pf-noovl="s0_d">
+    <h1 data-pf-id="s0_dh" data-pf-long="Configuring retries, timeouts and circuit breakers">Configuration</h1>
+    <p data-pf-id="s0_dp" data-pf-long="Every client accepts a retry policy. Policies compose, so a per-call override only replaces the fields it sets.">Every client accepts a policy.</p>
+  </main>
+  <aside class="otp" data-pf-id="s0_otp" data-pf-noovl="s0_d"><b data-pf-id="s0_oh">On this page</b><a data-pf-id="s0_o1">Retries</a></aside>
+</div>
+</section>
+<section class="pf-s1">
+<main class="wrap"><form class="box" data-pf-id="s1_box" onsubmit="return false">
+  <h1 data-pf-id="s1_title" data-pf-noovl="s1_f" data-pf-long="Sign in to your Northwind workspace account">Sign in</h1>
+  <label data-pf-id="s1_email_label" data-pf-noovl="s1_f" data-pf-long="Work email address used for your account">Email</label>
+  <input data-pf-id="s1_email" data-pf-noovl="s1_f" type="email">
+  <label data-pf-id="s1_pw_label" data-pf-noovl="s1_f" data-pf-long="Password (at least twelve characters long)">Password</label>
+  <input data-pf-id="s1_pw" data-pf-noovl="s1_f" type="password">
+  <div class="row" data-pf-id="s1_row" data-pf-noovl="s1_f">
+    <button data-pf-id="s1_submit" data-pf-noovl="s1_btns" data-pf-long="Sign in securely with email">Sign in</button>
+    <a data-pf-id="s1_forgot" data-pf-noovl="s1_btns" data-pf-long="Forgot your password? Reset it here">Forgot password?</a>
+  </div>
+</form></main>
+</section>
+<section class="pf-s2">
+<section class="tiers" data-pf-id="s2_tiers">
+  <div class="tier" data-pf-id="s2_t1" data-pf-noovl="s2_t"><h3 data-pf-id="s2_t1h">Starter</h3><p data-pf-id="s2_t1p" data-pf-long="Everything a solo developer needs to ship a first project">For individuals</p><b data-pf-id="s2_t1c">$0</b></div>
+  <div class="tier" data-pf-id="s2_t2" data-pf-noovl="s2_t"><h3 data-pf-id="s2_t2h">Team</h3><p data-pf-id="s2_t2p" data-pf-long="Shared projects, role-based access and priority email support">For small teams</p><b data-pf-id="s2_t2c">$20</b></div>
+  <div class="tier" data-pf-id="s2_t3" data-pf-noovl="s2_t"><h3 data-pf-id="s2_t3h" data-pf-long="Enterprise and regulated industries">Enterprise</h3><p data-pf-id="s2_t3p">Custom terms</p><b data-pf-id="s2_t3c">Call us</b></div>
+</section>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

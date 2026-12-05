@@ -1,0 +1,142 @@
+{
+  "templates": {
+    "train": 43,
+    "eval": 19
+  },
+  "tasks": {
+    "train": 380,
+    "eval": 165
+  },
+  "by_class": {
+    "train": {
+      "overflow": 172,
+      "overlap": 164,
+      "responsive": 44
+    },
+    "eval": {
+      "responsive": 23,
+      "overflow": 76,
+      "overlap": 66
+    }
+  },
+  "by_mutation": {
+    "train": {
+      "overflow/content_box_100": 17,
+      "overflow/fixed_width": 30,
+      "overflow/media_unbounded": 4,
+      "overflow/min_width": 43,
+      "overflow/negative_inline_margin": 39,
+      "overflow/no_shrink": 1,
+      "overflow/nowrap_clip": 20,
+      "overflow/vw_width": 18,
+      "overlap/absolute_pin": 43,
+      "overlap/fixed_height": 13,
+      "overlap/fixed_position": 46,
+      "overlap/grid_same_cell": 5,
+      "overlap/negative_margin": 34,
+      "overlap/transform_shift": 23,
+      "responsive/breakpoint_shift": 3,
+      "responsive/breakpoint_shift_rigid": 10,
+      "responsive/breakpoint_shrink": 7,
+      "responsive/flex_nowrap_rigid": 7,
+      "responsive/grid_fixed_columns": 6,
+      "responsive/media_flip": 7,
+      "responsive/mobile_rule_dropped": 4
+    },
+    "eval": {
+      "overflow/content_box_100": 16,
+      "overflow/fixed_width": 16,
+      "overflow/media_unbounded": 5,
+      "overflow/min_width": 8,
+      "overflow/negative_inline_margin": 8,
+      "overflow/no_shrink": 1,
+      "overflow/nowrap_clip": 16,
+      "overflow/vw_width": 6,
+      "overlap/absolute_pin": 16,
+      "overlap/fixed_height": 7,
+      "overlap/fixed_position": 11,
+      "overlap/grid_same_cell": 3,
+      "overlap/negative_margin": 21,
+      "overlap/transform_shift": 8,
+      "responsive/breakpoint_shift": 3,
+      "responsive/breakpoint_shift_rigid": 9,
+      "responsive/breakpoint_shrink": 3,
+      "responsive/grid_fixed_columns": 4,
+      "responsive/media_flip": 3,
+      "responsive/mobile_rule_dropped": 1
+    }
+  },
+  "templates_with_responsive": {
+    "train": 28,
+    "eval": 11
+  },
+  "dropped_templates": [],
+  "template_split": {
+    "train": [
+      "alert_banner",
+      "app_header",
+      "article_aside",
+      "blog_row",
+      "breadcrumb_header",
+      "cart_summary",
+      "chat_thread",
+      "checkout_split",
+      "comment_item",
+      "cookie_banner",
+      "dashboard_shell",
+      "docs_layout",
+      "dropdown_menu",
+      "faq_accordion",
+      "feature_grid",
+      "file_upload",
+      "inline_form",
+      "invoice_summary",
+      "kanban_column",
+      "listing_filters",
+      "login_form",
+      "mail_client",
+      "metrics_board",
+      "modal_dialog",
+      "nav_bar",
+      "notification_list",
+      "order_tracker",
+      "pagination",
+      "photo_grid",
+      "pricing_three",
+      "product_detail",
+      "profile_header",
+      "search_bar",
+      "settings_form",
+      "settings_side",
+      "sidebar_layout",
+      "signup_two_column",
+      "split_media",
+      "stat_cards",
+      "stats_strip",
+      "testimonial",
+      "timeline",
+      "video_card"
+    ],
+    "eval": [
+      "chat_layout",
+      "compare_columns",
+      "data_table",
+      "error_404",
+      "hero_banner",
+      "mega_footer",
+      "newsletter_card",
+      "player_bar",
+      "pricing_grid",
+      "pricing_toggle",
+      "product_card",
+      "product_grid",
+      "profile_card_row",
+      "site_footer",
+      "stepper",
+      "tabs_panel",
+      "team_grid",
+      "toolbar_actions",
+      "weather_card"
+    ]
+  }
+}

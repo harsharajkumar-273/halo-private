@@ -1,0 +1,21 @@
+{
+  "inputs": {
+    "data/train_hard_src/train.jsonl": {
+      "tasks": 1223,
+      "templates": 285
+    }
+  },
+  "tasks": 1223,
+  "templates": 285,
+  "by_class": {
+    "overflow": 145,
+    "responsive": 259,
+    "multi3": 332,
+    "overlap": 155,
+    "multi4": 160,
+    "multi2": 172
+  },
+  "shuffle_seed": 0,
+  "epochs": 2,
+  "halo_rows": 2446
+}

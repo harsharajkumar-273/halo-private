@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "login_form",
+    "mail_client",
+    "notification_list"
+  ],
+  "split": "train"
+}

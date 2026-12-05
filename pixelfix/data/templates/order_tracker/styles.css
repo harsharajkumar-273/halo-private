@@ -1,0 +1,10 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.track { display: flex; flex-wrap: nowrap; gap: 12px; max-width: 760px; margin: 24px auto; padding: 0 16px; list-style: none; }
+.track li { flex: 0 0 140px; min-width: 0; padding: 10px; border-top: 4px solid #22c55e; display: flex; flex-direction: column; }
+.track b { overflow-wrap: anywhere; }
+.track span { color: #6b7280; }
+@media (max-width: 660px) {
+  .track { flex-direction: column; }
+  .track li { flex-basis: auto; }
+}

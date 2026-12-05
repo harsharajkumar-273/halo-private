@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "mail_client",
+    "notification_list",
+    "testimonial"
+  ],
+  "split": "train"
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="dev" data-pf-id="dev">
+  <header class="dev-head" data-pf-id="dhead">
+    <div class="dev-titles" data-pf-id="dtitles">
+      <h2 data-pf-id="dtitle" data-pf-long="Devices signed in to your workspace">Devices</h2>
+      <p data-pf-id="dsub" data-pf-long="Three sessions currently have access to your files">3 active sessions</p>
+    </div>
+    <button type="button" class="btn" data-pf-id="add" data-pf-long="Register a new device">Add device</button>
+  </header>
+
+  <ul class="dev-list" data-pf-id="dlist">
+    <li class="card" data-pf-id="c1">
+      <div class="card-top" data-pf-id="c1top" data-pf-noovl="c1">
+        <span class="dot" aria-hidden="true"></span>
+        <h3 data-pf-id="c1n" data-pf-noovl="c1" data-pf-long="MacBook Pro 16-inch, Anna's laptop">MacBook Pro</h3>
+        <span class="badge" data-pf-id="c1b" data-pf-noovl="c1">This device</span>
+      </div>
+      <p class="meta" data-pf-id="c1m" data-pf-long="Rotterdam, Netherlands · Chrome 122 · active right now">Rotterdam · active now</p>
+    </li>
+
+    <li class="card" data-pf-id="c2">
+      <div class="card-top" data-pf-id="c2top" data-pf-noovl="c2">
+        <span class="dot" aria-hidden="true"></span>
+        <h3 data-pf-id="c2n" data-pf-noovl="c2" data-pf-long="iPhone 14, personal phone">iPhone 14</h3>
+        <span class="badge" data-pf-id="c2b" data-pf-noovl="c2">Mobile</span>
+      </div>
+      <p class="meta" data-pf-id="c2m" data-pf-long="Rotterdam, Netherlands · Safari · last active 2 hours ago">Rotterdam · 2 hours ago</p>
+    </li>
+
+    <li class="card" data-pf-id="c3">
+      <div class="card-top" data-pf-id="c3top" data-pf-noovl="c3">
+        <span class="dot off" aria-hidden="true"></span>
+        <h3 data-pf-id="c3n" data-pf-noovl="c3" data-pf-long="Studio workstation, shared office machine">Studio PC</h3>
+        <span class="badge muted" data-pf-id="c3b" data-pf-noovl="c3">Offline</span>
+      </div>
+      <p class="meta" data-pf-id="c3m" data-pf-long="Berlin, Germany · Firefox · last active 3 days ago">Berlin · 3 days ago</p>
+    </li>
+  </ul>
+
+  <footer class="dev-foot" data-pf-id="dfoot">
+    <button type="button" class="btn" data-pf-id="logbtn" data-pf-toggle="log" data-pf-noovl="foot" data-pf-long="Show recent sign-in activity">Session log</button>
+    <button type="button" class="btn primary" data-pf-id="outbtn" data-pf-noovl="foot" data-pf-long="Sign out of every device except this one">Sign out all</button>
+    <div class="log" data-pf-id="log" hidden>
+      <p data-pf-id="log1" data-pf-long="MacBook Pro signed in from Rotterdam at 09:12 on 14 March 2024.">MacBook Pro · 09:12, 14 Mar</p>
+      <p data-pf-id="log2" data-pf-long="iPhone 14 signed in from Rotterdam at 21:40 on 12 March 2024.">iPhone 14 · 21:40, 12 Mar</p>
+    </div>
+  </footer>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

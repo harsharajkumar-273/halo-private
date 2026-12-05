@@ -1,0 +1,7 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.tiers { display: grid; grid-template-columns: repeat(3, 200px); justify-content: center; gap: 16px; padding: 24px 16px; }
+.tier { min-width: 0; padding: 16px; border: 1px solid #e5e7eb; border-radius: 12px; }
+.tier h3 { margin: 0 0 6px; overflow-wrap: anywhere; }
+.tier p { margin: 0 0 12px; color: #4b5563; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .tiers { grid-template-columns: minmax(0, 1fr); } }

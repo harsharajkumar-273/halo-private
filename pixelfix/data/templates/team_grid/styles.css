@@ -1,0 +1,7 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.team { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
+.m { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; min-width: 0; }
+.face { width: 80px; height: 80px; border-radius: 50%; background: #fbcfe8; }
+.m strong, .m span { max-width: 100%; overflow-wrap: anywhere; }
+.m span { color: #6b7280; font-size: .875rem; }

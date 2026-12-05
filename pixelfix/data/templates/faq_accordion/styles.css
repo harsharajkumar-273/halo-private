@@ -1,0 +1,7 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; }
+.faq { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+.faq h1 { margin: 0 0 16px; overflow-wrap: anywhere; }
+.item { border-bottom: 1px solid #e5e7eb; padding: 8px 0; }
+.q { display: block; width: 100%; text-align: left; padding: 12px 0; border: 0; background: none; font: inherit; font-weight: 600; overflow-wrap: anywhere; }
+.a { padding: 0 0 12px; line-height: 1.5; color: #4b5563; overflow-wrap: anywhere; }

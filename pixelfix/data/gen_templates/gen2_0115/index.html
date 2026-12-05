@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bar" data-pf-id="bar">
+  <div class="msg" data-pf-id="msg" data-pf-noovl="m">
+    <span class="tag" data-pf-id="tag">New</span>
+    <p data-pf-id="txt" data-pf-noovl="mt" data-pf-long="Faster checkout is now available for every account, with saved payment methods and one-tap confirmation.">Faster checkout is here for all accounts.</p>
+  </div>
+  <ul class="chips" data-pf-id="chips" data-pf-noovl="m">
+    <li data-pf-id="c1" data-pf-noovl="c" data-pf-long="Free shipping over $50">Free shipping</li>
+    <li data-pf-id="c2" data-pf-noovl="c" data-pf-long="30-day no-questions returns">30-day returns</li>
+    <li data-pf-id="c3" data-pf-noovl="c" data-pf-long="24/7 human support">24/7 support</li>
+  </ul>
+  <button type="button" data-pf-id="toggle" data-pf-noovl="m" data-pf-toggle="det" aria-expanded="false">Details</button>
+  <div class="det" data-pf-id="det" data-pf-noovl="m" hidden>
+    <p data-pf-id="dtxt" data-pf-long="Saved payment methods are encrypted, stored on our servers, and available on every device you sign in to.">Saved payment methods are encrypted and available on every device.</p>
+  </div>
+</div>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s0 .pt { max-width: 760px; margin: 24px auto; padding: 0 16px; }
+.pf-s0 .switch button { padding: 8px 14px; border: 1px solid #a78bfa; border-radius: 999px; background: #f5f3ff; font: inherit; overflow-wrap: anywhere; max-width: 100%; }
+.pf-s0 .note { padding: 8px 12px; border-radius: 8px; background: #ede9fe; overflow-wrap: anywhere; }
+.pf-s0 .tiers { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+@media (min-width: 560px) { .pf-s0 .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 800px) { .pf-s0 .tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pf-s0 .tier { min-width: 0; padding: 16px; border: 1px solid #e5e7eb; border-radius: 12px; }
+.pf-s0 .tier h3 { margin: 0 0 6px; overflow-wrap: anywhere; }
+.pf-s0 .tier p { margin: 0; font-size: 1.5rem; font-weight: 700; }
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s1 .shop { padding: 24px 16px; }
+.pf-s1 .product { display: flex; flex-direction: column; gap: 16px; max-width: 720px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }
+@media (min-width: 640px) { .pf-s1 .product { flex-direction: row; } }
+.pf-s1 .thumb { flex: 0 0 160px; height: 160px; border-radius: 8px; background: linear-gradient(135deg, #fde68a, #f59e0b); }
+.pf-s1 .info { flex: 1 1 auto; min-width: 0; }
+.pf-s1 .info h2 { margin: 0 0 4px; font-size: 1.25rem; overflow-wrap: anywhere; }
+.pf-s1 .price { margin: 0 0 8px; font-weight: 700; }
+.pf-s1 .info p { overflow-wrap: anywhere; }
+.pf-s1 .info button { padding: 10px 16px; border: 0; border-radius: 8px; background: #111827; color: #fff; font: inherit; overflow-wrap: anywhere; max-width: 100%; }
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .grid { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 16px; max-width: 1200px; margin: 0 auto; }
+@media (min-width: 560px) { .pf-s2 .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .pf-s2 .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pf-s2 .item { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; min-width: 0; }
+.pf-s2 .ph { height: 120px; border-radius: 8px; background: #e0e7ff; margin-bottom: 8px; }
+.pf-s2 .item h3 { margin: 0 0 4px; font-size: 1rem; overflow-wrap: anywhere; }
+.pf-s2 .item p { margin: 0; color: #6b7280; }</style>
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<section class="pt" data-pf-id="s0_pt">
+  <div class="switch" data-pf-id="s0_switch">
+    <button data-pf-id="s0_yearly_btn" data-pf-toggle="s0_yearly_note" data-pf-long="Show the discount for yearly billing">Yearly billing</button>
+  </div>
+  <p class="note" data-pf-id="s0_yearly_note" hidden data-pf-long="Pay yearly and get two months free on every plan, billed once per year with a full refund available within the first thirty days.">Save 2 months with yearly billing.</p>
+  <div class="tiers" data-pf-id="s0_tiers">
+    <div class="tier" data-pf-id="s0_tier_a" data-pf-noovl="s0_t"><h3 data-pf-id="s0_ta" data-pf-long="Starter for side projects">Starter</h3><p data-pf-id="s0_tap">$0</p></div>
+    <div class="tier" data-pf-id="s0_tier_b" data-pf-noovl="s0_t"><h3 data-pf-id="s0_tb" data-pf-long="Business for growing companies">Business</h3><p data-pf-id="s0_tbp">$49</p></div>
+  </div>
+</section>
+</section>
+<section class="pf-s1">
+<main class="shop">
+  <article class="product" data-pf-id="s1_product">
+    <div class="thumb" data-pf-id="s1_thumb" data-pf-noovl="s1_p"></div>
+    <div class="info" data-pf-id="s1_info" data-pf-noovl="s1_p">
+      <h2 data-pf-id="s1_pname" data-pf-long="Ergonomic aluminium laptop stand with adjustable height">Laptop stand</h2>
+      <p class="price" data-pf-id="s1_price">$49.00</p>
+      <p data-pf-id="s1_blurb" data-pf-long="Raises your screen to eye level, folds flat for travel, and works with laptops from eleven to seventeen inches.">Raises your screen to eye level.</p>
+      <button data-pf-id="s1_add" data-pf-long="Add this item to your shopping cart">Add to cart</button>
+    </div>
+  </article>
+</main>
+</section>
+<section class="pf-s2">
+<section class="grid" data-pf-id="s2_grid">
+  <div class="item" data-pf-id="s2_i1" data-pf-noovl="s2_g"><div class="ph"></div><h3 data-pf-id="s2_i1_name" data-pf-long="Organic cotton crewneck sweater in oatmeal">Sweater</h3><p data-pf-id="s2_i1_price">$68</p></div>
+  <div class="item" data-pf-id="s2_i2" data-pf-noovl="s2_g"><div class="ph"></div><h3 data-pf-id="s2_i2_name" data-pf-long="Waterproof hiking boots with recycled soles">Boots</h3><p data-pf-id="s2_i2_price">$140</p></div>
+  <div class="item" data-pf-id="s2_i3" data-pf-noovl="s2_g"><div class="ph"></div><h3 data-pf-id="s2_i3_name" data-pf-long="Merino wool beanie, one size fits most">Beanie</h3><p data-pf-id="s2_i3_price">$24</p></div>
+  <div class="item" data-pf-id="s2_i4" data-pf-noovl="s2_g"><div class="ph"></div><h3 data-pf-id="s2_i4_name" data-pf-long="Insulated stainless steel water bottle, one litre">Bottle</h3><p data-pf-id="s2_i4_price">$32</p></div>
+</section>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

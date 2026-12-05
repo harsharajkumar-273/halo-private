@@ -1,0 +1,11 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.comment { display: flex; gap: 12px; max-width: 640px; margin: 24px auto; padding: 0 16px; }
+.av { flex: 0 0 40px; height: 40px; border-radius: 50%; background: #fdba74; }
+.main { flex: 1 1 auto; min-width: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: .875rem; }
+.meta strong, .meta time { overflow-wrap: anywhere; min-width: 0; }
+.meta time { color: #6b7280; }
+.main p { margin: 6px 0; overflow-wrap: anywhere; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.acts button { min-width: 0; padding: 4px 10px; border: 1px solid #e5e7eb; border-radius: 6px; background: #fff; font: inherit; font-size: .875rem; overflow-wrap: anywhere; }

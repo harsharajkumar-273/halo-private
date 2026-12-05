@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="card" data-pf-id="card">
+  <div class="head" data-pf-id="head" data-pf-noovl="h">
+    <h2 data-pf-id="title" data-pf-long="Usage by acquisition channel, last 30 days">Usage by channel</h2>
+    <span class="range" data-pf-id="range" data-pf-long="Last 30 days">30d</span>
+  </div>
+  <ul class="chips" data-pf-id="chips">
+    <li data-pf-noovl="ch"><span class="dot d1"></span><span data-pf-id="c1" data-pf-long="Organic search traffic">Organic</span></li>
+    <li data-pf-noovl="ch"><span class="dot d2"></span><span data-pf-id="c2" data-pf-long="Paid social campaigns">Paid social</span></li>
+    <li data-pf-noovl="ch"><span class="dot d3"></span><span data-pf-id="c3" data-pf-long="Direct visits and bookmarks">Direct</span></li>
+    <li data-pf-noovl="ch"><span class="dot d4"></span><span data-pf-id="c4" data-pf-long="Email newsletters and referrals">Email</span></li>
+  </ul>
+  <button type="button" class="toggle" data-pf-id="tgl" data-pf-toggle="brk" data-pf-noovl="h">Show breakdown</button>
+  <div class="bd" data-pf-id="brk" hidden>
+    <p data-pf-id="bdt" data-pf-long="Share of total events in the selected period">Share of events</p>
+    <div class="row" data-pf-noovl="r"><span data-pf-id="r1" data-pf-long="Organic search traffic">Organic</span><span class="val">42%</span></div>
+    <div class="row" data-pf-noovl="r"><span>Paid social</span><span class="val">28%</span></div>
+    <div class="row" data-pf-noovl="r"><span>Direct</span><span class="val">19%</span></div>
+    <div class="row" data-pf-noovl="r"><span>Email</span><span class="val">11%</span></div>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

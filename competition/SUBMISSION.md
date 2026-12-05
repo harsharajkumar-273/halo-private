@@ -5,38 +5,45 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: ft-gemma
+- Model: google/gemma-4-26B-A4B-it
+- Category (optimization tracks): n/a
+- Reference row (optimization tracks): n/a
+- Best-use tracks: modal, nebius, openrouter, lovable
+- Team lead: @harsharajkumar-273
+- Branch of the public fork that holds the final code: pixelfix
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+PixelFix adds a Halo environment for repairing CSS layout bugs: overflow, overlapping elements and broken responsive layouts (`pixelfix/pixelfix/halo_env.py`, registered by `pixelfix/scripts/train_pixelfix.py`; Halo itself is unchanged). A repair counts only if the bug is gone on screen widths, text lengths and UI states unseen in training **and** nothing else on the page broke. Both are checked in Chromium against a contract recorded from the original page. We trained Gemma 4 26B-A4B with Halo 1.3.0 environmental GRPO (LoRA r64), with fixed vs sampled browser conditions in the reward at a matched render budget. RL improved held-out success, but most of the gain at default reasoning effort was budget management: low reasoning effort with a 1,536-token thinking cap, with no training, does more. With the cap, the RL adapter keeps a smaller gain on every eval set. Full writeup: `pixelfix/competition/SUBMISSION.md` and the paper draft in `pixelfix/paper/`.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Held-out task success, base model → RL adapter (fixed conditions, step 25). Setup: vLLM 0.32, merged bf16 weights, low effort + 1,536-token thinking cap, temperature 0, 4,096 reply tokens per turn, 10 turns, 8 renders, 1× H200. Each low-effort row is the mean of 3 independent runs; training seed 42.
+
+- Big multi-bug pages (headline, 128 tasks): 55.5% → 59.9%
+- Real-world MDN pages (203 tasks): 66.8% → 71.6%
+- Single-bug pages (165 tasks): 95.2% → 98.4%
+- Default reasoning, 1 run each: big 25.8% → 29.7%, real-world 50.7% → 57.6%, single-bug 88.5% → 95.2%
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+PIXELFIX_LOCAL=1 bash pixelfix/deploy/hf_eval_entry.sh --run-name ours --adapter-repo hrajkum/pixelfix-adapters --adapter fixed_ckpt25 --score --reasoning low-cap
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+Run it in Halo's public vLLM image (`public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0`) on 1 GPU. We measured on H200; it takes about 165 minutes (3 seeds × 3 sets). Drop the two `--adapter` options to score the base model. Retraining (2 GPUs): `bash pixelfix/deploy/whitehalo/train.sh configs/gemma4_fixed_grpo.yaml 25`. Instructions for both: `pixelfix/deploy/whitehalo/README.md`.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+Nothing from other participants. Halo 1.3.0 and its Gemma 4 recipe; Playwright/Chromium; MDN example pages (CC0) for the real-world eval set.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+- One training seed per regime; training stopped at step 25 of 60.
+- Eval noise is large on big pages (runs of one configuration differ by up to 12 points), so only the single-bug gain is significant once run noise is included.
+- Text observations, Chromium and Gemma 4 only.
+- Elements the agent adds are not checked.
 
 ## Acknowledgment
 

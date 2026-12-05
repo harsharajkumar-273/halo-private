@@ -1,0 +1,7 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.vid { max-width: 420px; margin: 24px auto; padding: 0 16px; }
+.frame { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; background: #334155; }
+.dur { position: absolute; right: 8px; bottom: 8px; padding: 2px 6px; border-radius: 4px; background: rgba(0,0,0,.75); color: #fff; font-size: .75rem; }
+.vid h3 { margin: 10px 0 4px; font-size: 1rem; overflow-wrap: anywhere; }
+.vid p { margin: 0; color: #6b7280; font-size: .875rem; overflow-wrap: anywhere; }

@@ -1,0 +1,43 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s0 .checkout { display: flex; gap: 24px; max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+.pf-s0 .form { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.pf-s0 .form label { display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.pf-s0 .form input { width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+.pf-s0 .form button { align-self: flex-start; padding: 8px 16px; }
+.pf-s0 .summary { flex: 0 0 280px; padding: 16px; border-radius: 12px; background: #f9fafb; }
+.pf-s0 .summary h2 { margin: 0 0 8px; font-size: 1rem; }
+.pf-s0 .summary p { margin: 0 0 8px; overflow-wrap: anywhere; }
+@media (max-width: 680px) {
+  .pf-s0 .checkout { flex-direction: column; }
+  .pf-s0 .summary { flex-basis: auto; }
+}
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s1 .mail { display: grid; grid-template-columns: 160px 260px minmax(0, 1fr); gap: 16px; padding: 16px; }
+.pf-s1 .folders { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pf-s1 .list { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.pf-s1 .list li { padding: 8px 0; border-bottom: 1px solid #f3f4f6; overflow-wrap: anywhere; }
+.pf-s1 .read { min-width: 0; }
+.pf-s1 .read h2 { margin: 0 0 8px; font-size: 1.125rem; overflow-wrap: anywhere; }
+.pf-s1 .read p { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 860px) {
+  .pf-s1 .mail { grid-template-columns: 1fr; }
+  .pf-s1 .folders { flex-direction: row; }
+}
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .pg { display: grid; grid-template-columns: repeat(4, 160px); justify-content: center; gap: 12px; padding: 24px 16px; }
+.pf-s2 .pg figure { margin: 0; min-width: 0; }
+.pf-s2 .ph { height: 120px; border-radius: 8px; background: #bbf7d0; }
+.pf-s2 .pg figcaption { margin-top: 4px; font-size: .875rem; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .pf-s2 .pg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -1,0 +1,10 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.inl { display: grid; grid-template-columns: 160px 320px; gap: 12px 16px; align-items: center; justify-content: center; padding: 24px 16px; }
+.inl label { min-width: 0; overflow-wrap: anywhere; }
+.inl input { width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+.inl button { grid-column: 2; justify-self: start; padding: 8px 16px; }
+@media (max-width: 560px) {
+  .inl { grid-template-columns: minmax(0, 1fr); }
+  .inl button { grid-column: 1; }
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="co" data-pf-id="co">
+  <section class="steps" data-pf-id="steps" data-pf-noovl="cols">
+    <h2 class="hd" data-pf-id="sh">Checkout</h2>
+    <ul class="list">
+      <li class="item" data-pf-noovl="rows">
+        <span class="num" data-pf-noovl="r1">1</span>
+        <span class="lbl" data-pf-id="s1t" data-pf-long="Shipping address and delivery window" data-pf-noovl="r1">Address</span>
+        <span class="tag" data-pf-noovl="r1">Done</span>
+      </li>
+      <li class="item" data-pf-noovl="rows">
+        <span class="num" data-pf-noovl="r2">2</span>
+        <span class="lbl" data-pf-id="s2t" data-pf-long="Payment method and billing details" data-pf-noovl="r2">Payment</span>
+        <span class="tag" data-pf-noovl="r2">Done</span>
+      </li>
+      <li class="item" data-pf-noovl="rows">
+        <span class="num" data-pf-noovl="r3">3</span>
+        <span class="lbl" data-pf-id="s3t" data-pf-long="Review your order before placing it" data-pf-noovl="r3">Review</span>
+        <span class="tag" data-pf-noovl="r3">Now</span>
+      </li>
+    </ul>
+  </section>
+  <aside class="sum" data-pf-id="sum" data-pf-noovl="cols">
+    <h2 class="hd" data-pf-id="sumh">Summary</h2>
+    <div class="row" data-pf-noovl="sr1">
+      <span class="k" data-pf-noovl="sr1" data-pf-long="Subtotal before shipping and tax">Subtotal</span>
+      <span class="v" data-pf-noovl="sr1">$61.00</span>
+    </div>
+    <div class="row" data-pf-noovl="sr2">
+      <span class="k" data-pf-noovl="sr2" data-pf-long="Standard shipping, three to five business days">Shipping</span>
+      <span class="v" data-pf-noovl="sr2">$4.90</span>
+    </div>
+    <div class="row tot" data-pf-id="tot" data-pf-noovl="sr3">
+      <span class="k" data-pf-noovl="sr3" data-pf-long="Total due today including tax">Total</span>
+      <span class="v" data-pf-noovl="sr3">$65.90</span>
+    </div>
+    <button class="tb" type="button" data-pf-id="tb" data-pf-toggle="det">Details</button>
+    <div class="det" data-pf-id="det" hidden>
+      <p class="txt" data-pf-id="detp" data-pf-long="VAT of 9.00 is included. All prices are shown in US dollars.">VAT included.</p>
+    </div>
+  </aside>
+</div>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

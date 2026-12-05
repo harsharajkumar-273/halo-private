@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "mega_footer",
+    "profile_card_row",
+    "stepper"
+  ],
+  "split": "eval"
+}

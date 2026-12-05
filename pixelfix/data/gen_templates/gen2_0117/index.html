@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="status" data-pf-id="status">
+  <header class="shead" data-pf-id="shead">
+    <h2 class="stitle" data-pf-id="stitle" data-pf-noovl="head" data-pf-long="Server status across every region and environment">Server status</h2>
+    <button class="sbtn" type="button" data-pf-id="stoggle" data-pf-toggle="sdetails" data-pf-noovl="head">Show details</button>
+  </header>
+
+  <div class="sdetails" data-pf-id="sdetails" hidden>
+    <p data-pf-id="sdtext" data-pf-long="The last complete health check finished four minutes ago. Checks run every sixty seconds across all regions and environments.">Last full check ran 4 minutes ago.</p>
+  </div>
+
+  <ul class="slist" data-pf-id="slist">
+    <li class="scard" data-pf-id="s1" data-pf-noovl="list">
+      <span class="sname" data-pf-id="s1n" data-pf-noovl="s1" data-pf-long="api-eu-west-1.production.internal.europe-west">api-eu-west-1</span>
+      <span class="sstate ok">Operational</span>
+      <span class="sdate" data-pf-id="s1d" data-pf-noovl="s1" data-pf-long="Last checked 2 minutes ago by the Frankfurt health probe">Checked 2 min ago</span>
+    </li>
+    <li class="scard" data-pf-id="s2" data-pf-noovl="list">
+      <span class="sname" data-pf-id="s2n" data-pf-noovl="s2" data-pf-long="api-us-east-2.production.internal.north-virginia">api-us-east-2</span>
+      <span class="sstate ok">Operational</span>
+      <span class="sdate" data-pf-id="s2d" data-pf-noovl="s2" data-pf-long="Last checked just now by the North Virginia health probe">Checked just now</span>
+    </li>
+    <li class="scard" data-pf-id="s3" data-pf-noovl="list">
+      <span class="sname" data-pf-id="s3n" data-pf-noovl="s3" data-pf-long="worker-ap-south-1.staging.internal.mumbai">worker-ap-south-1</span>
+      <span class="sstate warn">Degraded</span>
+      <span class="sdate" data-pf-id="s3d" data-pf-noovl="s3" data-pf-long="Last checked 3 minutes ago by the Mumbai health probe">Checked 3 min ago</span>
+    </li>
+    <li class="scard" data-pf-id="s4" data-pf-noovl="list">
+      <span class="sname" data-pf-id="s4n" data-pf-noovl="s4" data-pf-long="db-ca-central-1.production.internal.montreal">db-ca-central-1</span>
+      <span class="sstate ok">Operational</span>
+      <span class="sdate" data-pf-id="s4d" data-pf-noovl="s4" data-pf-long="Last checked 5 minutes ago by the Montreal health probe">Checked 5 min ago</span>
+    </li>
+  </ul>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<header class="hdr" data-pf-id="s0_hdr">
+  <span class="logo" data-pf-id="s0_logo" data-pf-noovl="s0_h" data-pf-long="Fieldstone Incident Management">Fieldstone</span>
+  <div class="menu" data-pf-id="s0_menu" data-pf-noovl="s0_h">
+    <button data-pf-id="s0_avatar_btn" data-pf-toggle="s0_menu_list" data-pf-long="Account menu for Priya Raman">Account</button>
+    <ul class="list" data-pf-id="s0_menu_list" hidden>
+      <li data-pf-id="s0_m_profile" data-pf-long="Your profile and notification preferences">Profile</li>
+      <li data-pf-id="s0_m_billing" data-pf-long="Billing, invoices and payment methods">Billing</li>
+      <li data-pf-id="s0_m_logout">Log out</li>
+    </ul>
+  </div>
+</header>
+</section>
+<section class="pf-s1">
+<section class="mb" data-pf-id="s1_mb">
+  <div class="tile" data-pf-id="s1_k1" data-pf-noovl="s1_k"><span data-pf-id="s1_k1l" data-pf-long="Monthly recurring revenue">MRR</span><b data-pf-id="s1_k1v">$84k</b></div>
+  <div class="tile" data-pf-id="s1_k2" data-pf-noovl="s1_k"><span data-pf-id="s1_k2l">Churn</span><b data-pf-id="s1_k2v">1.9%</b></div>
+  <div class="tile" data-pf-id="s1_k3" data-pf-noovl="s1_k"><span data-pf-id="s1_k3l" data-pf-long="Net promoter score this quarter">NPS</span><b data-pf-id="s1_k3v">61</b></div>
+  <div class="tile" data-pf-id="s1_k4" data-pf-noovl="s1_k"><span data-pf-id="s1_k4l">Seats</span><b data-pf-id="s1_k4v">2,310</b></div>
+</section>
+</section>
+<section class="pf-s2">
+<section class="tiers" data-pf-id="s2_tiers">
+  <div class="tier" data-pf-id="s2_t1" data-pf-noovl="s2_t"><h3 data-pf-id="s2_t1h">Starter</h3><p data-pf-id="s2_t1p" data-pf-long="Everything a solo developer needs to ship a first project">For individuals</p><b data-pf-id="s2_t1c">$0</b></div>
+  <div class="tier" data-pf-id="s2_t2" data-pf-noovl="s2_t"><h3 data-pf-id="s2_t2h">Team</h3><p data-pf-id="s2_t2p" data-pf-long="Shared projects, role-based access and priority email support">For small teams</p><b data-pf-id="s2_t2c">$20</b></div>
+  <div class="tier" data-pf-id="s2_t3" data-pf-noovl="s2_t"><h3 data-pf-id="s2_t3h" data-pf-long="Enterprise and regulated industries">Enterprise</h3><p data-pf-id="s2_t3p">Custom terms</p><b data-pf-id="s2_t3c">Call us</b></div>
+</section>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

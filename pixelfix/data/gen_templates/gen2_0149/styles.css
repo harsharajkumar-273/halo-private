@@ -1,0 +1,156 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.meet {
+  box-sizing: border-box;
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  max-width: 440px;
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid #e3e7ec;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #182028;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.mhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.mtitle {
+  flex: 1 1 180px;
+  min-width: 0;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.pill {
+  flex: 0 0 auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e6f5ec;
+  color: #1a7a4a;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mwhen {
+  min-width: 0;
+  margin: 0;
+  color: #5b6775;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.stat {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #ebeff4;
+  border-radius: 10px;
+  background: #fafbfd;
+}
+
+.sk {
+  margin: 0;
+  color: #6b7785;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.sv {
+  margin: 2px 0 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-width: 0;
+}
+
+.rk {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: #46525f;
+  overflow-wrap: anywhere;
+}
+
+.rv {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.total {
+  padding-top: 10px;
+  border-top: 1px solid #ebeff4;
+}
+
+.total .rk {
+  color: #182028;
+  font-weight: 600;
+}
+
+.total .rv {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f4f7fb;
+}
+
+.bl {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: #46525f;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.bv {
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<article class="review" data-pf-id="rev">
+  <aside class="side" data-pf-id="side" data-pf-noovl="r">
+    <div class="avatar" data-pf-id="av" data-pf-noovl="sd">MK</div>
+    <div class="who" data-pf-id="who" data-pf-noovl="sd">
+      <span class="nm" data-pf-id="nm" data-pf-long="Marta Kowalczyk-Verhoeven">Marta K.</span>
+      <span class="dt" data-pf-id="dt" data-pf-long="Verified purchase · 3 days ago">3 days ago</span>
+    </div>
+    <div class="stars" data-pf-id="st" data-pf-noovl="sd">★★★★☆</div>
+  </aside>
+
+  <div class="main" data-pf-id="main" data-pf-noovl="r">
+    <h3 class="ttl" data-pf-id="ttl" data-pf-long="Quiet keys, solid aluminium build and a battery that genuinely lasts">Quiet keys, real battery life</h3>
+    <p class="txt" data-pf-id="txt" data-pf-long="I have typed on this keyboard eight hours a day for three weeks and the keycaps still feel tight with no shine. The low-profile switches are quiet enough for a shared office, and the aluminium plate keeps it from sliding around.">I've typed on this keyboard eight hours a day for three weeks. The low-profile switches are quiet enough for a shared office.</p>
+    <button class="more" type="button" data-pf-id="more" data-pf-toggle="extra">Read more</button>
+    <div class="extra" data-pf-id="extra" hidden>
+      <p class="ex" data-pf-id="ex1" data-pf-long="The backlight has four levels and the lowest one is genuinely dim enough for a dark room, which most keyboards get wrong.">The backlight has four levels and the lowest is genuinely dim enough for a dark room.</p>
+      <p class="ex" data-pf-id="ex2" data-pf-long="Bluetooth pairing held up across two machines and switching between them takes about a second, with no dropped keystrokes so far.">Bluetooth held up across two machines and switching takes about a second.</p>
+    </div>
+  </div>
+</article>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="pay" data-pf-id="pay">
+  <div class="pay-head" data-pf-id="phead">
+    <h2 data-pf-id="ptitle" data-pf-long="Payment methods on your account">Payment methods</h2>
+    <p data-pf-id="psub" data-pf-long="Cards and wallets used for subscriptions and one-off purchases.">Used for subscriptions and purchases.</p>
+  </div>
+  <button type="button" class="add" data-pf-id="padd" data-pf-toggle="pform">Add payment method</button>
+  <div class="form" data-pf-id="pform" data-pf-noovl="stack" hidden>
+    <p data-pf-id="pformtxt" data-pf-long="We accept Visa, Mastercard, American Express, PayPal and SEPA direct debit.">We accept Visa, Mastercard and PayPal.</p>
+    <button type="button" class="ghost" data-pf-id="pcancel">Cancel</button>
+  </div>
+  <ul class="grid" data-pf-id="pgrid" data-pf-noovl="stack">
+    <li class="card" data-pf-id="c1">
+      <span class="badge">VISA</span>
+      <span class="name" data-pf-id="c1n" data-pf-long="Personal Visa debit card ending in 4242">Visa · 4242</span>
+      <span class="meta" data-pf-id="c1m" data-pf-long="Expires September 2027 · default method">Expires 09/27 · Default</span>
+    </li>
+    <li class="card" data-pf-id="c2">
+      <span class="badge">MC</span>
+      <span class="name" data-pf-id="c2n" data-pf-long="Business Mastercard credit card ending in 8841">Mastercard · 8841</span>
+      <span class="meta">Expires 02/26</span>
+    </li>
+    <li class="card" data-pf-id="c3">
+      <span class="badge">PP</span>
+      <span class="name" data-pf-id="c3n" data-pf-long="PayPal account billing agreement">PayPal</span>
+      <span class="meta">Billing agreement</span>
+    </li>
+    <li class="card" data-pf-id="c4">
+      <span class="badge">SEPA</span>
+      <span class="name" data-pf-id="c4n" data-pf-long="SEPA direct debit from Rabobank ending in 3390">Bank · 3390</span>
+      <span class="meta">Direct debit</span>
+    </li>
+  </ul>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

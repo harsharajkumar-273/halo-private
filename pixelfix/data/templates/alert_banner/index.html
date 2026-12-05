@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="alert" data-pf-id="alert">
+  <p class="msg" data-pf-id="msg" data-pf-noovl="a" data-pf-long="Scheduled maintenance on Saturday from 02:00 to 04:00 UTC. Dashboards stay readable, but new alerts may be delayed by up to ten minutes.">Maintenance on Saturday, 02:00 UTC.</p>
+  <button class="x" data-pf-id="details_btn" data-pf-noovl="a" data-pf-toggle="details" data-pf-long="Show the full maintenance schedule">Details</button>
+</div>
+<p class="details" data-pf-id="details" hidden data-pf-long="Affected regions: eu-west, eu-central and us-east. Status updates will be posted every thirty minutes on the status page and in the incident channel.">Affected: eu-west, us-east.</p>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

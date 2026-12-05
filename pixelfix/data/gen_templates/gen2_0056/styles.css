@@ -1,0 +1,113 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.sponsors {
+  box-sizing: border-box;
+  max-width: 1040px;
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid #e2e5ea;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #14181f;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.sp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 16px;
+}
+
+.sp-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.sp-sub {
+  margin: 0;
+  min-width: 0;
+  font-size: 0.8125rem;
+  color: #6b7280;
+  overflow-wrap: anywhere;
+}
+
+.sp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #e8eaee;
+  border-radius: 10px;
+  background: #f9fafb;
+}
+
+.sp-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #374151;
+  overflow-wrap: anywhere;
+}
+
+.sp-amt {
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.sp-share {
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.sp-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e8eaee;
+}
+
+.sp-foot-label {
+  min-width: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #6b7280;
+  overflow-wrap: anywhere;
+}
+
+.sp-foot-value {
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .sp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sponsors {
+    padding: 16px;
+  }
+}

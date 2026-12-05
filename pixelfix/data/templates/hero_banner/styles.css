@@ -1,0 +1,9 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.hero { padding: 48px 16px; text-align: center; background: #0f172a; color: #f8fafc; }
+.hero h1 { margin: 0 auto 12px; max-width: 800px; font-size: 2.25rem; line-height: 1.15; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .hero h1 { font-size: 1.75rem; } }
+.hero p { margin: 0 auto 24px; max-width: 640px; color: #cbd5e1; overflow-wrap: anywhere; }
+.ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.btn { display: inline-block; max-width: 100%; padding: 12px 20px; border-radius: 999px; background: #38bdf8; color: #0f172a; text-decoration: none; overflow-wrap: anywhere; }
+.btn.ghost { background: transparent; color: #f8fafc; border: 1px solid #64748b; }

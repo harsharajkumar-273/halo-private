@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<article class="log" data-pf-id="log">
+  <div class="meta" data-pf-id="meta" data-pf-noovl="m">
+    <span class="ver" data-pf-id="ver" data-pf-long="v3.4.0-beta.2">v3.4.0</span>
+    <span class="date" data-pf-id="date" data-pf-long="Released on 14 March 2025">14 Mar 2025</span>
+  </div>
+  <div class="body" data-pf-id="body" data-pf-noovl="m">
+    <h2 data-pf-id="title" data-pf-long="Usage-based pricing for storage, seats and API calls">Usage pricing</h2>
+    <p data-pf-id="sum" data-pf-long="We moved three add-ons from flat monthly fees to metered billing. Existing contracts keep their old rates until renewal.">Three add-ons are now metered.</p>
+    <button type="button" data-pf-id="btn" data-pf-toggle="det">Show price table</button>
+    <div class="det" data-pf-id="det" hidden>
+      <div class="row" data-pf-id="r1" data-pf-noovl="r">
+        <span data-pf-id="r1a" data-pf-noovl="r1" data-pf-long="Extra storage, billed per gigabyte per month">Storage</span>
+        <span class="num" data-pf-id="r1b" data-pf-noovl="r1" data-pf-long="$0.10 per GB per month, billed in arrears">$0.10 / GB</span>
+      </div>
+      <div class="row" data-pf-id="r2" data-pf-noovl="r">
+        <span data-pf-id="r2a" data-pf-noovl="r2" data-pf-long="Additional team seats, billed per user per month">Seats</span>
+        <span class="num" data-pf-id="r2b" data-pf-noovl="r2" data-pf-long="$12.00 per user per month">$12.00 / user</span>
+      </div>
+      <div class="row" data-pf-id="r3" data-pf-noovl="r">
+        <span data-pf-id="r3a" data-pf-noovl="r3" data-pf-long="API calls above the included 100,000 per month">API calls</span>
+        <span class="num" data-pf-id="r3b" data-pf-noovl="r3" data-pf-long="$0.40 per 1,000 calls over the included quota">$0.40 / 1k</span>
+      </div>
+    </div>
+  </div>
+</article>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

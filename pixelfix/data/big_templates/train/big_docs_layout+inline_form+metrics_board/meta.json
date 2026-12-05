@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "docs_layout",
+    "inline_form",
+    "metrics_board"
+  ],
+  "split": "train"
+}

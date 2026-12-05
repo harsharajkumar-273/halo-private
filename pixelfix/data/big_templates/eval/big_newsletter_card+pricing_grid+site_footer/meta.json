@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "newsletter_card",
+    "pricing_grid",
+    "site_footer"
+  ],
+  "split": "eval"
+}

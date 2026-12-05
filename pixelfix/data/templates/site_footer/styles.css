@@ -1,0 +1,8 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.foot { display: grid; grid-template-columns: 1fr; gap: 20px; padding: 32px 16px; background: #111827; color: #9ca3af; }
+@media (min-width: 700px) { .foot { grid-template-columns: repeat(3, minmax(0, 1fr)); } .copy { grid-column: 1 / -1; } }
+.col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.col h4 { margin: 0 0 4px; color: #f9fafb; overflow-wrap: anywhere; }
+.col a { color: #9ca3af; text-decoration: none; overflow-wrap: anywhere; }
+.copy { margin: 0; font-size: .8rem; overflow-wrap: anywhere; }

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<section class="chat" data-pf-id="s0_chat">
+  <div class="bubble them" data-pf-id="s0_m1" data-pf-noovl="s0_c" data-pf-long="Hey! Did the database migration finish on the staging cluster before the freeze started this morning?">Did the migration finish?</div>
+  <div class="bubble me" data-pf-id="s0_m2" data-pf-noovl="s0_c" data-pf-long="Yes, it completed at 09:12 and all integrity checks passed. I also backfilled the audit table so reporting should be consistent now.">Yes, all checks passed.</div>
+  <div class="bubble them" data-pf-id="s0_m3" data-pf-noovl="s0_c">Great, thanks!</div>
+  <form class="composer" data-pf-id="s0_composer" data-pf-noovl="s0_c" onsubmit="return false"><input data-pf-id="s0_msg_input" data-pf-noovl="s0_k" placeholder="Message"><button data-pf-id="s0_send" data-pf-noovl="s0_k" data-pf-long="Send message">Send</button></form>
+</section>
+</section>
+<section class="pf-s1">
+<form class="inl" data-pf-id="s1_inl">
+  <label data-pf-id="s1_nl" data-pf-noovl="s1_r1">Full name</label><input data-pf-id="s1_ni" data-pf-noovl="s1_r1">
+  <label data-pf-id="s1_el" data-pf-noovl="s1_r2" data-pf-long="Work email address (we never share it)">Email</label><input data-pf-id="s1_ei" data-pf-noovl="s1_r2">
+  <button data-pf-id="s1_go" type="button">Save</button>
+</form>
+</section>
+<section class="pf-s2">
+<section class="pd" data-pf-id="s2_pd">
+  <div class="gallery" data-pf-id="s2_gallery" data-pf-noovl="s2_p"></div>
+  <div class="info" data-pf-id="s2_info" data-pf-noovl="s2_p">
+    <h1 data-pf-id="s2_name" data-pf-long="Merino wool travel hoodie with hidden zip pockets">Travel hoodie</h1>
+    <b data-pf-id="s2_price">$129</b>
+    <p data-pf-id="s2_desc" data-pf-long="Naturally odour-resistant, packs down to the size of a water bottle, and machine washable on a cold cycle.">Packs small.</p>
+    <button data-pf-id="s2_add" type="button">Add to bag</button>
+  </div>
+</section>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

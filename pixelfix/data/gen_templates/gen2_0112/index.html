@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="pay" data-pf-id="pay">
+  <section class="methods" data-pf-id="methods" data-pf-noovl="cols">
+    <h2 data-pf-id="mh" data-pf-long="Saved payment methods on this account">Payment methods</h2>
+    <ul class="list" data-pf-id="list">
+      <li class="sel" data-pf-id="m1" data-pf-noovl="rows">
+        <span class="nm" data-pf-id="m1n" data-pf-long="Visa ending in 4242, expires 08/27">Visa •• 4242</span>
+        <span class="amt" data-pf-id="m1a">$143.62</span>
+      </li>
+      <li data-pf-id="m2" data-pf-noovl="rows">
+        <span class="nm" data-pf-id="m2n" data-pf-long="Mastercard ending in 8891, expires 02/26">Mastercard •• 8891</span>
+        <span class="amt" data-pf-id="m2a">$0.00</span>
+      </li>
+      <li data-pf-noovl="rows">
+        <span class="nm">Store credit</span>
+        <span class="amt">$25.00</span>
+      </li>
+    </ul>
+  </section>
+  <aside class="summary" data-pf-id="summary" data-pf-noovl="cols">
+    <h2 data-pf-id="sh" data-pf-long="Charged to Visa ending in 4242">Summary</h2>
+    <div class="row" data-pf-noovl="sum">
+      <span data-pf-noovl="ra">Subtotal</span><span data-pf-noovl="ra">$128.40</span>
+    </div>
+    <div class="row" data-pf-noovl="sum">
+      <span data-pf-noovl="rb">Tax</span><span data-pf-noovl="rb">$10.27</span>
+    </div>
+    <button class="btn" type="button" data-pf-id="feeToggle" data-pf-toggle="fees">Show fees</button>
+    <div data-pf-id="fees" hidden>
+      <div class="row" data-pf-id="f1" data-pf-noovl="fees">
+        <span data-pf-noovl="rf1" data-pf-long="Processing fee for card payments">Processing</span><span data-pf-noovl="rf1">$3.85</span>
+      </div>
+      <div class="row" data-pf-id="f2" data-pf-noovl="fees">
+        <span data-pf-noovl="rf2" data-pf-long="International transaction fee">Intl. fee</span><span data-pf-noovl="rf2">$1.10</span>
+      </div>
+    </div>
+    <div class="row total" data-pf-id="rt" data-pf-noovl="sum">
+      <span data-pf-id="rtl" data-pf-noovl="rt" data-pf-long="Total charged to Visa ending in 4242">Total</span>
+      <span data-pf-id="rtv" data-pf-noovl="rt">$143.62</span>
+    </div>
+  </aside>
+</div>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

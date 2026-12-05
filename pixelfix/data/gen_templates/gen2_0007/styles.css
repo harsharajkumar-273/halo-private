@@ -1,0 +1,151 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.card,
+.card * {
+  box-sizing: border-box;
+}
+
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 24px;
+  max-width: 860px;
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid #e3e6eb;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1f2937;
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 0 1 220px;
+  min-width: 180px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #f7f9fc;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #e0e7ff;
+  color: #3730a3;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.who {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.name {
+  margin: 0 0 2px;
+  font-size: 17px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.role {
+  margin: 0;
+  font-size: 13px;
+  color: #667085;
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  max-width: 100%;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid #eef1f5;
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.row dt {
+  flex: 0 0 auto;
+  font-size: 13px;
+  color: #667085;
+}
+
+.row dd {
+  flex: 1 1 140px;
+  min-width: 0;
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+}
+
+.note {
+  min-width: 0;
+  margin: 0;
+  font-size: 12px;
+  color: #667085;
+  overflow-wrap: anywhere;
+}
+
+.btn {
+  flex: 0 1 auto;
+  max-width: 100%;
+  padding: 8px 14px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1f2937;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}

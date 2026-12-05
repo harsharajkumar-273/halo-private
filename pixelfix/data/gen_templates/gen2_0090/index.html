@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="zip" data-pf-id="zip">
+  <h2 class="ztitle" data-pf-id="zh" data-pf-long="Check which delivery zone covers your postal code">Zip code lookup</h2>
+  <p class="zlede" data-pf-id="zp" data-pf-long="Enter the postal code of your address and we will show the delivery window and courier for that area.">See service for your address.</p>
+  <form class="zform" data-pf-id="zf">
+    <div class="fields" data-pf-id="fields">
+      <label class="field" data-pf-id="lz" data-pf-noovl="f">Zip code
+        <input data-pf-id="iz" type="text" inputmode="numeric" placeholder="10115" data-pf-noovl="f">
+      </label>
+      <label class="field" data-pf-id="lc" data-pf-noovl="f">Country
+        <select data-pf-id="ic" data-pf-noovl="f">
+          <option>Germany</option>
+          <option>Netherlands</option>
+          <option>Belgium</option>
+        </select>
+      </label>
+      <button class="go" data-pf-id="go" type="submit" data-pf-noovl="f">Look up</button>
+    </div>
+    <button class="advbtn" data-pf-id="adv" type="button" data-pf-toggle="advp">Advanced options</button>
+    <div data-pf-id="advp" hidden>
+      <div class="advpanel" data-pf-id="advgrid">
+        <label class="field" data-pf-id="lr" data-pf-noovl="a">Search radius
+          <input data-pf-id="ir" type="text" value="25 km" data-pf-noovl="a">
+        </label>
+        <label class="field" data-pf-id="lp" data-pf-noovl="a">Include
+          <select data-pf-id="ip" data-pf-noovl="a">
+            <option>PO boxes</option>
+            <option>Businesses only</option>
+          </select>
+        </label>
+        <p class="note" data-pf-id="note" data-pf-long="Wider radii may match more than one service area; the closest result is always listed first.">Results are ranked by distance.</p>
+      </div>
+    </div>
+  </form>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

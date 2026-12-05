@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<header class="ah" data-pf-id="s0_ah">
+  <strong class="logo" data-pf-id="s0_logo" data-pf-noovl="s0_h">Northwind</strong>
+  <input class="search" data-pf-id="s0_search" data-pf-noovl="s0_h" placeholder="Search">
+  <div class="acts" data-pf-id="s0_acts" data-pf-noovl="s0_h"><a data-pf-id="s0_help">Help</a><a data-pf-id="s0_acct" data-pf-long="Account settings and billing">Account</a></div>
+</header>
+</section>
+<section class="pf-s1">
+<article class="row" data-pf-id="s1_row">
+  <div class="thumb" data-pf-id="s1_thumb" data-pf-noovl="s1_r"></div>
+  <div class="txt" data-pf-id="s1_txt" data-pf-noovl="s1_r">
+    <h3 data-pf-id="s1_rt" data-pf-long="A field guide to debugging flaky end-to-end tests in CI">Debugging flaky tests</h3>
+    <p data-pf-id="s1_rd" data-pf-long="Timeouts, shared state and clock skew cause most of them. Here is how we found and fixed forty in two weeks.">Most are timeouts.</p>
+  </div>
+</article>
+</section>
+<section class="pf-s2">
+<section class="split" data-pf-id="s2_split">
+  <div class="pic" data-pf-id="s2_pic" data-pf-noovl="s2_s"></div>
+  <div class="copy" data-pf-id="s2_copy" data-pf-noovl="s2_s">
+    <h2 data-pf-id="s2_sh" data-pf-long="Ship dashboards your whole company can read">Dashboards for everyone</h2>
+    <p data-pf-id="s2_sp" data-pf-long="Drag a metric onto the canvas, pick a chart, and share a link. Viewers never need an account.">Drag, drop, share.</p>
+  </div>
+</section>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

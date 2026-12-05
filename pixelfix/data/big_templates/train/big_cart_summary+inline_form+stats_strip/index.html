@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<aside class="cart" data-pf-id="s0_cart">
+  <h2 data-pf-id="s0_ch" data-pf-long="Order summary for delivery to Rotterdam">Order summary</h2>
+  <div class="line" data-pf-id="s0_l1" data-pf-noovl="s0_l"><span data-pf-id="s0_l1n" data-pf-noovl="s0_l1" data-pf-long="Ergonomic aluminium laptop stand (space grey)">Laptop stand</span><span data-pf-id="s0_l1p" data-pf-noovl="s0_l1">$49.00</span></div>
+  <div class="line" data-pf-id="s0_l2" data-pf-noovl="s0_l"><span data-pf-id="s0_l2n" data-pf-noovl="s0_l2" data-pf-long="Braided USB-C to USB-C cable, two metres">USB-C cable</span><span data-pf-id="s0_l2p" data-pf-noovl="s0_l2">$12.00</span></div>
+  <div class="line total" data-pf-id="s0_tot" data-pf-noovl="s0_l"><span data-pf-id="s0_totn" data-pf-noovl="s0_t" data-pf-long="Total including VAT and shipping">Total</span><span data-pf-id="s0_totp" data-pf-noovl="s0_t">$61.00</span></div>
+  <button data-pf-id="s0_checkout" data-pf-noovl="s0_l" data-pf-long="Continue to secure checkout">Checkout</button>
+</aside>
+</section>
+<section class="pf-s1">
+<form class="inl" data-pf-id="s1_inl">
+  <label data-pf-id="s1_nl" data-pf-noovl="s1_r1">Full name</label><input data-pf-id="s1_ni" data-pf-noovl="s1_r1">
+  <label data-pf-id="s1_el" data-pf-noovl="s1_r2" data-pf-long="Work email address (we never share it)">Email</label><input data-pf-id="s1_ei" data-pf-noovl="s1_r2">
+  <button data-pf-id="s1_go" type="button">Save</button>
+</form>
+</section>
+<section class="pf-s2">
+<section class="strip" data-pf-id="s2_strip">
+  <div class="st" data-pf-id="s2_s1" data-pf-noovl="s2_s"><b data-pf-id="s2_s1v">99.99%</b><span data-pf-id="s2_s1l" data-pf-long="Uptime over the trailing twelve months">Uptime</span></div>
+  <div class="st" data-pf-id="s2_s2" data-pf-noovl="s2_s"><b data-pf-id="s2_s2v">42ms</b><span data-pf-id="s2_s2l">p50</span></div>
+  <div class="st" data-pf-id="s2_s3" data-pf-noovl="s2_s"><b data-pf-id="s2_s3v">1.2B</b><span data-pf-id="s2_s3l" data-pf-long="Events processed every day">Events/day</span></div>
+  <div class="st" data-pf-id="s2_s4" data-pf-noovl="s2_s"><b data-pf-id="s2_s4v">180</b><span data-pf-id="s2_s4l">Regions</span></div>
+</section>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

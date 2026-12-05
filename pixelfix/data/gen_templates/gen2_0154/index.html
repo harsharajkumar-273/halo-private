@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap" data-pf-id="wrap">
+  <aside class="side" data-pf-id="side" data-pf-noovl="cols">
+    <span class="ava" data-pf-id="ava">AL</span>
+    <p class="name" data-pf-id="name" data-pf-long="Ada Lindqvist-Hartmann">Ada Lindqvist</p>
+    <p class="role" data-pf-id="role" data-pf-long="Senior staff writer, product and design">Staff writer</p>
+    <button class="tog" type="button" data-pf-id="tog" data-pf-toggle="bio">About author</button>
+  </aside>
+  <main class="main" data-pf-id="main" data-pf-noovl="cols">
+    <h1 class="title" data-pf-id="title" data-pf-long="Designing interfaces for the long tail of screen sizes and content lengths">Designing for the long tail</h1>
+    <p class="meta" data-pf-id="meta" data-pf-long="By Ada Lindqvist · 3 March 2024 · 6 min read · Updated 12 March 2024">By Ada Lindqvist · 3 Mar 2024 · 6 min read</p>
+    <div class="bio" data-pf-id="bio" hidden>
+      <p class="biotxt" data-pf-id="biotxt" data-pf-long="Ada covers product design, accessibility and design systems. She has shipped interface work for newsrooms, banks and public sector services across Europe.">Ada covers product design, accessibility and design systems.</p>
+    </div>
+  </main>
+</div>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

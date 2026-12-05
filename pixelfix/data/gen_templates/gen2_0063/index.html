@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<form class="card" data-pf-id="card">
+  <div class="media" data-pf-id="media" data-pf-noovl="m">
+    <span class="avatar" data-pf-id="avatar" data-pf-noovl="m">SR</span>
+    <div class="mtxt" data-pf-id="mtxt" data-pf-noovl="m">
+      <strong data-pf-id="mttl">Shipping address</strong>
+      <span data-pf-id="msub" data-pf-long="Used for delivery, billing and order receipts">Delivery details</span>
+    </div>
+  </div>
+  <div class="body" data-pf-id="body">
+    <label class="field" data-pf-id="fname"><span>Full name</span><input type="text" value="Sanne de Vries"></label>
+    <label class="field wide" data-pf-id="street"><span>Street address</span><input type="text" value="Prinsengracht 263"></label>
+    <label class="field" data-pf-id="city"><span>City</span><input type="text" value="Amsterdam"></label>
+    <label class="field" data-pf-id="zip"><span>Postal code</span><input type="text" value="1016 GV"></label>
+    <label class="field wide" data-pf-id="extra" hidden><span>Apt / suite</span><input type="text" placeholder="e.g. 3B"></label>
+  </div>
+  <div class="footer" data-pf-id="footer" data-pf-noovl="ft">
+    <button type="button" class="ghost" data-pf-id="toggle" data-pf-toggle="extra" data-pf-noovl="ft" data-pf-long="Add apartment, suite or floor number">Add apt / suite</button>
+    <button type="button" class="primary" data-pf-id="save" data-pf-noovl="ft">Save address</button>
+  </div>
+</form>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

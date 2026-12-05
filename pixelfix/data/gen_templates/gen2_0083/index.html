@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="lang" data-pf-id="lang">
+  <div class="media" data-pf-id="media" data-pf-noovl="media">
+    <span class="code" data-pf-id="code" data-pf-noovl="media">EN</span>
+    <span class="mlabel" data-pf-id="mlabel" data-pf-noovl="media" data-pf-long="Interface language for this account">Interface language</span>
+  </div>
+  <div class="body">
+    <h2 class="title" data-pf-id="title" data-pf-long="Choose the language you want to use across the app">Language</h2>
+    <ul class="list">
+      <li class="row" data-pf-id="r1" data-pf-noovl="rows">
+        <span class="name" data-pf-noovl="r1" data-pf-long="English (United Kingdom)">English</span>
+        <span class="price" data-pf-noovl="r1">$0.00</span>
+      </li>
+      <li class="row" data-pf-id="r2" data-pf-noovl="rows">
+        <span class="name" data-pf-noovl="r2" data-pf-long="Deutsch (Deutschland)">Deutsch</span>
+        <span class="price" data-pf-noovl="r2">$4.99</span>
+      </li>
+      <li class="row" data-pf-id="r3" data-pf-noovl="rows">
+        <span class="name" data-pf-noovl="r3" data-pf-long="Français (France)">Français</span>
+        <span class="price" data-pf-noovl="r3">$4.99</span>
+      </li>
+    </ul>
+    <button class="toggle" type="button" data-pf-id="tgl" data-pf-toggle="extra" data-pf-long="Show two more languages">Show 2 more</button>
+    <ul class="list" data-pf-id="extra" hidden>
+      <li class="row" data-pf-id="e1" data-pf-noovl="rows">
+        <span class="name" data-pf-noovl="e1" data-pf-long="Español (España)">Español</span>
+        <span class="price" data-pf-noovl="e1">$4.99</span>
+      </li>
+      <li class="row" data-pf-id="e2" data-pf-noovl="rows">
+        <span class="name" data-pf-noovl="e2" data-pf-long="日本語 (日本)">日本語</span>
+        <span class="price" data-pf-noovl="e2">$6.00</span>
+      </li>
+    </ul>
+  </div>
+  <div class="foot" data-pf-id="foot" data-pf-noovl="foot">
+    <span class="ftxt" data-pf-id="ftxt" data-pf-noovl="foot" data-pf-long="Total for all selected languages">Total</span>
+    <span class="fval" data-pf-id="fval" data-pf-noovl="foot">$9.98</span>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

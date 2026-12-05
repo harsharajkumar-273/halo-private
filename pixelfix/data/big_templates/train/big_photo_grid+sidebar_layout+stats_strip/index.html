@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<section class="pg" data-pf-id="s0_pg">
+  <figure data-pf-id="s0_g1" data-pf-noovl="s0_g"><div class="ph"></div><figcaption data-pf-id="s0_g1c" data-pf-long="Sunrise over the harbour, taken from the old lighthouse">Harbour</figcaption></figure>
+  <figure data-pf-id="s0_g2" data-pf-noovl="s0_g"><div class="ph"></div><figcaption data-pf-id="s0_g2c">Market</figcaption></figure>
+  <figure data-pf-id="s0_g3" data-pf-noovl="s0_g"><div class="ph"></div><figcaption data-pf-id="s0_g3c" data-pf-long="The cathedral roof during restoration works">Cathedral</figcaption></figure>
+  <figure data-pf-id="s0_g4" data-pf-noovl="s0_g"><div class="ph"></div><figcaption data-pf-id="s0_g4c">Bridge</figcaption></figure>
+</section>
+</section>
+<section class="pf-s1">
+<div class="app" data-pf-id="s1_app">
+  <aside class="side" data-pf-id="s1_side" data-pf-noovl="s1_a">
+    <a data-pf-id="s1_nav_home" data-pf-long="Home and recent activity">Home</a>
+    <a data-pf-id="s1_nav_projects" data-pf-long="All projects you belong to">Projects</a>
+    <a data-pf-id="s1_nav_settings">Settings</a>
+  </aside>
+  <main class="content" data-pf-id="s1_content" data-pf-noovl="s1_a">
+    <h1 data-pf-id="s1_page_title" data-pf-long="Quarterly planning workspace for the platform team">Projects</h1>
+    <p data-pf-id="s1_page_text" data-pf-long="Everything your team is working on this quarter, grouped by milestone, with owners and due dates visible at a glance.">Everything your team is working on.</p>
+  </main>
+</div>
+</section>
+<section class="pf-s2">
+<section class="strip" data-pf-id="s2_strip">
+  <div class="st" data-pf-id="s2_s1" data-pf-noovl="s2_s"><b data-pf-id="s2_s1v">99.99%</b><span data-pf-id="s2_s1l" data-pf-long="Uptime over the trailing twelve months">Uptime</span></div>
+  <div class="st" data-pf-id="s2_s2" data-pf-noovl="s2_s"><b data-pf-id="s2_s2v">42ms</b><span data-pf-id="s2_s2l">p50</span></div>
+  <div class="st" data-pf-id="s2_s3" data-pf-noovl="s2_s"><b data-pf-id="s2_s3v">1.2B</b><span data-pf-id="s2_s3l" data-pf-long="Events processed every day">Events/day</span></div>
+  <div class="st" data-pf-id="s2_s4" data-pf-noovl="s2_s"><b data-pf-id="s2_s4v">180</b><span data-pf-id="s2_s4l">Regions</span></div>
+</section>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

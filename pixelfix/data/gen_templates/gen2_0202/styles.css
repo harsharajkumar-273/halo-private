@@ -1,0 +1,122 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.track {
+  box-sizing: border-box;
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.thead {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tinfo {
+  box-sizing: border-box;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.tinfo h2 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.tinfo p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #64748b;
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.75rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.events {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event {
+  box-sizing: border-box;
+  flex: 1 1 100%;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 10px 12px;
+  border: 1px solid #eef2f7;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.event span {
+  min-width: 0;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.event time {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.event.current {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+}
+
+.event.current span {
+  font-weight: 650;
+  color: #15803d;
+}
+
+.note {
+  box-sizing: border-box;
+  margin: 16px 0 0;
+  font-size: 0.78rem;
+  color: #94a3b8;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .event {
+    flex: 1 1 calc(50% - 5px);
+  }
+}

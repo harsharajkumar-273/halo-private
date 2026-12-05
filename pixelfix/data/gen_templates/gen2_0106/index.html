@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<article class="snip" data-pf-id="snip">
+  <header class="snip-head" data-pf-id="head" data-pf-noovl="card">
+    <span class="lang" data-pf-id="lang" data-pf-noovl="h">JS</span>
+    <h2 class="snip-title" data-pf-id="title" data-pf-noovl="h" data-pf-long="debounce-with-cancel-and-flush.js">debounce.js</h2>
+  </header>
+  <pre class="snip-code" data-pf-id="code" data-pf-noovl="card"><code>export function debounce(fn, ms = 200) {
+  let t;
+  return (...args) => {
+    clearTimeout(t);
+    t = setTimeout(() => fn(...args), ms);
+  };
+}</code></pre>
+  <footer class="snip-foot" data-pf-id="foot" data-pf-noovl="card">
+    <ul class="snip-stats" data-pf-id="stats">
+      <li data-pf-id="stat1" data-pf-noovl="st" data-pf-long="9 lines of code">9 lines</li>
+      <li data-pf-id="stat2" data-pf-noovl="st" data-pf-long="MIT license">MIT</li>
+    </ul>
+    <button class="snip-copy" type="button" data-pf-id="copy" data-pf-long="Copy to clipboard">Copy</button>
+  </footer>
+</article>
+</body>
+</html>

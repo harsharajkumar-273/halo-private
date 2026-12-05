@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hdr" data-pf-id="hdr">
+  <span class="logo" data-pf-id="logo" data-pf-noovl="h" data-pf-long="Fieldstone Incident Management">Fieldstone</span>
+  <div class="menu" data-pf-id="menu" data-pf-noovl="h">
+    <button data-pf-id="avatar_btn" data-pf-toggle="menu_list" data-pf-long="Account menu for Priya Raman">Account</button>
+    <ul class="list" data-pf-id="menu_list" hidden>
+      <li data-pf-id="m_profile" data-pf-long="Your profile and notification preferences">Profile</li>
+      <li data-pf-id="m_billing" data-pf-long="Billing, invoices and payment methods">Billing</li>
+      <li data-pf-id="m_logout">Log out</li>
+    </ul>
+  </div>
+</header>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

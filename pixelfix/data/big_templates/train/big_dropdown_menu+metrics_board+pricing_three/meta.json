@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "dropdown_menu",
+    "metrics_board",
+    "pricing_three"
+  ],
+  "split": "train"
+}

@@ -1,0 +1,7 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.err { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 64px 16px; text-align: center; }
+.code { margin: 0; font-size: 4rem; font-weight: 800; color: #e11d48; }
+.err h1 { margin: 0; max-width: 560px; overflow-wrap: anywhere; }
+.eb { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
+.eb a { max-width: 100%; padding: 10px 16px; border-radius: 8px; border: 1px solid #fda4af; overflow-wrap: anywhere; }

@@ -1,0 +1,9 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.signup { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 960px; margin: 0 auto; padding: 32px 16px; }
+@media (min-width: 800px) { .signup { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; } }
+.pitch h1 { margin: 0 0 8px; font-size: 2rem; overflow-wrap: anywhere; }
+.pitch p { margin: 0; color: #4b5563; overflow-wrap: anywhere; }
+.form { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid #e5e7eb; border-radius: 12px; min-width: 0; }
+.form input { padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; min-width: 0; }
+.form button { padding: 12px; border: 0; border-radius: 8px; background: #059669; color: #fff; font: inherit; overflow-wrap: anywhere; }

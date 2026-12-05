@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "profile_header",
+    "settings_form",
+    "sidebar_layout"
+  ],
+  "split": "train"
+}

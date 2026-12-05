@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "app_header",
+    "blog_row",
+    "split_media"
+  ],
+  "split": "train"
+}

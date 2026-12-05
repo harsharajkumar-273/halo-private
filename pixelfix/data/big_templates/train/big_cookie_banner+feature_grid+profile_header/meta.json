@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "cookie_banner",
+    "feature_grid",
+    "profile_header"
+  ],
+  "split": "train"
+}

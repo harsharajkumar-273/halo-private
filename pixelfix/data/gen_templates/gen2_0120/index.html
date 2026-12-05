@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<article class="card" data-pf-id="card">
+  <div class="media" data-pf-id="media" data-pf-noovl="c">
+    <div class="avatar" data-pf-id="av">MS</div>
+  </div>
+  <div class="body" data-pf-id="body" data-pf-noovl="c">
+    <h2 data-pf-id="name" data-pf-noovl="b" data-pf-long="Marijke Sandoval-Hendriks">Marijke Sandoval</h2>
+    <p class="role" data-pf-id="role" data-pf-noovl="b" data-pf-long="Staff product designer, payments platform team">Staff product designer</p>
+    <button class="ghost" type="button" data-pf-id="btn" data-pf-noovl="b" data-pf-toggle="details">Details</button>
+    <div class="details" data-pf-id="details" data-pf-noovl="b">
+      <p data-pf-id="d1" data-pf-noovl="d" data-pf-long="Joined March 2021 · 4 shared projects · 2 upcoming reviews">Joined March 2021 · 4 shared projects</p>
+      <p data-pf-id="d2" data-pf-noovl="d" data-pf-long="Working hours 09:00–17:00, timezone Europe/Amsterdam">Europe/Amsterdam · 09:00–17:00</p>
+    </div>
+  </div>
+  <footer class="foot" data-pf-id="foot" data-pf-noovl="c">
+    <a href="#" data-pf-id="mail" data-pf-noovl="f" data-pf-long="marijke.sandoval@example-company.com">marijke.s@example.com</a>
+    <button class="solid" type="button" data-pf-id="msg" data-pf-noovl="f">Message</button>
+  </footer>
+</article>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

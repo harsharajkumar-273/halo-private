@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="pl" data-pf-id="pl">
+  <header class="plh" data-pf-id="plh" data-pf-noovl="h">
+    <h2 data-pf-id="plt" data-pf-long="Late night focus — a playlist for deep work">Late night focus</h2>
+    <button type="button" data-pf-id="qt" data-pf-toggle="q" class="qbtn">Queue</button>
+  </header>
+  <div class="queue" data-pf-id="q" hidden>
+    <p data-pf-id="qp" data-pf-long="3 tracks queued · 11 minutes of listening remaining">3 tracks queued</p>
+  </div>
+  <ul class="grid" data-pf-id="grid">
+    <li data-pf-id="t1">
+      <span class="tname" data-pf-id="t1n" data-pf-long="Midnight city (extended mix)">Midnight city</span>
+      <span class="tmeta" data-pf-id="t1m" data-pf-long="The Analog Collective · 4:12 · electronic">Analog Co. · 4:12</span>
+    </li>
+    <li data-pf-id="t2">
+      <span class="tname" data-pf-id="t2n" data-pf-long="Paper planes over the harbour at dawn">Paper planes</span>
+      <span class="tmeta" data-pf-id="t2m" data-pf-long="Ivy Lune · 3:28 · ambient pop">Ivy Lune · 3:28</span>
+    </li>
+    <li data-pf-id="t3">
+      <span class="tname" data-pf-id="t3n" data-pf-long="Low tide, a slow instrumental piece">Low tide</span>
+      <span class="tmeta" data-pf-id="t3m" data-pf-long="Harbor Static · 5:05 · instrumental">Harbor Static · 5:05</span>
+    </li>
+    <li data-pf-id="t4">
+      <span class="tname" data-pf-id="t4n" data-pf-long="Slow burn (acoustic session)">Slow burn</span>
+      <span class="tmeta" data-pf-id="t4m" data-pf-long="Kestrel · 2:54 · acoustic">Kestrel · 2:54</span>
+    </li>
+  </ul>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

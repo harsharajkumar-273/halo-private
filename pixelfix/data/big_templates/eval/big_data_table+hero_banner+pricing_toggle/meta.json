@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "data_table",
+    "hero_banner",
+    "pricing_toggle"
+  ],
+  "split": "eval"
+}

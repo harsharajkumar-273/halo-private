@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="set" data-pf-id="set">
+  <nav class="snav" data-pf-id="snav" data-pf-noovl="s"><a data-pf-id="n1">Profile</a><a data-pf-id="n2">Security</a><a data-pf-id="n3" data-pf-long="Notification preferences">Alerts</a></nav>
+  <section class="panel" data-pf-id="panel" data-pf-noovl="s">
+    <h2 data-pf-id="ph" data-pf-long="Two-factor authentication and recovery codes">Security</h2>
+    <p data-pf-id="pp" data-pf-long="Store your recovery codes somewhere safe. Each code works once and lets you sign in if you lose your device.">Keep codes safe.</p>
+    <button data-pf-id="more" data-pf-toggle="adv" type="button">Advanced</button>
+    <div data-pf-id="adv" hidden><p data-pf-id="advp" data-pf-long="Revoke every active session on every device, including this one.">Sign out everywhere.</p></div>
+  </section>
+</div>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

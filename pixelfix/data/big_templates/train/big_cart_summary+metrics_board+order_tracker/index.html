@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<aside class="cart" data-pf-id="s0_cart">
+  <h2 data-pf-id="s0_ch" data-pf-long="Order summary for delivery to Rotterdam">Order summary</h2>
+  <div class="line" data-pf-id="s0_l1" data-pf-noovl="s0_l"><span data-pf-id="s0_l1n" data-pf-noovl="s0_l1" data-pf-long="Ergonomic aluminium laptop stand (space grey)">Laptop stand</span><span data-pf-id="s0_l1p" data-pf-noovl="s0_l1">$49.00</span></div>
+  <div class="line" data-pf-id="s0_l2" data-pf-noovl="s0_l"><span data-pf-id="s0_l2n" data-pf-noovl="s0_l2" data-pf-long="Braided USB-C to USB-C cable, two metres">USB-C cable</span><span data-pf-id="s0_l2p" data-pf-noovl="s0_l2">$12.00</span></div>
+  <div class="line total" data-pf-id="s0_tot" data-pf-noovl="s0_l"><span data-pf-id="s0_totn" data-pf-noovl="s0_t" data-pf-long="Total including VAT and shipping">Total</span><span data-pf-id="s0_totp" data-pf-noovl="s0_t">$61.00</span></div>
+  <button data-pf-id="s0_checkout" data-pf-noovl="s0_l" data-pf-long="Continue to secure checkout">Checkout</button>
+</aside>
+</section>
+<section class="pf-s1">
+<section class="mb" data-pf-id="s1_mb">
+  <div class="tile" data-pf-id="s1_k1" data-pf-noovl="s1_k"><span data-pf-id="s1_k1l" data-pf-long="Monthly recurring revenue">MRR</span><b data-pf-id="s1_k1v">$84k</b></div>
+  <div class="tile" data-pf-id="s1_k2" data-pf-noovl="s1_k"><span data-pf-id="s1_k2l">Churn</span><b data-pf-id="s1_k2v">1.9%</b></div>
+  <div class="tile" data-pf-id="s1_k3" data-pf-noovl="s1_k"><span data-pf-id="s1_k3l" data-pf-long="Net promoter score this quarter">NPS</span><b data-pf-id="s1_k3v">61</b></div>
+  <div class="tile" data-pf-id="s1_k4" data-pf-noovl="s1_k"><span data-pf-id="s1_k4l">Seats</span><b data-pf-id="s1_k4v">2,310</b></div>
+</section>
+</section>
+<section class="pf-s2">
+<ol class="track" data-pf-id="s2_track">
+  <li data-pf-id="s2_o1" data-pf-noovl="s2_o"><b data-pf-id="s2_o1t">Ordered</b><span data-pf-id="s2_o1d">Mon</span></li>
+  <li data-pf-id="s2_o2" data-pf-noovl="s2_o"><b data-pf-id="s2_o2t">Packed</b><span data-pf-id="s2_o2d">Tue</span></li>
+  <li data-pf-id="s2_o3" data-pf-noovl="s2_o"><b data-pf-id="s2_o3t" data-pf-long="Handed to the courier at the regional depot">Shipped</b><span data-pf-id="s2_o3d">Wed</span></li>
+  <li data-pf-id="s2_o4" data-pf-noovl="s2_o"><b data-pf-id="s2_o4t">Delivered</b><span data-pf-id="s2_o4d">Fri</span></li>
+</ol>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

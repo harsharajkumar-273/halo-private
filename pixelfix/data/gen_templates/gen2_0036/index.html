@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="track" data-pf-id="track">
+  <header class="thead" data-pf-id="thead" data-pf-noovl="h">
+    <h2 data-pf-id="tnum" data-pf-long="Tracking number 1Z999AA10123456784">1Z999AA10123456784</h2>
+    <span class="badge" data-pf-id="badge" data-pf-noovl="h" data-pf-long="In transit, arriving today">In transit</span>
+  </header>
+  <ol class="chips" data-pf-id="chips">
+    <li data-pf-id="c1">Ordered</li>
+    <li data-pf-id="c2">Packed</li>
+    <li data-pf-id="c3">Shipped</li>
+    <li class="on" data-pf-id="c4">In transit</li>
+    <li data-pf-id="c5">Out for delivery</li>
+    <li data-pf-id="c6">Delivered</li>
+  </ol>
+  <button class="tog" type="button" data-pf-id="dtog" data-pf-toggle="dets" data-pf-noovl="b">Details</button>
+  <div class="dets" data-pf-id="dets" data-pf-noovl="b" hidden>
+    <p class="dp" data-pf-id="dp" data-pf-long="Departed the Rotterdam sorting facility at 06:12 and is expected to arrive between 14:00 and 16:00.">Departed Rotterdam facility.</p>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

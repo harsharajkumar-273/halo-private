@@ -1,0 +1,43 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.abar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 14px 20px;
+  background: #1e293b;
+  color: #f8fafc;
+  border-radius: 10px;
+  margin: 16px;
+}
+.abar-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.dot { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: #38bdf8; }
+.abar-head h2 { margin: 0; font-size: 0.95rem; font-weight: 600; overflow-wrap: anywhere; }
+.abar-body {
+  grid-column: 1;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.abar-actions { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 8px; min-width: 0; }
+.btn {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.btn.ghost { background: transparent; color: #e2e8f0; border: 1px solid #475569; }
+.btn.solid { background: #38bdf8; color: #0f172a; border: 1px solid #38bdf8; }
+@media (max-width: 720px) {
+  .abar { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .abar-actions { grid-column: 1; grid-row: auto; flex-wrap: wrap; }
+  .btn { flex: 1 1 auto; }
+}

@@ -1,0 +1,12 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 16px; }
+.side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.side a { overflow-wrap: anywhere; }
+.main { min-width: 0; }
+.main h1 { margin: 0 0 8px; font-size: 1.5rem; overflow-wrap: anywhere; }
+.main p { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .shell { grid-template-columns: 1fr; }
+  .side { flex-direction: row; flex-wrap: wrap; }
+}

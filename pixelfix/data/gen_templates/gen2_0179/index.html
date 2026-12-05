@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="af" data-pf-id="af">
+  <header class="af-head" data-pf-id="head">
+    <div class="af-id" data-pf-id="id" data-pf-noovl="hdr">
+      <h2 data-pf-id="h2">Activity</h2>
+      <p data-pf-id="sub" data-pf-long="Everything your team changed in the past 24 hours">Last 24 hours</p>
+    </div>
+    <button type="button" data-pf-id="tg" data-pf-toggle="more" data-pf-noovl="hdr">Filters</button>
+  </header>
+
+  <div class="af-body" data-pf-id="body">
+    <ul class="af-feed" data-pf-id="feed">
+      <li data-pf-id="r1" data-pf-noovl="feed">
+        <span class="av" data-pf-noovl="r1">MK</span>
+        <span class="tx" data-pf-noovl="r1" data-pf-long="Mira Kovač merged pull request #482 into release/2.4">Mira merged #482</span>
+        <span class="tm" data-pf-noovl="r1">2m</span>
+      </li>
+      <li data-pf-id="r2" data-pf-noovl="feed">
+        <span class="av" data-pf-noovl="r2">JD</span>
+        <span class="tx" data-pf-noovl="r2" data-pf-long="Jonas de Vries deployed the api service to production">Jonas deployed api</span>
+        <span class="tm" data-pf-noovl="r2">18m</span>
+      </li>
+      <li data-pf-id="r3" data-pf-noovl="feed">
+        <span class="av" data-pf-noovl="r3">SA</span>
+        <span class="tx" data-pf-noovl="r3" data-pf-long="Sara Ahmed commented on the Q3 planning document">Sara commented Q3</span>
+        <span class="tm" data-pf-noovl="r3">1h</span>
+      </li>
+    </ul>
+
+    <aside class="af-side" data-pf-id="side">
+      <h3 data-pf-id="sh">Today</h3>
+      <div class="stat" data-pf-noovl="s1"><span data-pf-noovl="s1" data-pf-long="Deployments to production">Deploys</span><span data-pf-noovl="s1">12</span></div>
+      <div class="stat" data-pf-noovl="s2"><span data-pf-noovl="s2" data-pf-long="Commits pushed to main">Commits</span><span data-pf-noovl="s2">48</span></div>
+      <div class="stat" data-pf-noovl="s3"><span data-pf-noovl="s3" data-pf-long="Pull requests reviewed and approved">Reviews</span><span data-pf-noovl="s3">7</span></div>
+    </aside>
+
+    <div class="af-more" data-pf-id="more" hidden>
+      <p data-pf-id="mp" data-pf-long="Narrow the feed down to a single person, project or action type.">Filter by person, project or action.</p>
+    </div>
+  </div>
+
+  <footer class="af-acts" data-pf-id="acts">
+    <button type="button" data-pf-id="b1" data-pf-noovl="act">Mark all read</button>
+    <button type="button" class="primary" data-pf-id="b2" data-pf-noovl="act">Export</button>
+  </footer>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

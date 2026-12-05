@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="pl" data-pf-id="pl">
+  <div class="tracks" data-pf-id="tracks" data-pf-noovl="cols">
+    <h2 data-pf-id="th" data-pf-long="Tonight's session — twelve tracks">Now playing</h2>
+    <ol class="list" data-pf-id="list">
+      <li data-pf-id="t1" data-pf-noovl="rows"><span class="num" data-pf-id="t1n" data-pf-noovl="t1">1</span><span class="name" data-pf-id="t1t" data-pf-noovl="t1" data-pf-long="Midnight Drive (extended club mix)">Midnight Drive</span><span class="dur" data-pf-id="t1d" data-pf-noovl="t1">3:45</span></li>
+      <li data-pf-id="t2" data-pf-noovl="rows"><span class="num" data-pf-id="t2n" data-pf-noovl="t2">2</span><span class="name" data-pf-id="t2t" data-pf-noovl="t2" data-pf-long="Neon Rain (feat. Marlow Quartet)">Neon Rain</span><span class="dur" data-pf-id="t2d" data-pf-noovl="t2">4:12</span></li>
+      <li data-pf-id="t3" data-pf-noovl="rows"><span class="num" data-pf-id="t3n" data-pf-noovl="t3">3</span><span class="name" data-pf-id="t3t" data-pf-noovl="t3" data-pf-long="Low Orbit — live at Studio 4">Low Orbit</span><span class="dur" data-pf-id="t3d" data-pf-noovl="t3">5:08</span></li>
+      <li data-pf-id="t4" data-pf-noovl="rows"><span class="num" data-pf-id="t4n" data-pf-noovl="t4">4</span><span class="name" data-pf-id="t4t" data-pf-noovl="t4" data-pf-long="Static Bloom (slow reprise)">Static Bloom</span><span class="dur" data-pf-id="t4d" data-pf-noovl="t4">2:57</span></li>
+    </ol>
+  </div>
+  <aside class="buy" data-pf-id="buy" data-pf-noovl="cols">
+    <p class="meta" data-pf-id="meta" data-pf-long="4 of 12 tracks · 15 min 62 sec">4 tracks</p>
+    <p class="price" data-pf-id="pr" data-pf-long="$9.99 USD">$9.99</p>
+    <p class="note" data-pf-id="note" data-pf-long="Includes lossless downloads and one year of streaming">Lossless included</p>
+    <button type="button" data-pf-id="tg" data-pf-toggle="dets">Show details</button>
+    <div class="dets" data-pf-id="dets" hidden>
+      <p data-pf-id="d1">Album bundle <span data-pf-id="d1p">$14.99</span></p>
+      <p data-pf-id="d2">Monthly pass <span data-pf-id="d2p">$4.99</span></p>
+    </div>
+  </aside>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

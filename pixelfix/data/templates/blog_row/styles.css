@@ -1,0 +1,11 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.row { display: flex; gap: 16px; max-width: 720px; margin: 24px auto; padding: 0 16px; }
+.thumb { flex: 0 0 280px; height: 160px; border-radius: 10px; background: #fde68a; }
+.txt { flex: 1 1 auto; min-width: 200px; }
+.txt h3 { margin: 0 0 6px; overflow-wrap: anywhere; }
+.txt p { margin: 0; color: #4b5563; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .row { flex-direction: column; }
+  .thumb { flex-basis: auto; }
+}

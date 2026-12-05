@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<main class="wrap"><form class="box" data-pf-id="s0_box" onsubmit="return false">
+  <h1 data-pf-id="s0_title" data-pf-noovl="s0_f" data-pf-long="Sign in to your Northwind workspace account">Sign in</h1>
+  <label data-pf-id="s0_email_label" data-pf-noovl="s0_f" data-pf-long="Work email address used for your account">Email</label>
+  <input data-pf-id="s0_email" data-pf-noovl="s0_f" type="email">
+  <label data-pf-id="s0_pw_label" data-pf-noovl="s0_f" data-pf-long="Password (at least twelve characters long)">Password</label>
+  <input data-pf-id="s0_pw" data-pf-noovl="s0_f" type="password">
+  <div class="row" data-pf-id="s0_row" data-pf-noovl="s0_f">
+    <button data-pf-id="s0_submit" data-pf-noovl="s0_btns" data-pf-long="Sign in securely with email">Sign in</button>
+    <a data-pf-id="s0_forgot" data-pf-noovl="s0_btns" data-pf-long="Forgot your password? Reset it here">Forgot password?</a>
+  </div>
+</form></main>
+</section>
+<section class="pf-s1">
+<div class="mail" data-pf-id="s1_mail">
+  <nav class="folders" data-pf-id="s1_folders" data-pf-noovl="s1_m"><a data-pf-id="s1_inbox">Inbox</a><a data-pf-id="s1_sent">Sent</a></nav>
+  <ul class="list" data-pf-id="s1_list" data-pf-noovl="s1_m">
+    <li data-pf-id="s1_m1" data-pf-long="Quarterly planning: please review the draft roadmap before Thursday">Quarterly planning</li>
+    <li data-pf-id="s1_m2">Lunch?</li>
+  </ul>
+  <article class="read" data-pf-id="s1_read" data-pf-noovl="s1_m">
+    <h2 data-pf-id="s1_rh" data-pf-long="Quarterly planning: please review the draft roadmap before Thursday">Quarterly planning</h2>
+    <p data-pf-id="s1_rp" data-pf-long="Hi all, the draft is in the shared folder. Comments inline are best; I will consolidate everything on Friday morning.">Draft is in the folder.</p>
+  </article>
+</div>
+</section>
+<section class="pf-s2">
+<section class="notes" data-pf-id="s2_notes">
+  <h2 data-pf-id="s2_nh" data-pf-long="Notifications from the last seven days">Notifications</h2>
+  <div class="n" data-pf-id="s2_n1" data-pf-noovl="s2_n"><span class="dot"></span><p data-pf-id="s2_n1t" data-pf-long="Your export of 48,000 rows from the billing workspace is ready to download.">Your export is ready.</p><time data-pf-id="s2_n1w">2m</time></div>
+  <div class="n" data-pf-id="s2_n2" data-pf-noovl="s2_n"><span class="dot"></span><p data-pf-id="s2_n2t" data-pf-long="Alexandra mentioned you in a comment on the retry-logic design document.">Alex mentioned you.</p><time data-pf-id="s2_n2w">1h</time></div>
+  <div class="n" data-pf-id="s2_n3" data-pf-noovl="s2_n"><span class="dot"></span><p data-pf-id="s2_n3t">Invoice paid.</p><time data-pf-id="s2_n3w">3d</time></div>
+</section>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

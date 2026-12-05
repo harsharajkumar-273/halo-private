@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="tx" data-pf-id="tx">
+  <header class="txhead" data-pf-id="txhead">
+    <h2 data-pf-id="txh" data-pf-noovl="hd" data-pf-long="Recent account transactions this month">Transactions</h2>
+    <button type="button" class="txtoggle" data-pf-id="txtoggle" data-pf-toggle="txsum" data-pf-noovl="hd">Summary</button>
+  </header>
+
+  <div class="txsum" data-pf-id="txsum" hidden>
+    <div class="txsumrow" data-pf-id="txsumrow">
+      <span data-pf-id="txsum1" data-pf-long="Available balance after pending transactions clear">Available balance</span>
+      <span class="txsumamt" data-pf-id="txsum2">$2,480.15</span>
+    </div>
+  </div>
+
+  <div class="txlist" data-pf-id="txlist">
+    <div class="txrow" data-pf-id="tr1">
+      <div class="txmain" data-pf-noovl="r1">
+        <span class="txname" data-pf-long="Whole Foods Market, downtown location">Whole Foods</span>
+        <span class="txmeta">Mar 12 · Groceries</span>
+      </div>
+      <span class="txamt" data-pf-noovl="r1">−$64.20</span>
+    </div>
+
+    <div class="txrow" data-pf-id="tr2">
+      <div class="txmain" data-pf-noovl="r2">
+        <span class="txname" data-pf-long="Monthly salary deposit from Northwind Studio">Salary deposit</span>
+        <span class="txmeta">Mar 10 · Income</span>
+      </div>
+      <span class="txamt pos" data-pf-noovl="r2">+$3,200.00</span>
+    </div>
+
+    <div class="txrow" data-pf-id="tr3">
+      <div class="txmain" data-pf-noovl="r3">
+        <span class="txname" data-pf-long="Spotify Premium family subscription">Spotify</span>
+        <span class="txmeta">Mar 08 · Subscription</span>
+      </div>
+      <span class="txamt" data-pf-noovl="r3">−$10.99</span>
+    </div>
+
+    <div class="txrow" data-pf-id="tr4">
+      <div class="txmain" data-pf-noovl="r4">
+        <span class="txname" data-pf-long="City Transit monthly pass reload">City Transit</span>
+        <span class="txmeta">Mar 05 · Transport</span>
+      </div>
+      <span class="txamt" data-pf-noovl="r4">−$2.75</span>
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

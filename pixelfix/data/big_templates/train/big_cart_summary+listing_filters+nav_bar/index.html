@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<aside class="cart" data-pf-id="s0_cart">
+  <h2 data-pf-id="s0_ch" data-pf-long="Order summary for delivery to Rotterdam">Order summary</h2>
+  <div class="line" data-pf-id="s0_l1" data-pf-noovl="s0_l"><span data-pf-id="s0_l1n" data-pf-noovl="s0_l1" data-pf-long="Ergonomic aluminium laptop stand (space grey)">Laptop stand</span><span data-pf-id="s0_l1p" data-pf-noovl="s0_l1">$49.00</span></div>
+  <div class="line" data-pf-id="s0_l2" data-pf-noovl="s0_l"><span data-pf-id="s0_l2n" data-pf-noovl="s0_l2" data-pf-long="Braided USB-C to USB-C cable, two metres">USB-C cable</span><span data-pf-id="s0_l2p" data-pf-noovl="s0_l2">$12.00</span></div>
+  <div class="line total" data-pf-id="s0_tot" data-pf-noovl="s0_l"><span data-pf-id="s0_totn" data-pf-noovl="s0_t" data-pf-long="Total including VAT and shipping">Total</span><span data-pf-id="s0_totp" data-pf-noovl="s0_t">$61.00</span></div>
+  <button data-pf-id="s0_checkout" data-pf-noovl="s0_l" data-pf-long="Continue to secure checkout">Checkout</button>
+</aside>
+</section>
+<section class="pf-s1">
+<div class="lst" data-pf-id="s1_lst">
+  <aside class="filters" data-pf-id="s1_filters" data-pf-noovl="s1_l">
+    <button data-pf-id="s1_ftoggle" data-pf-toggle="s1_fbody" type="button">Filters</button>
+    <div data-pf-id="s1_fbody" hidden><label data-pf-id="s1_f1">In stock</label><label data-pf-id="s1_f2" data-pf-long="Ships within two business days">Fast shipping</label></div>
+  </aside>
+  <section class="results" data-pf-id="s1_results" data-pf-noovl="s1_l">
+    <div class="card" data-pf-id="s1_r1" data-pf-noovl="s1_r"><b data-pf-id="s1_r1t" data-pf-long="Cast-iron skillet, pre-seasoned, 26 cm">Skillet</b></div>
+    <div class="card" data-pf-id="s1_r2" data-pf-noovl="s1_r"><b data-pf-id="s1_r2t">Kettle</b></div>
+    <div class="card" data-pf-id="s1_r3" data-pf-noovl="s1_r"><b data-pf-id="s1_r3t" data-pf-long="Chef's knife, 20 cm, high-carbon steel">Knife</b></div>
+  </section>
+</div>
+</section>
+<section class="pf-s2">
+<header class="bar" data-pf-id="s2_bar">
+  <a class="brand" data-pf-id="s2_brand" data-pf-noovl="s2_bar" data-pf-long="Northwind Analytics Platform">Northwind</a>
+  <nav class="links" data-pf-id="s2_links" data-pf-noovl="s2_bar">
+    <a data-pf-id="s2_link_docs" data-pf-noovl="s2_links" data-pf-long="Documentation and guides">Docs</a>
+    <a data-pf-id="s2_link_pricing" data-pf-noovl="s2_links" data-pf-long="Pricing and plans">Pricing</a>
+    <a data-pf-id="s2_link_blog" data-pf-noovl="s2_links" data-pf-long="Engineering blog">Blog</a>
+    <a class="signin" data-pf-id="s2_link_signin" data-pf-noovl="s2_links" data-pf-long="Sign in to your account">Sign in</a>
+  </nav>
+</header>
+<main class="hero"><p data-pf-id="s2_hero_text" data-pf-long="Understand every metric that matters to your business, with dashboards your whole team can trust and share.">Dashboards your team can trust.</p></main>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

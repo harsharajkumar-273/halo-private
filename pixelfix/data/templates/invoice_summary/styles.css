@@ -1,0 +1,10 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.invoice { max-width: 640px; margin: 24px auto; padding: 0 16px; }
+.ihead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.ihead h1 { margin: 0; font-size: 1.5rem; min-width: 0; overflow-wrap: anywhere; }
+.badge { padding: 4px 10px; border-radius: 999px; background: #dcfce7; color: #166534; font-size: .8rem; max-width: 100%; overflow-wrap: anywhere; }
+.facts { display: grid; grid-template-columns: 1fr; gap: 4px 16px; margin-top: 16px; }
+@media (min-width: 520px) { .facts { grid-template-columns: 120px minmax(0, 1fr); } }
+.facts dt { color: #6b7280; }
+.facts dd { margin: 0; overflow-wrap: anywhere; }

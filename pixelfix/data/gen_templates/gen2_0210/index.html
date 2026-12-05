@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" data-pf-id="app">
+  <div class="view" data-pf-id="view">
+    <h2 class="vh" data-pf-id="vh" data-pf-long="Good evening — here is what changed on your home feed">Home</h2>
+    <p class="vp" data-pf-id="vp" data-pf-long="Three new updates since your last visit, and two saved items are ready for review.">3 new updates since your last visit.</p>
+    <button class="more" type="button" data-pf-id="more" data-pf-toggle="extra">More</button>
+    <div class="extra" data-pf-id="extra" hidden>
+      <p data-pf-id="xp" data-pf-long="Sync is paused on this device. You can resume it from the profile tab whenever you are ready.">Sync paused on this device.</p>
+    </div>
+  </div>
+  <nav class="tabs" data-pf-id="tabs">
+    <button class="tab is-on" type="button" data-pf-id="t1" data-pf-noovl="tab" data-pf-long="Home feed">Home</button>
+    <button class="tab" type="button" data-pf-id="t2" data-pf-noovl="tab" data-pf-long="Search everything">Search</button>
+    <button class="tab" type="button" data-pf-id="t3" data-pf-noovl="tab" data-pf-long="Saved items and collections">Saved</button>
+    <button class="tab" type="button" data-pf-id="t4" data-pf-noovl="tab" data-pf-long="Your account and preferences">You</button>
+  </nav>
+</div>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

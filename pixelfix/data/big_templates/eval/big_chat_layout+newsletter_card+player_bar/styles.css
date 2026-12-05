@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s0 .cl { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.pf-s0 .rooms { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.pf-s0 .rooms li { overflow-wrap: anywhere; min-width: 0; }
+.pf-s0 .conv { min-width: 0; }
+.pf-s0 .conv p { overflow-wrap: anywhere; }
+.pf-s0 .conv input { width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+@media (min-width: 720px) {
+  .pf-s0 .cl { flex-direction: row; }
+  .pf-s0 .rooms { flex: 0 0 200px; flex-direction: column; }
+  .pf-s0 .conv { flex: 0 0 440px; }
+}
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; background: #f3f4f6; color: #111827; }
+.pf-s1 .page { padding: 24px 16px; display: flex; justify-content: center; }
+.pf-s1 .card { width: 100%; max-width: 520px; background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.pf-s1 .title { margin: 0 0 8px; font-size: 1.5rem; line-height: 1.25; overflow-wrap: anywhere; }
+.pf-s1 .desc { margin: 0 0 20px; line-height: 1.5; color: #4b5563; overflow-wrap: anywhere; }
+.pf-s1 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.pf-s1 .btn { flex: 1 1 140px; min-width: 0; padding: 10px 16px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; font: inherit; overflow-wrap: anywhere; }
+.pf-s1 .btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .player { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: #18181b; color: #fafafa; }
+.pf-s2 .track { display: flex; align-items: center; gap: 10px; flex: 1 1 240px; min-width: 0; }
+.pf-s2 .art { flex: 0 0 44px; height: 44px; border-radius: 6px; background: #f472b6; }
+.pf-s2 .meta { display: flex; flex-direction: column; min-width: 0; }
+.pf-s2 .meta strong, .pf-s2 .meta span { overflow-wrap: anywhere; }
+.pf-s2 .meta span { color: #a1a1aa; font-size: .8rem; }
+.pf-s2 .controls { display: flex; gap: 8px; }
+.pf-s2 .controls button { padding: 6px 12px; border: 1px solid #52525b; border-radius: 999px; background: transparent; color: #fafafa; font: inherit; }

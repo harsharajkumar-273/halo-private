@@ -1,0 +1,10 @@
+{
+  "train": {
+    "tasks": 320,
+    "templates": 40,
+    "by_k": {
+      "multi3": 160,
+      "multi4": 160
+    }
+  }
+}

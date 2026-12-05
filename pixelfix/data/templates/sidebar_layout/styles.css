@@ -1,0 +1,10 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+@media (min-width: 900px) { .app { flex-direction: row; } }
+.side { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 16px; background: #1e293b; }
+@media (min-width: 900px) { .side { flex: 0 0 220px; flex-direction: column; } }
+.side a { color: #e2e8f0; text-decoration: none; overflow-wrap: anywhere; min-width: 0; }
+.content { flex: 1 1 auto; min-width: 0; padding: 24px 16px; }
+.content h1 { margin: 0 0 8px; overflow-wrap: anywhere; }
+.content p { overflow-wrap: anywhere; }

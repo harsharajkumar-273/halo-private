@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="rs" data-pf-id="rscard">
+  <header class="rs-head" data-pf-id="rshead" data-pf-noovl="card">
+    <h2 data-pf-id="rstitle" data-pf-long="Choose how this member will access the workspace">Choose a role</h2>
+    <p data-pf-id="rssub" data-pf-long="Roles control what this person can see and change. You can update this at any time.">Roles control access. You can change this later.</p>
+  </header>
+
+  <div class="rs-body" data-pf-id="rsbody" data-pf-noovl="card">
+    <label class="opt" data-pf-id="opt1" data-pf-noovl="roles">
+      <input type="radio" name="role" value="admin" checked>
+      <span class="opt-name" data-pf-id="opt1n" data-pf-long="Administrator with full billing access">Admin</span>
+      <span class="opt-desc" data-pf-id="opt1d" data-pf-long="Full access to settings, billing and every project">Full access</span>
+    </label>
+    <label class="opt" data-pf-id="opt2" data-pf-noovl="roles">
+      <input type="radio" name="role" value="editor">
+      <span class="opt-name" data-pf-id="opt2n" data-pf-long="Editor who can publish and update content">Editor</span>
+      <span class="opt-desc" data-pf-id="opt2d" data-pf-long="Can create, edit and publish content but not manage people">Edit content</span>
+    </label>
+    <label class="opt" data-pf-id="opt3" data-pf-noovl="roles">
+      <input type="radio" name="role" value="viewer">
+      <span class="opt-name" data-pf-id="opt3n" data-pf-long="Viewer with read-only access to shared work">Viewer</span>
+      <span class="opt-desc" data-pf-id="opt3d" data-pf-long="Read-only access to everything shared with them">Read only</span>
+    </label>
+  </div>
+
+  <footer class="rs-actions" data-pf-id="rsacts" data-pf-noovl="card">
+    <button class="btn ghost" data-pf-id="rscancel" data-pf-noovl="acts" data-pf-long="Cancel and discard your changes" type="button">Cancel</button>
+    <button class="btn primary" data-pf-id="rssave" data-pf-noovl="acts" data-pf-long="Send the invitation to this person" type="button">Send invite</button>
+  </footer>
+</section>
+</body>
+</html>

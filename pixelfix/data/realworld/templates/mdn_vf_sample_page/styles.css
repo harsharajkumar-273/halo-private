@@ -1,0 +1,52 @@
+/* Source: https://github.com/mdn/css-examples/blob/65b08d2236b304d50d28a807a48c35f6889d902d/variable-fonts/sample-page.html (CC0-1.0); converted for PixelFix */
+@font-face {
+        font-family: "Amstelvar VF";
+        src: none format("woff2-variations");
+        font-weight: 300 900;
+        font-stretch: 75% 150%;
+        font-style: normal;
+        font-display: swap;
+      }
+      html {
+        box-sizing: border-box;
+        font-size: 100%;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit;
+      }
+      body {
+        font:
+          1.2em "Amstelvar VF",
+          Georgia,
+          serif;
+        margin: 20px;
+        padding: 0;
+      }
+      .wrapper {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-gap: 1rem;
+      }
+      @media screen and (min-width: 58rem) {
+        .wrapper {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .section {
+        width: 100%;
+        border: 1px solid #4d4e53;
+        border-radius: 2px;
+        padding: 10px 14px 10px 10px;
+        margin-bottom: 10px;
+      }
+      .section input {
+        display: block;
+        margin: 5px;
+      }
+      .container * {
+        margin: 0.5rem auto 1rem;
+        max-width: 42rem;
+      }

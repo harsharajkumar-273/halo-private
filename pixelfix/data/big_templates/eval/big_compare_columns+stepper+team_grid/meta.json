@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "compare_columns",
+    "stepper",
+    "team_grid"
+  ],
+  "split": "eval"
+}

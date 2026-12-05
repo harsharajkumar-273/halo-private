@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="devices" data-pf-id="dev">
+  <div class="dev-head" data-pf-id="dhead" data-pf-noovl="head">
+    <div class="dev-headtext" data-pf-id="dht" data-pf-noovl="head">
+      <h2 data-pf-id="dtitle" data-pf-long="Devices signed in to your account">Devices</h2>
+      <p data-pf-id="dsub" data-pf-long="You are signed in on three devices. Revoke any session you do not recognise.">3 active sessions</p>
+    </div>
+    <button class="dev-toggle" type="button" data-pf-id="dtoggle" data-pf-toggle="doffline" data-pf-noovl="head">Show offline</button>
+  </div>
+
+  <ul class="dev-list" data-pf-id="dlist">
+    <li class="dev-card" data-pf-id="dc1">
+      <div class="dev-info" data-pf-id="dc1i" data-pf-noovl="g1">
+        <span class="dev-name" data-pf-id="dc1n" data-pf-long="MacBook Pro 16-inch, work laptop">MacBook Pro</span>
+        <span class="dev-meta" data-pf-id="dc1m" data-pf-long="Active now · San Francisco, CA · Chrome 124">Active now</span>
+      </div>
+      <button class="dev-revoke" type="button" data-pf-id="dc1b" data-pf-noovl="g1">Revoke</button>
+    </li>
+    <li class="dev-card" data-pf-id="dc2">
+      <div class="dev-info" data-pf-id="dc2i" data-pf-noovl="g2">
+        <span class="dev-name" data-pf-id="dc2n" data-pf-long="iPhone 15 Pro, personal phone">iPhone 15 Pro</span>
+        <span class="dev-meta" data-pf-id="dc2m" data-pf-long="Active 2 minutes ago · Safari on iOS 17">2 minutes ago</span>
+      </div>
+      <button class="dev-revoke" type="button" data-pf-id="dc2b" data-pf-noovl="g2">Revoke</button>
+    </li>
+    <li class="dev-card" data-pf-id="dc3">
+      <div class="dev-info" data-pf-id="dc3i" data-pf-noovl="g4">
+        <span class="dev-name" data-pf-id="dc3n" data-pf-long="Windows desktop, office workstation">Windows desktop</span>
+        <span class="dev-meta" data-pf-id="dc3m" data-pf-long="Active 1 hour ago · Rotterdam, NL · Edge 124">1 hour ago</span>
+      </div>
+      <button class="dev-revoke" type="button" data-pf-id="dc3b" data-pf-noovl="g4">Revoke</button>
+    </li>
+  </ul>
+
+  <div class="dev-offline" data-pf-id="doffline" hidden>
+    <h3 data-pf-id="doffh" data-pf-long="Offline devices last seen more than 30 days ago">Offline devices</h3>
+    <ul class="dev-list" data-pf-id="dolist">
+      <li class="dev-card" data-pf-id="do1">
+        <div class="dev-info" data-pf-id="do1i" data-pf-noovl="g5">
+          <span class="dev-name" data-pf-id="do1n" data-pf-long="iPad Air, second generation, shared tablet">iPad Air</span>
+          <span class="dev-meta" data-pf-id="do1m" data-pf-long="Last seen 34 days ago · Berlin, DE">Last seen 34 days ago</span>
+        </div>
+        <button class="dev-revoke" type="button" data-pf-id="do1b" data-pf-noovl="g5">Remove</button>
+      </li>
+      <li class="dev-card" data-pf-id="do2">
+        <div class="dev-info" data-pf-id="do2i" data-pf-noovl="g6">
+          <span class="dev-name" data-pf-id="do2n" data-pf-long="Old Android tablet, replaced in March">Android tablet</span>
+          <span class="dev-meta" data-pf-id="do2m" data-pf-long="Last seen 112 days ago · Lisbon, PT">Last seen 112 days ago</span>
+        </div>
+        <button class="dev-revoke" type="button" data-pf-id="do2b" data-pf-noovl="g6">Remove</button>
+      </li>
+    </ul>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

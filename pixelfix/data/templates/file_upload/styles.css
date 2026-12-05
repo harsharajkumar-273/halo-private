@@ -1,0 +1,9 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.up { max-width: 560px; margin: 24px auto; padding: 0 16px; }
+.drop { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 32px 16px; border: 2px dashed #93c5fd; border-radius: 12px; text-align: center; }
+.drop p { margin: 0; overflow-wrap: anywhere; }
+.drop button { max-width: 100%; padding: 8px 16px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; font: inherit; overflow-wrap: anywhere; }
+.file { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #f1f5f9; }
+.file span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.file span:last-child { flex: 0 0 auto; color: #64748b; }

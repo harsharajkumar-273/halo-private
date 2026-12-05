@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s0 .mail { display: grid; grid-template-columns: 160px 260px minmax(0, 1fr); gap: 16px; padding: 16px; }
+.pf-s0 .folders { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pf-s0 .list { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.pf-s0 .list li { padding: 8px 0; border-bottom: 1px solid #f3f4f6; overflow-wrap: anywhere; }
+.pf-s0 .read { min-width: 0; }
+.pf-s0 .read h2 { margin: 0 0 8px; font-size: 1.125rem; overflow-wrap: anywhere; }
+.pf-s0 .read p { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 860px) {
+  .pf-s0 .mail { grid-template-columns: 1fr; }
+  .pf-s0 .folders { flex-direction: row; }
+}
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s1 .notes { max-width: 520px; margin: 24px auto; padding: 0 16px; }
+.pf-s1 .notes h2 { font-size: 1.125rem; overflow-wrap: anywhere; }
+.pf-s1 .n { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f3f4f6; }
+.pf-s1 .dot { flex: 0 0 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: #3b82f6; }
+.pf-s1 .n p { flex: 1 1 auto; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.pf-s1 .n time { flex: 0 0 auto; color: #9ca3af; font-size: .8rem; }
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .quote { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; max-width: 680px; margin: 32px auto; padding: 0 16px; }
+.pf-s2 .avatar { flex: 0 0 64px; height: 64px; border-radius: 50%; background: #a5b4fc; }
+.pf-s2 .body { flex: 1 1 240px; min-width: 0; margin: 0; padding: 16px; background: #f5f3ff; border-radius: 12px; }
+.pf-s2 .body p { margin: 0 0 8px; font-size: 1.125rem; overflow-wrap: anywhere; }
+.pf-s2 .body footer { color: #6d28d9; font-size: .875rem; overflow-wrap: anywhere; }

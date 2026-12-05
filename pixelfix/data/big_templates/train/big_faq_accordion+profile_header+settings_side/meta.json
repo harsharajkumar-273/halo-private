@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "faq_accordion",
+    "profile_header",
+    "settings_side"
+  ],
+  "split": "train"
+}

@@ -1,0 +1,9 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f3f4f6; color: #111827; }
+.page { padding: 24px 16px; display: flex; justify-content: center; }
+.card { width: 100%; max-width: 520px; background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.title { margin: 0 0 8px; font-size: 1.5rem; line-height: 1.25; overflow-wrap: anywhere; }
+.desc { margin: 0 0 20px; line-height: 1.5; color: #4b5563; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { flex: 1 1 140px; min-width: 0; padding: 10px 16px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; font: inherit; overflow-wrap: anywhere; }
+.btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }

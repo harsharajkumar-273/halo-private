@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<article class="flt" data-pf-id="flt">
+  <div class="fhead" data-pf-id="fhead" data-pf-noovl="h">
+    <span class="badge" data-pf-id="badge">KL</span>
+    <span class="who" data-pf-id="who" data-pf-long="KLM Royal Dutch Airlines · Boeing 737-800 · Economy Light">KLM · KL1832</span>
+  </div>
+
+  <div class="fgrid" data-pf-id="fgrid">
+    <div class="cell" data-pf-noovl="g">
+      <span class="t" data-pf-id="dept">08:15</span>
+      <span class="s" data-pf-long="Amsterdam Schiphol (AMS)">AMS</span>
+    </div>
+    <div class="cell" data-pf-noovl="g">
+      <span class="t" data-pf-id="durt">1h 20m</span>
+      <span class="s" data-pf-long="Direct flight, no stops">Direct</span>
+    </div>
+    <div class="cell" data-pf-noovl="g">
+      <span class="t" data-pf-id="arrt">09:35</span>
+      <span class="s" data-pf-long="London Heathrow (LHR)">LHR</span>
+    </div>
+    <div class="cell buy" data-pf-id="buy" data-pf-noovl="g">
+      <span class="p" data-pf-id="price" data-pf-noovl="p">€128</span>
+      <button class="pick" type="button" data-pf-id="pick" data-pf-noovl="p">Select</button>
+    </div>
+  </div>
+
+  <button class="dtog" type="button" data-pf-id="dtog" data-pf-toggle="dets">Fare details</button>
+
+  <div class="dets" data-pf-id="dets" hidden>
+    <div class="drow" data-pf-noovl="d1">
+      <span class="dk" data-pf-id="r1k">Baggage</span>
+      <span class="dv" data-pf-id="r1v" data-pf-long="1 checked bag up to 23 kg">1 × 23 kg</span>
+    </div>
+    <div class="drow" data-pf-noovl="d2">
+      <span class="dk" data-pf-id="r2k">Change fee</span>
+      <span class="dv" data-pf-id="r2v" data-pf-long="€0 when changed more than 24 hours before departure">€0</span>
+    </div>
+  </div>
+</article>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

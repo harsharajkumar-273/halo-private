@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<article class="card" data-pf-id="card">
+  <header class="hdr" data-pf-id="hdr">
+    <div class="hdr-txt" data-pf-id="hdrt" data-pf-noovl="h">
+      <h2 data-pf-id="title" data-pf-long="Spring collection — limited edition coastal prints">Spring collection</h2>
+      <p data-pf-id="meta" data-pf-long="12 prints available · prices in USD · updated 3 March 2024">12 prints · USD</p>
+    </div>
+    <button class="ghost" type="button" data-pf-id="tg" data-pf-toggle="details" data-pf-noovl="h">Details</button>
+  </header>
+
+  <div class="details" data-pf-id="details" hidden>
+    <p data-pf-id="detp" data-pf-long="Free shipping on orders over $120. Prints ship rolled in a rigid tube within three business days.">Free shipping over $120.</p>
+  </div>
+
+  <ul class="grid" data-pf-id="grid">
+    <li class="item" data-pf-id="g1" data-pf-noovl="g">
+      <div class="tile" data-pf-id="g1t">01</div>
+      <div class="cap" data-pf-id="g1c">
+        <span data-pf-id="g1n" data-pf-noovl="c1" data-pf-long="Golden hour, coastline study">Golden hour</span>
+        <span class="price" data-pf-id="g1p" data-pf-noovl="c1">$38</span>
+      </div>
+    </li>
+    <li class="item" data-pf-id="g2" data-pf-noovl="g">
+      <div class="tile" data-pf-id="g2t">02</div>
+      <div class="cap" data-pf-id="g2c">
+        <span data-pf-id="g2n" data-pf-noovl="c2" data-pf-long="Low tide, long exposure">Low tide</span>
+        <span class="price" data-pf-id="g2p" data-pf-noovl="c2">$42</span>
+      </div>
+    </li>
+    <li class="item" data-pf-id="g3" data-pf-noovl="g">
+      <div class="tile" data-pf-id="g3t">03</div>
+      <div class="cap" data-pf-id="g3c">
+        <span data-pf-id="g3n" data-pf-noovl="c3" data-pf-long="Salt marsh at dusk, archival pigment print">Salt marsh</span>
+        <span class="price" data-pf-id="g3p" data-pf-noovl="c3">$55</span>
+      </div>
+    </li>
+  </ul>
+
+  <footer class="actions" data-pf-id="actions">
+    <span class="sum" data-pf-id="sum" data-pf-noovl="a" data-pf-long="3 prints selected · total $135.00 including tax">3 selected · $135</span>
+    <button class="primary" type="button" data-pf-id="add" data-pf-noovl="a">Add to cart</button>
+  </footer>
+</article>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.dir {
+  max-width: 880px;
+  margin: 32px auto;
+  padding: 0 16px;
+  color: #1f2733;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.45;
+}
+
+.dir h2 {
+  margin: 0 0 12px;
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+.card {
+  border: 1px solid #e2e5ea;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.av {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.id {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.mail {
+  color: #5b6472;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.tag {
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1f3f6;
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.act {
+  display: flex;
+  min-width: 0;
+}
+
+.act button {
+  width: 100%;
+  padding: 8px 14px;
+  border: 1px solid #d3d8e0;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.extra {
+  padding: 12px 16px 16px;
+  border-top: 1px solid #e8ebf0;
+}
+
+.extra p {
+  margin: 0 0 6px;
+  color: #5b6472;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.extra p:last-child {
+  margin: 0;
+}
+
+@media (min-width: 720px) {
+  .row {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .act button {
+    width: auto;
+  }
+}

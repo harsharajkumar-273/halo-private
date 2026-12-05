@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<section class="up" data-pf-id="s0_up">
+  <div class="drop" data-pf-id="s0_drop">
+    <p data-pf-id="s0_drop_text" data-pf-long="Drag CSV, JSON or Parquet files here, up to two gigabytes each, or choose them from your computer">Drag files here</p>
+    <button data-pf-id="s0_browse" data-pf-long="Choose files from your computer">Browse</button>
+  </div>
+  <div class="file" data-pf-id="s0_file1" data-pf-noovl="s0_f"><span data-pf-id="s0_f1name" data-pf-noovl="s0_fx" data-pf-long="customer_transactions_2026_q3_cleaned_final_v2.parquet">data.csv</span><span data-pf-id="s0_f1size" data-pf-noovl="s0_fx">1.2 MB</span></div>
+</section>
+</section>
+<section class="pf-s1">
+<header class="bar" data-pf-id="s1_bar">
+  <a class="brand" data-pf-id="s1_brand" data-pf-noovl="s1_bar" data-pf-long="Northwind Analytics Platform">Northwind</a>
+  <nav class="links" data-pf-id="s1_links" data-pf-noovl="s1_bar">
+    <a data-pf-id="s1_link_docs" data-pf-noovl="s1_links" data-pf-long="Documentation and guides">Docs</a>
+    <a data-pf-id="s1_link_pricing" data-pf-noovl="s1_links" data-pf-long="Pricing and plans">Pricing</a>
+    <a data-pf-id="s1_link_blog" data-pf-noovl="s1_links" data-pf-long="Engineering blog">Blog</a>
+    <a class="signin" data-pf-id="s1_link_signin" data-pf-noovl="s1_links" data-pf-long="Sign in to your account">Sign in</a>
+  </nav>
+</header>
+<main class="hero"><p data-pf-id="s1_hero_text" data-pf-long="Understand every metric that matters to your business, with dashboards your whole team can trust and share.">Dashboards your team can trust.</p></main>
+</section>
+<section class="pf-s2">
+<main class="signup" data-pf-id="s2_signup">
+  <section class="pitch" data-pf-id="s2_pitch" data-pf-noovl="s2_cols">
+    <h1 data-pf-id="s2_headline" data-pf-long="Ship faster with automated release notes for every team">Ship faster</h1>
+    <p data-pf-id="s2_sub" data-pf-long="Connect your repository and we draft clear, accurate release notes from every merged pull request, ready to review and publish.">Release notes, written for you.</p>
+  </section>
+  <form class="form" data-pf-id="s2_form" data-pf-noovl="s2_cols" onsubmit="return false">
+    <input data-pf-id="s2_name" placeholder="Name">
+    <input data-pf-id="s2_mail" placeholder="Email">
+    <button data-pf-id="s2_cta" data-pf-long="Create your free account today">Create account</button>
+  </form>
+</main>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+* { box-sizing: border-box; }
+.lic {
+  max-width: 880px;
+  margin: 24px auto;
+  padding: 20px 22px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  color: #1f2937;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.lic-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eef0f3;
+}
+.lic-head h2 {
+  margin: 0;
+  min-width: 0;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.badge {
+  flex: 0 0 auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e7f6ec;
+  color: #15803d;
+  font-size: 0.75rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.lic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  padding: 16px 0 18px;
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.k {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+  overflow-wrap: anywhere;
+}
+.v {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #111827;
+  overflow-wrap: anywhere;
+}
+.lic-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+  padding-top: 16px;
+  border-top: 1px solid #eef0f3;
+}
+.lic button {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.lic button.ghost {
+  background: #fff;
+  border-color: #d1d5db;
+  color: #374151;
+}
+@media (max-width: 720px) {
+  .lic { padding: 16px; }
+  .lic-grid { grid-template-columns: 1fr; gap: 14px; }
+  .lic-foot button { flex: 1 1 auto; }
+}

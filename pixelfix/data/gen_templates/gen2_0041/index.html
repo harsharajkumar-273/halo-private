@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="job" data-pf-id="job">
+  <header class="jhead" data-pf-id="jhead">
+    <h2 data-pf-id="jt" data-pf-long="Senior Frontend Engineer, Design Systems">Senior Frontend Engineer</h2>
+    <p data-pf-id="jc" data-pf-long="Northwind Labs · Remote (EU) · Full-time · Posted 3 days ago">Northwind Labs · Remote (EU)</p>
+  </header>
+  <p class="about" data-pf-id="about" data-pf-long="Own our component library end to end, from design tokens to accessibility reviews, and help five product teams ship faster.">Own our component library end to end and help product teams ship faster.</p>
+  <dl class="stats" data-pf-id="stats">
+    <div class="stat" data-pf-id="s1" data-pf-noovl="st">
+      <dt>Salary</dt>
+      <dd data-pf-id="s1v" data-pf-long="$120,000 – $160,000 per year">$120k–$160k</dd>
+    </div>
+    <div class="stat" data-pf-id="s2" data-pf-noovl="st">
+      <dt>Applicants</dt>
+      <dd data-pf-id="s2v" data-pf-long="48 people applied so far">48</dd>
+    </div>
+    <div class="stat" data-pf-id="s3" data-pf-noovl="st">
+      <dt>Equity</dt>
+      <dd data-pf-id="s3v" data-pf-long="0.05% – 0.15% over four years">0.05%–0.15%</dd>
+    </div>
+  </dl>
+  <button type="button" class="more" data-pf-id="more" data-pf-toggle="req">Show requirements</button>
+  <div class="req" data-pf-id="req" hidden>
+    <h3 data-pf-id="reqh" data-pf-long="What we are looking for">What we're looking for</h3>
+    <ul>
+      <li data-pf-id="r1" data-pf-long="Five or more years building production interfaces with modern JavaScript and CSS">Five or more years of production UI work</li>
+      <li data-pf-id="r2" data-pf-long="Deep knowledge of accessibility standards and semantic markup">Strong accessibility and semantic markup skills</li>
+      <li data-pf-id="r3" data-pf-long="Experience maintaining a shared component library used by several teams">Experience owning a shared component library</li>
+    </ul>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

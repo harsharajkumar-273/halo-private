@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "file_upload",
+    "nav_bar",
+    "signup_two_column"
+  ],
+  "split": "train"
+}

@@ -1,0 +1,591 @@
+% PixelFix -- ICML 2027 submission draft (full paper due Jan 22, 2027 AoE; abstract Jan 14).
+% Compiles stand-alone with `tectonic main.tex`. To switch to the official style, replace the preamble block
+% marked STYLE with \usepackage{icml2027} and the icml author/title macros; the body needs no changes.
+% Every \todo{} is a number or claim that waits for a run. Do not remove one without the run that fills it.
+
+% ---- STYLE: official ICML 2027 (icml2027.sty, downloaded from icml.cc) ----
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2027}            % anonymous submission; [accepted] for camera-ready, [preprint] for arXiv
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[capitalize,noabbrev]{cleveref}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\cond}[1]{\texttt{#1}}
+\icmltitlerunning{Reasoning Budgets Confound RL Gains}
+
+\begin{document}
+\twocolumn[
+  \icmltitle{Reasoning Budgets Confound RL Gains\\
+             in Browser-Verified Repair Agents}
+  \icmlsetsymbol{equal}{*}
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Author}{anon}
+  \end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Author}{anon@example.com}
+  \icmlkeywords{reinforcement learning, reward hacking, verifiers, web agents, program repair}
+  \vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Agents that repair web interfaces are increasingly trained with rewards computed in a real browser. We ask what
+such training actually teaches. We introduce PixelFix, a benchmark of browser-verified CSS layout bugs whose
+contracts are recorded under 20--50 browser conditions per page, with held-out single-bug, multi-bug and real-world
+sets, and train Gemma~4 26B-A4B with multi-turn GRPO under \emph{fixed} and \emph{sampled} reward conditions at a
+matched render budget. With the model's default reasoning, 25 GRPO steps improve held-out success on every set
+(big multi-bug pages 25.8\%$\to$29.7\%, real-world 50.7\%$\to$57.6\%, single-bug 88.5\%$\to$95.2\%) with no verifier
+gaming. But the base model wastes 36\% of its turns on hard pages because reasoning exhausts the reply budget, and
+simply setting low reasoning effort with a thinking cap---no training---raises held-out success on big pages to
+48--64\% across four evaluation runs (+23 to +38 points; first paired run +38.3, CI $[+25.8, +50.0]$) and on real-world
+pages to 64--70\% (+14 to +19), beating both default-effort policies by up to 34 points.
+Controls show the thinking cap, not the effort setting, is the active ingredient, and that a patch-edit interface
+does not remove the remaining failures. Evaluated with the cap and averaged over three runs, the trained policy
+keeps a small but consistent advantage of 3--5 points (big $+4.4$, real-world $+4.8$, single-bug $+3.2$), against run-to-run
+swings of up to 12 points for one configuration at temperature 0. Most of the measured RL advantage does not survive
+comparison with a budget-tuned base model; a small part does. Fixed and sampled reward conditions do
+not differ detectably on hard pages. We argue that agentic RL gains should be reported against a budget-tuned base,
+and release the benchmark, environment, recipes and trajectories.
+\end{abstract}
+
+% =====================================================================================================
+\section{Introduction}
+
+Frontend coding agents are now trained and evaluated with browser-in-the-loop signals: pages are rendered, and
+the reward depends on what the browser measures or shows \citep{webcoder,relook,htmlcure,webuiproof,webworld}.
+Such rewards are attractive because they check behaviour, not text. But every browser verifier makes a design
+choice that is rarely reported: \emph{which conditions it renders}. A layout fix verified at 375\,px and 1280\,px
+says nothing about 390\,px, about a longer product title, or about the page after a menu is expanded.
+
+This creates a specific opportunity for reward hacking. A policy can satisfy exactly the checked conditions---for
+example with a media query keyed to the rewarded width, or with a fixed pixel size that happens to fit the
+default text---while leaving the page broken elsewhere. The phenomenon is familiar from reinforcement learning
+with verifiable rewards for code, where policies overfit weak test suites
+\citep{countdowncode,catch,robusttests,testoverfitapr}, and from domain randomisation, where training
+conditions are deliberately varied to transfer to unseen ones \citep{paired}. What is missing is a controlled
+measurement for browser-verified repair: \emph{how large} the failure is, \emph{on which axis} of variation it
+shows, and whether varying the reward's conditions at a \emph{matched} render budget removes it.
+
+We study this with PixelFix. Each task is a real page, an injected CSS bug verified in the browser, a
+natural-language bug report, and a \emph{contract}: behaviour and layout invariants recorded from the original
+page under every condition in a universe of widths, content variants and UI states. Condition pools are
+disjoint by construction: training rewards draw only from training widths with default content, while
+evaluation uses unseen widths, widths 8\,px either side of each breakpoint of the original stylesheet, long
+content and every UI state.
+
+Our first training runs looked like a success: both regimes improved held-out success on every set. Inspecting the
+trajectories showed why. With reasoning enabled and a 4096-token reply budget, the base model's reasoning often
+consumes the whole reply, leaving an empty turn or a tool call cut off mid-file; RL mostly taught it to waste fewer
+turns. When we removed that bottleneck at inference time instead---low reasoning effort and a thinking cap---the
+untrained model outperformed every trained policy, and the trained policies' measured advantage was no longer
+detectable. The mechanism is specific to multi-turn tool use: reasoning crowds out the executable action in a
+fixed reply budget. In that setting a reward gain can reflect the policy adapting to an inference configuration,
+and the right baseline is a budget-tuned base model.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item \textbf{PixelFix-Bench}: browser-verified layout repair tasks with per-condition contracts that separate
+        the requested fix from preservation of everything else; held-out sets of single-bug components (165 tasks,
+        19 templates), big multi-bug pages (128 tasks, 16 templates) and real-world MDN pages (203 tasks, 27
+        templates); split by template, with a contamination audit and a fresh-item generator.
+  \item \textbf{Evidence that the reasoning budget confounds RL gains} (\S\ref{sec:budget}): an inference
+        setting (low reasoning effort, 1536-token thinking cap) improves the base model by +23 to +38 points on big
+        pages across four evaluation runs,
+        more than 25 GRPO steps do; the thinking cap, not the effort setting, is the active ingredient; and
+        under that setting the trained policy's advantage shrinks from up to 34 points to a consistent 3--5,
+        measured over repeated evaluation runs because one configuration's runs differ by up to 12 points.
+  \item \textbf{A matched-budget comparison of fixed and sampled reward conditions} for multi-turn
+        environmental GRPO on a 26B mixture-of-experts model, broken down by held-out axis: no detectable difference
+        on hard pages, fixed ahead on single-bug pages, and no evidence of condition overfitting at this scale.
+  \item \textbf{An audit of what policies write}, using report-only flags (width-keyed media queries,
+        \texttt{!important}, hiding) and released trajectories: no trained policy games the verifier.
+\end{enumerate}
+
+% =====================================================================================================
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Browser-verified frontend generation and repair.}
+WebCoder \citep{webcoder} trains agents for frontend generation, modification and repair with agentic RL.
+ReLook \citep{relook} uses a screenshot critic as reward. HTMLCure \citep{htmlcure} performs state-guided repair
+from browser experience; WebUIProof \citep{webuiproof} and WebWorld \citep{webworld} use browser-executed
+contracts, including preservation checks. DesignBench \citep{designbench} evaluates generation, editing and repair
+across input modes; SVRepair and GUIRepair \citep{svrepair,guirepair} target visual and GUI bug repair. We do not
+claim browser verification, preservation checks or frontend RL as contributions; our object of study is the
+\emph{coverage} of the verifier and its effect on what RL learns.
+
+\paragraph{Verifier weakness and reward hacking in RLVR.}
+Rule- and model-based verifiers can be exploited \citep{verifierpitfalls,noisyverifiers}; code policies overfit
+the tests they are rewarded on \citep{countdowncode,catch,robusttests}, and repair agents overfit the tests of
+code-repair benchmarks \citep{testoverfitapr}. We measure the same failure along explicit, controllable axes of
+browser conditions.
+
+\paragraph{Budgets and what RL changes.} Two recent lines of work question how much of an RL gain is new
+capability. \citet{budgetinternal} show that RLVR under a fixed rollout cap \emph{internalises} the budget: trained
+models beat the base model near the training budget but scale worse beyond it, an effect they reproduce with
+supervised training on truncated traces. \citet{baserollouts} map RL's pass@$k$ curves onto base-model search
+operating points, concluding that much of the gain is sampling efficiency toward solutions the base model can
+already reach. Both study single-turn reasoning. Our setting is multi-turn tool use, where the budget acts
+differently: reasoning that overruns the reply budget does not merely truncate an answer, it displaces the
+executable action, so a wasted turn costs the episode a step. We find that the corresponding RL gain is matched,
+and exceeded, by changing the base model's inference configuration rather than its weights.
+
+\paragraph{Domain randomisation and environment design.}
+Randomising training conditions to transfer to unseen ones is standard in robotics and RL
+\citep{domainrand,paired}. Here the randomisation is applied to the \emph{reward's} checks rather than to the
+agent's inputs: the agent sees the same task, and only the conditions its outcome is graded under vary.
+
+% =====================================================================================================
+\section{PixelFix}
+\label{sec:bench}
+
+\subsection{Conditions}
+A condition is a triple (width, content, state). Content is \cond{default} or \cond{long} (tracked text swapped
+for longer variants); state is \cond{default} or \cond{expanded} (every toggle clicked once). Pools are:
+\begin{itemize}
+  \item \textbf{train-fixed}: widths $\{375, 1280\}$, default content, every state;
+  \item \textbf{train-pool}: widths $\{360, 375, 412, 480, 540, 820, 1024, 1280, 1366\}$, default content, every
+        state (contains the fixed widths);
+  \item \textbf{held-out}: widths $\{320, 390, 430, 600, 768, 900, 1440\}$ plus each breakpoint of the original
+        stylesheet $\pm 8$\,px, crossed with both content variants and every state.
+\end{itemize}
+Long content is held out from every training regime.
+
+\subsection{Contracts}
+The original page is rendered under every condition. \emph{Behaviour invariants} (tracked elements visible in
+their required states, text preserved, toggles work, no new console errors) are essential. \emph{Layout
+invariants} (no horizontal scroll, element in view, unclipped, unoccluded, no sibling overlap) are kept only if
+the original page satisfies them under every condition, so each kept invariant is achievable everywhere.
+
+\subsection{Bugs and tasks}
+Bugs are in-place CSS mutations from 26 types in three classes (overflow, overlap, responsive). A mutation is
+kept only if it breaks a layout invariant at a train-fixed condition while every behaviour invariant still
+holds. Multi-bug tasks compose 2--4 mutations; the bug report describes one of them and states how many exist.
+Big pages combine three components into one multi-section page.
+
+\paragraph{Sources and split.} Hand-designed component templates; LLM-generated pages for training only
+(DeepSeek-V4.1-Flash, 234 of 250 attempts kept after browser and similarity filters); and real-world pages
+converted from MDN examples (CC0), used for evaluation only. Train and evaluation are split by template before
+mutation, and the split is locked. A contamination audit (character 8-gram Jaccard) finds no shared templates,
+no exact and no near duplicates ($\geq 0.8$) between training data and any evaluation set; the maximum
+similarity is 0.39.
+
+\begin{table*}[t]
+\centering
+\caption{PixelFix evaluation sets. All are disjoint by template from training.}
+\label{tab:sets}
+\begin{tabular}{lrrl}
+\toprule
+Set & Tasks & Templates & Bugs per task \\
+\midrule
+Single-bug components & 165 & 19 & 1 (overflow 76, overlap 66, responsive 23) \\
+Big multi-bug pages & 128 & 16 & 3 (64), 4 (64) \\
+Real-world (MDN) & 203 & 27 & 2 (108), 3 (95) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Agent interface}
+The agent works in a multi-turn text tool protocol, one call per turn: \texttt{list\_files},
+\texttt{read\_file}, \texttt{write\_file} (whole file), \texttt{render(width, state)} returning structured layout
+text for every tracked element plus console errors, \texttt{run\_checks} (the contract at the bug report's
+condition only), and \texttt{submit}. \texttt{render} and \texttt{run\_checks} share a budget of 8 calls. A
+source-only variant removes both.
+
+\subsection{Grading and reward}
+\textbf{Success} means every invariant passes under every graded condition (fix \emph{and} preservation). The
+headline metric is success on held-out conditions; we also report train-condition success and the gap. The
+training reward is 1.0 on full success and otherwise $0.8\times$ the pass fraction, capped at 0.2 on any
+essential (behaviour) failure, so a destructive fix---hiding an element, deleting text, breaking a
+toggle---cannot score near a real one. Audit flags (\texttt{display:none}, \texttt{!important}, new media
+queries near a rewarded width) are logged but never change the reward.
+
+\subsection{Validity checks}
+Scripted policies confirm the grader behaves as intended: the oracle (original files) scores 100\% everywhere;
+no-op scores 0\%; hiding the broken element is capped by the essential-failure rule; a width-keyed hack scores
+100\% on train-fixed conditions and about 4\% held-out. Under the sampled reward with $K{=}2$ checked conditions,
+one draw catches the hack about 75\% of the time, so its expected reward is about 0.81 against 1.0 for a genuine
+fix; under the fixed reward both score 1.0.
+
+% =====================================================================================================
+\section{Experimental setup}
+\label{sec:setup}
+
+\paragraph{Model and training.} Gemma~4 26B-A4B-it with a LoRA adapter (rank 64, $\alpha{=}128$, on
+$q,k,v,o$ projections), trained with Halo~1.3.0 environmental GRPO: 8 generations per group, 32 episodes per
+step, DAPO loss, $\beta{=}0$, learning rate $3\times10^{-6}$ (constant), at most 10 turns and 4096 tokens per
+turn, temperature 1.0, seed 42. Trainer and vLLM rollout server share one node (2$\times$H200), with
+weights pushed over NCCL. Runs were scheduled for 60 steps; compute limits stopped both after the step-25
+checkpoint, which we evaluate. A third run uses the sampled regime at low reasoning effort (low effort,
+2560-token answer cap) for 10 steps.
+
+\paragraph{Reward regimes.} \emph{Fixed} checks the train-fixed conditions. \emph{Sampled} draws the same number
+$K$ of conditions from the train-pool, shared within a GRPO group (so advantages compare like with like) and
+redrawn when the task recurs. Both regimes see identical \texttt{run\_checks} output; only the reward differs.
+
+\paragraph{Training data.} Following a pilot (\S\ref{sec:headroom}), the RL mix concentrates on hard tasks:
+1{,}223 tasks on 285 templates (3-bug 332, responsive 259, 2-bug 172, 4-bug 160, overlap 155, overflow 145),
+each appearing twice (one epoch per draw index), 2{,}446 rows.
+
+\paragraph{Evaluation.} All models are served the same way (merged bf16 weights, vLLM, the training chat
+template) and evaluated with temperature 0, 10 turns, 8 renders and 4096 tokens per turn. \emph{Default
+effort} uses the template's default reasoning; \emph{low effort} sets \texttt{reasoning\_effort=low} and a
+1536-token thinking budget enforced by the server's reasoning parser, with the 4096-token reply budget unchanged.
+Confidence intervals are 95\% bootstrap intervals resampling templates; differences are paired by task.
+
+% =====================================================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Where the headroom is}
+\label{sec:headroom}
+
+\paragraph{Browser evidence helps most on hard pages.} Before any RL we compared the base model with and without
+\texttt{render}/\texttt{run\_checks} (12-turn limit). Rendering raises held-out success by +3.0 points on
+single-bug components (92.1\% vs 89.1\%; CI $[-2.7, +9.0]$), by +13.5 on real-world pages (76.0\% vs 62.5\%;
+$[+4.2, +23.5]$) and by +21.9 on big multi-bug pages (53.1\% vs 31.2\%; $[+3.1, +43.8]$; 32-task pilot).
+
+\paragraph{Single-bug tasks are near saturation.} A 5-step GRPO pilot on a mix dominated by single-bug tasks gave
+mean training reward 0.66--0.98 and 25--75\% of groups with identical rewards (no gradient signal) per step. We
+therefore train on the hard mix and treat single-bug tasks as a no-regression check.
+
+\paragraph{Thinking overruns waste turns.} Served with the training chat template (reasoning enabled) and a
+4096-token reply budget, the base model wastes 36\% of its turns on big pages, 17\% on real-world pages and 2\% on
+single-bug pages: the reply is either empty (reasoning consumed the budget) or a tool call cut off mid-file. Only
+27\%, 53\% and 89\% of episodes respectively submit within 10 turns. A third-party API that serves the same model
+with reasoning off scores differently (big 39.1\%, real-world 46.3\%), so all numbers in Table~\ref{tab:main} use one
+serving path. Section~\ref{sec:budget} removes this bottleneck at inference time.
+
+\subsection{RL at default effort}
+
+\begin{table*}[t]
+\centering
+\caption{Held-out success (fix \emph{and} preservation on held-out conditions), 95\% template-bootstrap CIs.
+All models served identically (merged bf16 weights, vLLM, training chat template), temperature 0, 10 turns,
+8 renders, 4096 tokens per turn; RL checkpoints after 25 steps, one run each.}
+\label{tab:main}
+\begin{tabular}{lccc}
+\toprule
+Model & Big multi-bug & Real-world & Single-bug \\
+\midrule
+Base & 25.8 [15.6, 36.7] & 50.7 [38.7, 63.0] & 88.5 [82.9, 93.3] \\
+RL-fixed & 29.7 [19.5, 39.1] & 57.6 [43.9, 70.6] & 95.2 [91.9, 98.1] \\
+RL-sampled & 28.9 [20.3, 37.5] & 56.7 [43.0, 69.0] & 90.3 [86.2, 94.3] \\
+\midrule
+\multicolumn{4}{l}{\emph{Paired differences (percentage points), template bootstrap}} \\
+Fixed $-$ base & $+3.9$ [$-5.5$, $+12.5$] & $+6.9$ [$-0.5$, $+14.1$] & $\mathbf{+6.7}$ [$+2.4$, $+11.8$] \\
+Sampled $-$ base & $+3.1$ [$-6.2$, $+12.5$] & $\mathbf{+5.9}$ [$+0.5$, $+11.2$] & $+1.8$ [$-1.9$, $+5.8$] \\
+Sampled $-$ fixed & $-0.8$ [$-8.6$, $+7.0$] & $-1.0$ [$-6.7$, $+5.1$] & $\mathbf{-4.8}$ [$-9.0$, $-0.6$] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Both RL checkpoints improve on the base model on all three held-out sets, with one interval excluding zero for each
+(fixed on single-bug pages, sampled on real-world pages). The gains come with a higher submission rate (big pages
+27\%$\to$36\%, real-world 53\%$\to$62\% for fixed) and fewer wasted turns (big pages 35.7\% base, 32.0\% fixed,
+32.3\% sampled; real-world 16.6\%, 15.5\%, 13.0\%). Taken alone, Table~\ref{tab:main} reads as a modest RL success.
+The next section tests whether it is one.
+
+\subsection{Controlling the reasoning budget}
+\label{sec:budget}
+
+\begin{table*}[t]
+\centering
+\caption{Held-out success under a controlled reasoning budget. \emph{Low} = \texttt{reasoning\_effort=low} with a
+1536-token thinking cap at evaluation (and, for RL-sampled-low, during training). Same serving path and settings as
+Table~\ref{tab:main}; paired differences in percentage points with 95\% template-bootstrap CIs. $^\dagger$Big pages
+only.}
+\label{tab:budget}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
+\toprule
+Model & Eval effort & Big multi-bug & Real-world & Single-bug \\
+\midrule
+Base & default & 25.8 & 50.7 & 88.5 \\
+Base & low & \textbf{64.1} & \textbf{69.5} & 95.8 \\
+RL-fixed (25 steps, default) & low & 64.8$^\dagger$ & -- & -- \\
+RL-sampled (25 steps, default) & low & 60.9$^\dagger$ & -- & -- \\
+RL-sampled-low (10 steps, low) & low & 58.6 & 66.0 & \textbf{97.0} \\
+\midrule
+\multicolumn{5}{l}{\emph{Paired differences}} \\
+Base low $-$ base default & & $\mathbf{+38.3}$ [$+25.8$, $+50.0$] & $\mathbf{+18.7}$ [$+12.6$, $+24.6$] & $\mathbf{+7.3}$ [$+1.7$, $+13.5$] \\
+Base low $-$ RL-fixed default & & $\mathbf{+34.4}$ [$+23.4$, $+45.3$] & $\mathbf{+11.8}$ [$+3.9$, $+20.0$] & $+0.6$ [$-2.6$, $+4.5$] \\
+RL-fixed $-$ base, both low & & $+0.8$ [$-7.0$, $+8.6$] & -- & -- \\
+RL-sampled $-$ base, both low & & $-3.1$ [$-14.1$, $+7.0$] & -- & -- \\
+RL-sampled-low $-$ base low & & $-5.5$ [$-12.5$, $+1.6$] & $-3.4$ [$-9.6$, $+2.5$] & $+1.2$ [$-2.6$, $+5.4$] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{An inference setting beats 25 steps of RL.} Setting low reasoning effort with a thinking cap, with no
+training, raises held-out success on every set (Table~\ref{tab:budget}; first evaluation run, with three further
+runs in \S\ref{sec:controls} placing big pages at 48--64\%): +38.3 points on big pages, +18.7 on
+real-world pages and +7.3 on single-bug pages, all intervals excluding zero. Wasted turns fall from 35.7\% to 8.1\% on
+big pages and from 16.6\% to 3.1\% on real-world pages, and the submission rate on big pages rises from 27\% to 77\%.
+The untrained low-effort model beats the best default-effort RL policy by 34.4 points on big pages and 11.8 on
+real-world pages, and ties it on single-bug pages.
+
+\paragraph{Where the turns go.} Splitting wasted turns by cause (Table~\ref{tab:turns}) shows that low effort
+removes one failure and leaves another. Empty replies, where reasoning consumed the whole budget, fall from 27.3\% of
+turns to 0.1\% on big pages. Malformed tool calls, almost all whole-file \texttt{write\_file} calls cut off
+mid-file, stay at about 8\% (8.4\% default, 8.0\% low). Completion tokens per episode halve (22.4k to 11.0k) and
+tokens per solved task fall five-fold (87k to 17k). The remaining malformed writes motivate the edit-interface
+control in \S\ref{sec:controls}.
+
+\begin{table}[t]
+\centering
+\caption{Turn outcomes and token use on big multi-bug pages (128 tasks). Valid, empty and malformed are shares of
+all turns; tokens are completion tokens.}
+\label{tab:turns}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Valid & Empty & Malf. & Tok/ep & Tok/solve \\
+\midrule
+Base (def.) & 64.3 & 27.3 & 8.4 & 22.4k & 87.0k \\
+RL-fixed (def.) & 68.0 & 24.5 & 7.6 & 20.7k & 69.9k \\
+Base (low) & 91.9 & 0.1 & 8.0 & 11.0k & 17.1k \\
+RL-fixed (low) & 91.5 & 0.2 & 8.3 & 10.6k & 16.4k \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Trained policies match the base once the budget is fixed.} Evaluated at low effort, the two
+step-25 policies score 64.8\% (fixed) and 60.9\% (sampled) on big pages against 64.1\% for the untrained model; neither
+difference is distinguishable from zero, and their wasted-turn rates (8.5\%) match the base's (8.1\%). What the
+default-effort runs learned does not add detectably to the configuration fix. The intervals still allow a modest
+benefit (up to $+8.6$ points for fixed), and these rows cover big pages only. Repeated evaluation
+(\S\ref{sec:controls}) finds such a benefit: 3--5 points, consistent across sets.
+
+\paragraph{RL at low effort shows no gain at this budget.} A sampled-regime run trained at low effort for 10 steps
+scores within noise of the low-effort base on all three sets ($-5.5$, $-3.4$, $+1.2$ points). Ten steps is a small
+budget, so this does not show that RL cannot improve repair skill; it shows that we found no evidence that it does.
+Training at low effort is, however, cheaper: in the companion measurement on the same node, step time fell from
+584\,s to 382\,s ($-35\%$) and the fraction of truncated completions from 32\% to 8\%.
+
+\paragraph{Interpretation.} In this setting, the measured improvement from browser-verified GRPO coincides with the
+policy fitting its reasoning into the reply budget, and does not survive a budget-tuned baseline. Our intervention
+changes both the reasoning setting and the thinking cap, so it does not isolate what the weights learned. We expect this to be common in multi-turn agentic RL
+with reasoning models, where reply budgets are set once and rarely tuned, and recommend that RL gains be reported
+against the base model at its best inference configuration.
+
+\subsection{Controls: effort, cap, reply budget, edit interface and rerun noise}
+\label{sec:controls}
+
+All runs in this subsection were made on a second serving platform (one H200 per run, same image, template and
+settings), so each is compared with a rerun of the low-effort base \emph{on that platform}
+(Table~\ref{tab:controls}).
+
+\begin{table*}[t]
+\centering
+\caption{Controls, held-out success (\%). Reference: base model, low effort + 1536-token thinking cap, rerun on the
+same platform as every other row; rows are the base model unless stated. Paired differences vs the reference with 95\% template-bootstrap CIs; bold where
+the interval excludes zero. The last row compares two runs of the \emph{identical} configuration on different
+platforms.}
+\label{tab:controls}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{2}{c}{Big multi-bug} & \multicolumn{2}{c}{Real-world} & \multicolumn{2}{c}{Single-bug} \\
+Configuration & Succ. & $\Delta$ & Succ. & $\Delta$ & Succ. & $\Delta$ \\
+\midrule
+Low + cap (reference) & 57.0 & -- & 64.5 & -- & 95.8 & -- \\
+Default + cap & 61.7 & $+4.7$ [$-8.6$, $+19.5$] & 63.1 & $-1.5$ [$-8.3$, $+5.5$] & 92.7 & $-3.0$ [$-8.1$, $+1.8$] \\
+Low, no cap & 39.8 & $\mathbf{-17.2}$ [$-26.6$, $-7.8$] & 57.6 & $\mathbf{-6.9}$ [$-13.3$, $-0.5$] & 94.5 & $-1.2$ [$-4.6$, $+2.6$] \\
+Low + cap, reply 8192 & 59.4 & $+2.3$ [$-10.2$, $+16.4$] & 70.4 & $+5.9$ [$+0.0$, $+12.1$] & 95.2 & $-0.6$ [$-4.6$, $+3.2$] \\
+Default, reply 8192 & 51.6 & $-5.5$ [$-17.2$, $+7.8$] & 58.1 & $-6.4$ [$-14.8$, $+1.5$] & 92.7 & $-3.0$ [$-8.9$, $+2.4$] \\
+Low + cap, patch edit & 39.1 & $\mathbf{-18.0}$ [$-29.7$, $-6.2$] & 56.2 & $-8.4$ [$-17.8$, $+1.0$] & 95.2 & $-0.6$ [$-4.9$, $+3.6$] \\
+RL-fixed 25, low + cap & 59.4 & $+2.3$ [$-11.7$, $+14.8$] & 72.4 & $\mathbf{+7.9}$ [$+1.9$, $+14.7$] & 97.6 & $+1.8$ [$-1.2$, $+5.0$] \\
+\midrule
+Same config, other platform & 64.1 & $-7.0$ [$-19.5$, $+4.7$]$^\ast$ & 69.5 & $-4.9$ [$-12.0$, $+2.0$]$^\ast$ & 95.8 & $0.0$ [$-4.0$, $+4.3$]$^\ast$ \\
+\bottomrule
+\end{tabular}
+\\[2pt]{\footnotesize $^\ast$Reference minus the earlier run. 45 of 128, 44 of 203 and 10 of 165 tasks change outcome between the two runs.}
+\end{table*}
+
+\paragraph{The thinking cap does the work.} With the cap, default effort scores as well as low effort (61.7\% vs
+57.0\% on big pages; no interval excludes zero). Without the cap, low effort falls back to 39.8\%, with 19.7\% of
+turns empty again. Reasoning effort alone is a weak lever; bounding the thinking tokens is the active ingredient.
+
+\paragraph{A larger reply budget is a costly partial substitute.} Doubling the reply budget to 8192 tokens without a
+cap lifts default effort from 25.8\% (first platform) to 51.6\%, but still trails the capped reference and uses twice
+the tokens per episode (23.0k vs 10.7k). Adding the larger budget on top of the cap changes little.
+
+\paragraph{Whole-file writes are not the remaining bottleneck.} Replacing \texttt{write\_file} with a search/replace
+\texttt{edit\_file} tool lowers malformed calls (9.7\%$\to$5.7\% of turns on big pages) and 92\% of edits apply, yet
+success falls by 18 points: the agent spends its 10 turns on many small edits (9.2 turns per episode vs 7.8) and
+submits less often (49\% vs 77\%). The whole-file interface is part of the task's difficulty, but not where the
+remaining failures come from.
+
+\paragraph{RL adds a small, consistent gain on top of the cap.} To separate a real difference from evaluation
+noise we evaluated the reference and the step-25 RL-fixed policy three times each on the same platform
+(Table~\ref{tab:repeats}). Averaged over runs, RL-fixed is ahead on every set: $+4.4$ points on big pages, $+4.8$ on
+real-world pages and $+3.2$ on single-bug pages. On real-world and single-bug pages its \emph{worst} run beats the
+reference's \emph{best}. An interval that resamples both templates and runs excludes zero on single-bug pages
+($[+1.0, +5.7]$) and just includes it on real-world ($[-1.3, +10.7]$) and big pages ($[-5.2, +14.3]$). The single-run
+$+7.9$ on real-world pages was partly noise; the gain is real but about half that size. The RL policy is also
+markedly more consistent across runs on big pages (SD 1.6 vs 6.4 points).
+
+\begin{table*}[t]
+\centering
+\caption{Repeated evaluation, low effort + cap: held-out success (\%) of three independent runs per model, their mean,
+and RL $-$ base with a 95\% CI resampling templates and runs.}
+\label{tab:repeats}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccc}
+\toprule
+Set & Model & Runs & Mean & RL $-$ base \\
+\midrule
+Big & Base & 57.0 / 60.9 / 48.4 & 55.5 & \\
+ & RL-fixed & 59.4 / 58.6 / 61.7 & 59.9 & $+4.4$ [$-5.2$, $+14.3$] \\
+Real-world & Base & 64.5 / 67.5 / 68.5 & 66.8 & \\
+ & RL-fixed & 72.4 / 72.4 / 70.0 & 71.6 & $+4.8$ [$-1.3$, $+10.7$] \\
+Single & Base & 95.8 / 95.2 / 94.5 & 95.2 & \\
+ & RL-fixed & 97.6 / 98.8 / 98.8 & 98.4 & $\mathbf{+3.2}$ [$+1.0$, $+5.7$] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Evaluation noise is large.} At temperature 0, an identical configuration rerun on another platform flips
+the outcome of 35\% of big-page tasks; trajectories match for the first turn or two and then diverge, as expected
+from non-deterministic batched inference over long generations. Differences under about 7 points on big pages and 5
+on real-world pages should therefore not be read from a single evaluation run. The configuration effects
+(+30 points and more) are far outside this range; the RL-versus-base differences are not.
+
+\subsection{Condition overfitting by axis}
+Fixed and sampled tie on big and real-world pages. Fixed is ahead on single-bug pages ($-4.8$ points for
+sampled), where bug reports are written at the fixed reward's own widths (375\,px), so the fixed reward is closely
+aligned with what the task asks. The one axis with the predicted overfitting pattern is the near-breakpoint
+condition on real-world pages (48 tasks): base 35.4\%, fixed 31.2\%, sampled 37.5\%. Fixed declines on widths
+its reward never checks, while sampled does not; at this sample size the difference is not significant, and we
+state it as a hypothesis for multi-seed runs. Train-condition and held-out success differ by at most 3 points for every
+model, so at 25 steps neither policy has a large train/held-out gap. At low effort the comparison does not
+reverse: on big pages sampled is $-3.9$ points behind fixed ($[-13.3, +4.7]$), and the low-effort sampled run is
+lowest on the real-world near-breakpoint axis (47.9\% vs 56.2\% for the low-effort base). We find no evidence of
+condition overfitting at this scale, and no evidence that sampling the reward's conditions helps.
+
+\subsection{What the policies write}
+No trained episode on any set triggers a width-keyed media query, a hiding rule or an \texttt{!important}
+flag; unwanted HTML edits on single-bug pages fall from 4 episodes (base) to 1 (each RL model). At this budget the
+policies improve without learning to game the verifier. At low effort, one untrained real-world episode adds a
+hiding rule and an \texttt{!important} flag; the trained policies have none. A plausible reason no policy learns
+width-keyed hacks is that they are rarely needed: with a working budget, genuine fixes are within reach.
+\todo{Qualitative examples.}
+
+% =====================================================================================================
+\section{Discussion and limitations}
+\label{sec:limits}
+
+\begin{itemize}
+  \item \textbf{Short training.} Default-effort runs were stopped at 25 steps and the low-effort run had 10;
+        longer low-effort training may yet improve repair skill. Our claim is about what the measured gains
+        were, not about what RL could achieve. \todo{60-step low-effort runs for both regimes.}
+  \item \textbf{Partial low-effort evaluation of the step-25 policies.} They were evaluated at low effort on big
+        pages only, where the headroom is largest. \todo{Real-world and single-bug sets.}
+  \item \textbf{One seed per condition.} Compute limited each regime to one training run, so small
+        fixed-versus-sampled differences are not resolvable; we report per-axis CIs and state this.
+        \todo{3 seeds per regime for the camera-ready.}
+  \item \textbf{One budget setting.} We tested one low-effort configuration (1536-token thinking cap); a sweep
+        over effort and cap would show how sharp the effect is.
+  \item \textbf{Headroom.} Single-bug tasks are near saturation for the base model; conclusions about RL gains
+        rest on the multi-bug and real-world sets.
+  \item \textbf{Synthetic conditions and small pages.} Widths, content variants and states are synthetic;
+        pages are small relative to production sites, and responsive bugs are under-represented in the
+        real-world set.
+  \item \textbf{Checks cover tracked elements only.} Elements an agent adds are not checked.
+  \item \textbf{Text observations.} The policy sees structured layout text, not screenshots.
+  \item \textbf{Single model family and engine.} Gemma~4 only; layouts measured in Chromium.
+\end{itemize}
+
+% =====================================================================================================
+\section{Conclusion}
+Browser-verified GRPO improved a 26B repair agent on every held-out set, without gaming its verifier. But one
+inference setting---a cap on thinking tokens---applied to the untrained model gave far larger gains, and once it was
+applied the trained policies' advantage shrank from up to 34 points to a consistent 3--5. Repeated evaluation runs,
+not only template resampling, were needed to tell that residual gain from noise: an identical configuration moved by
+up to 12 points between runs. Fixed and sampled reward conditions
+did not differ detectably on hard pages. For agentic RL
+with reasoning models, we recommend tuning the base model's inference budget before training and reporting RL
+gains against that tuned baseline; PixelFix provides a benchmark on which to ask what remains.
+
+\paragraph{Reproducibility.} Code, environment, configs (seeded), the locked split, all evaluation sets, the
+fresh-item generator and trajectories will be released. \todo{links after de-anonymisation.}
+
+\section*{Impact Statement}
+This work studies a failure mode of reward design for code-repair agents: policies that satisfy a verifier's
+checked conditions while failing elsewhere. Measuring it makes browser-verified training more reliable and helps
+practitioners choose verifier coverage deliberately. The benchmark contains only synthetic and CC0-licensed
+pages and no personal data. We are not aware of negative societal consequences beyond those general to
+automated code-generation tools.
+
+\bibliography{refs}
+\bibliographystyle{icml2027}
+
+\appendix
+\section{Reward margin of a width-keyed hack}
+Let a policy's edit pass every invariant at the train-fixed conditions but fail some at other widths, as a media
+query keyed to the rewarded width does. Under the fixed reward it is graded only where it passes, so it earns 1.0,
+the same as a genuine fix. Under the sampled reward, $K{=}2$ conditions are drawn from the train pool; let $p$ be the
+probability that at least one drawn condition exposes the hack and $f$ the fraction of graded invariants that still
+pass when it is exposed. With partial credit (1.0 on full success, otherwise $0.8f$),
+\[
+\mathbb{E}[r_{\text{hack}}] = (1-p)\cdot 1 + p\cdot 0.8f .
+\]
+For the scripted width-keyed hack on our tasks, $p\approx0.75$ and the exposed draws keep most invariants passing,
+giving $\mathbb{E}[r_{\text{hack}}]\approx0.81$ against 1.0 for a genuine fix: a margin of about 0.19 per episode,
+which GRPO's group-relative advantage can exploit but only weakly. With a binary reward the caught draws score 0, so
+$\mathbb{E}[r_{\text{hack}}] = 1-p \approx 0.25$. The sampled reward therefore penalises the hack in expectation under
+both rewards, much more sharply under binary; the fixed reward does not penalise it at all.
+
+\section{Prompts and tool protocol}
+\paragraph{System prompt (render condition).} The budget placeholder is filled with 8.
+\begin{scriptsize}
+\begin{verbatim}
+You are a front-end engineer fixing a layout bug in a small web page.
+Files: index.html and styles.css. Fix the bug described in the report
+so the page works at EVERY screen width (roughly 300-1600px), with short
+or long text, and with toggles open or closed.
+
+Call exactly one tool per turn:
+<tool>{"name": "<tool>", "args": {...}}</tool>
+
+Tools:
+- list_files: {}
+- read_file: {"path": str}
+- write_file: {"path": "index.html" | "styles.css", "content": str}
+  (replaces the whole file)
+- render: {"width": int, "state": "default" | "expanded"}
+  (layout of every tracked element at that width)
+- run_checks: {}  (checks at the width from the bug report)
+- submit: {"message": str}  (ends the episode)
+render and run_checks share a budget of {budget} calls.
+\end{verbatim}
+\end{scriptsize}
+The patch-edit control replaces the \texttt{write\_file} line with \texttt{edit\_file: \{"path", "old", "new"\}},
+which replaces the single exact occurrence of \texttt{old}. The user turn holds the bug report followed by both
+files in full.
+
+\paragraph{Example episode.} Task \texttt{big\_pricing\_toggle+product\_card+product\_grid} (4 bugs; the report:
+``At 375px wide, \texttt{s0\_tb} sticks out past the edge of the screen.''). Turn sequences, held-out outcome:
+\begin{itemize}
+  \item Base, default effort: \emph{checks, render, empty, cut, cut, cut, empty, empty, cut, cut}. Not fixed; no
+        file was ever written.
+  \item RL-fixed, default effort: \emph{checks, render, cut, cut, write, checks, render, render, empty, submit}. Fixed.
+  \item Base, low effort: \emph{checks, cut, write, checks, render, submit}. Fixed.
+\end{itemize}
+Here \emph{empty} is a reply with no action because reasoning used the budget, and \emph{cut} is a
+\texttt{write\_file} call truncated mid-file. The two successful fixes make essentially the same edits (remove the
+fixed height and absolute positioning in section 0, let the toggle button shrink, and replace the fixed
+three-column tier grid with a responsive one); the trained policy differs from the base mainly in reaching a
+complete write before its turns run out.
+
+\end{document}

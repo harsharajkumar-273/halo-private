@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<section class="tablewrap" data-pf-id="s0_wrap">
+  <h2 data-pf-id="s0_caption" data-pf-long="Recent deployments across all production environments">Recent deployments</h2>
+  <div class="scroller" data-pf-id="s0_scroller">
+    <table>
+      <thead><tr><th>Service</th><th>Version</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td data-pf-id="s0_r1s">api</td><td>2.14.0</td><td data-pf-id="s0_r1t">ok</td></tr>
+        <tr><td data-pf-id="s0_r2s">web</td><td>5.2.1</td><td data-pf-id="s0_r2t">ok</td></tr>
+        <tr><td data-pf-id="s0_r3s">billing</td><td>1.9.3</td><td data-pf-id="s0_r3t">rolled back</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</section>
+<section class="pf-s1">
+<section class="hero" data-pf-id="s1_hero">
+  <h1 data-pf-id="s1_h" data-pf-noovl="s1_h" data-pf-long="The observability platform engineers actually enjoy using every day">Observability you'll enjoy</h1>
+  <p data-pf-id="s1_p" data-pf-noovl="s1_h" data-pf-long="Traces, logs and metrics in one place, with queries that answer real questions in seconds instead of dashboards nobody reads.">Traces, logs and metrics in one place.</p>
+  <div class="ctas" data-pf-id="s1_ctas" data-pf-noovl="s1_h">
+    <a class="btn" data-pf-id="s1_start" data-pf-noovl="s1_c" data-pf-long="Start a free thirty-day trial">Start free</a>
+    <a class="btn ghost" data-pf-id="s1_demo" data-pf-noovl="s1_c" data-pf-long="Book a live demo with our team">Book a demo</a>
+  </div>
+</section>
+</section>
+<section class="pf-s2">
+<section class="team" data-pf-id="s2_team">
+  <div class="m" data-pf-id="s2_p1" data-pf-noovl="s2_t"><div class="face"></div><strong data-pf-id="s2_p1n" data-pf-long="Margarethe Vandenberghe-Okafor">Greta V.</strong><span data-pf-id="s2_p1r" data-pf-long="Head of Developer Experience">DevEx</span></div>
+  <div class="m" data-pf-id="s2_p2" data-pf-noovl="s2_t"><div class="face"></div><strong data-pf-id="s2_p2n" data-pf-long="Rajasekharan Subramaniam">Raj S.</strong><span data-pf-id="s2_p2r" data-pf-long="Staff Engineer, Query Planner">Engineering</span></div>
+  <div class="m" data-pf-id="s2_p3" data-pf-noovl="s2_t"><div class="face"></div><strong data-pf-id="s2_p3n">Lee Chen</strong><span data-pf-id="s2_p3r" data-pf-long="Product Design Lead, Onboarding">Design</span></div>
+  <div class="m" data-pf-id="s2_p4" data-pf-noovl="s2_t"><div class="face"></div><strong data-pf-id="s2_p4n">Ana Ruiz</strong><span data-pf-id="s2_p4r" data-pf-long="Customer Success, Enterprise Accounts">Success</span></div>
+</section>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

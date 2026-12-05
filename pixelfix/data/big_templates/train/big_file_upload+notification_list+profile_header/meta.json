@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "file_upload",
+    "notification_list",
+    "profile_header"
+  ],
+  "split": "train"
+}

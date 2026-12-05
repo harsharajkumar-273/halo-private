@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "checkout_split",
+    "mail_client",
+    "photo_grid"
+  ],
+  "split": "train"
+}

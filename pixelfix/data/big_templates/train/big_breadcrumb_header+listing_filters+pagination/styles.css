@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s0 .ph { padding: 16px; border-bottom: 1px solid #e5e7eb; }
+.pf-s0 .crumbs { display: flex; flex-wrap: wrap; gap: 6px; font-size: .875rem; color: #6b7280; }
+.pf-s0 .crumbs a, .pf-s0 .crumbs span { overflow-wrap: anywhere; min-width: 0; }
+.pf-s0 .titlebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.pf-s0 .titlebar h1 { margin: 0; font-size: 1.5rem; overflow-wrap: anywhere; min-width: 0; }
+.pf-s0 .titlebar button { padding: 8px 16px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; font: inherit; overflow-wrap: anywhere; max-width: 100%; }
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s1 .lst { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+.pf-s1 .filters { min-width: 0; }
+.pf-s1 .filters label { display: block; overflow-wrap: anywhere; }
+.pf-s1 .results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+.pf-s1 .card { min-width: 0; padding: 12px; border: 1px solid #e5e7eb; border-radius: 10px; }
+.pf-s1 .card b { overflow-wrap: anywhere; }
+@media (min-width: 960px) {
+  .pf-s1 .lst { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; }
+  .pf-s1 .results { grid-template-columns: repeat(3, 180px); }
+}
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; max-width: 640px; margin: 24px auto; padding: 0 16px; }
+.pf-s2 .pager > a { min-width: 0; padding: 6px 12px; border: 1px solid #d1d5db; border-radius: 6px; overflow-wrap: anywhere; }
+.pf-s2 .pages { display: flex; flex-wrap: wrap; gap: 4px; }
+.pf-s2 .pages a { display: inline-block; width: 36px; padding: 6px 0; text-align: center; border-radius: 6px; }
+.pf-s2 .pages .on { background: #1d4ed8; color: #fff; }

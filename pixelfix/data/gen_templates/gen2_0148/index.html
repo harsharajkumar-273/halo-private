@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="license" data-pf-id="lic">
+  <header class="lh" data-pf-id="lh">
+    <div class="lht" data-pf-id="lht" data-pf-noovl="h">
+      <h2 class="lic-title" data-pf-id="title" data-pf-long="Enterprise license for Acme Corporation, billed annually in advance">Enterprise license</h2>
+      <p class="lh-sub" data-pf-id="sub" data-pf-long="Renews on 14 March 2026 · billed annually to the card ending 4242">Renews 14 Mar 2026</p>
+    </div>
+    <span class="badge" data-pf-id="badge" data-pf-noovl="h">Active</span>
+  </header>
+
+  <div class="lc" data-pf-id="lc">
+    <div class="stat" data-pf-id="s1" data-pf-noovl="c"><span class="stat-label" data-pf-id="s1l" data-pf-long="Seats in use this billing period">Seats used</span><strong class="stat-val" data-pf-id="s1v" data-pf-long="128 of 150 seats">128 / 150</strong></div>
+    <div class="stat" data-pf-id="s2" data-pf-noovl="c"><span class="stat-label" data-pf-id="s2l" data-pf-long="Recurring monthly charge">Monthly total</span><strong class="stat-val" data-pf-id="s2v" data-pf-long="$4,820.00 per month">$4,820.00</strong></div>
+    <div class="stat" data-pf-id="s3" data-pf-noovl="c"><span class="stat-label" data-pf-id="s3l" data-pf-long="Amount due at next renewal">Next invoice</span><strong class="stat-val" data-pf-id="s3v" data-pf-long="$57,840.00 due 14 Mar 2026">$57,840.00</strong></div>
+    <div class="stat" data-pf-id="s4" data-pf-noovl="c"><span class="stat-label" data-pf-id="s4l" data-pf-long="Price per extra seat">Overdraft rate</span><strong class="stat-val" data-pf-id="s4v" data-pf-long="$32.00 per seat, per month">$32.00 / seat</strong></div>
+  </div>
+
+  <button class="lic-toggle" type="button" data-pf-id="tgl" data-pf-toggle="usage" data-pf-long="Show or hide the usage breakdown for this period">Show usage breakdown</button>
+
+  <div class="usage" data-pf-id="usage" hidden>
+    <p class="usage-text" data-pf-id="utxt" data-pf-long="API calls: 4.2M of 10M · Storage: 812 GB of 2 TB · Build minutes: 12,400 of 25,000 · Bandwidth: 43 GB of 500 GB">API 4.2M / 10M · Storage 812 GB / 2 TB · Build minutes 12,400 / 25,000</p>
+  </div>
+
+  <footer class="la" data-pf-id="la">
+    <button type="button" data-pf-id="b1" data-pf-noovl="a" data-pf-long="Manage seats and invitations">Manage seats</button>
+    <button type="button" data-pf-id="b2" data-pf-noovl="a" data-pf-long="Download the latest invoice as PDF">Download invoice</button>
+    <button type="button" data-pf-id="b3" data-pf-noovl="a" data-pf-long="Cancel this plan at the end of the term">Cancel plan</button>
+  </footer>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

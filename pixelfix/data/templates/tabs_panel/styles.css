@@ -1,0 +1,6 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.tabs { max-width: 680px; margin: 24px auto; padding: 0 16px; }
+.tablist { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; }
+.tablist button { min-width: 0; padding: 8px 14px; border: 1px solid #d1d5db; border-radius: 999px; background: #fff; font: inherit; overflow-wrap: anywhere; }
+.panel { padding: 16px 0; line-height: 1.5; overflow-wrap: anywhere; }

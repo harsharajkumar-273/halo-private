@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<header class="ph" data-pf-id="s0_ph">
+  <nav class="crumbs" data-pf-id="s0_crumbs" data-pf-noovl="s0_p">
+    <a data-pf-id="s0_b1" data-pf-noovl="s0_b">Home</a><span>/</span>
+    <a data-pf-id="s0_b2" data-pf-noovl="s0_b" data-pf-long="Infrastructure and platform services">Services</a><span>/</span>
+    <span data-pf-id="s0_b3" data-pf-noovl="s0_b" data-pf-long="payments-gateway-production-eu-west">payments</span>
+  </nav>
+  <div class="titlebar" data-pf-id="s0_titlebar" data-pf-noovl="s0_p">
+    <h1 data-pf-id="s0_svc" data-pf-noovl="s0_t" data-pf-long="payments-gateway-production-eu-west">payments</h1>
+    <button data-pf-id="s0_deploy" data-pf-noovl="s0_t" data-pf-long="Deploy the latest build to production">Deploy</button>
+  </div>
+</header>
+</section>
+<section class="pf-s1">
+<section class="chat" data-pf-id="s1_chat">
+  <div class="bubble them" data-pf-id="s1_m1" data-pf-noovl="s1_c" data-pf-long="Hey! Did the database migration finish on the staging cluster before the freeze started this morning?">Did the migration finish?</div>
+  <div class="bubble me" data-pf-id="s1_m2" data-pf-noovl="s1_c" data-pf-long="Yes, it completed at 09:12 and all integrity checks passed. I also backfilled the audit table so reporting should be consistent now.">Yes, all checks passed.</div>
+  <div class="bubble them" data-pf-id="s1_m3" data-pf-noovl="s1_c">Great, thanks!</div>
+  <form class="composer" data-pf-id="s1_composer" data-pf-noovl="s1_c" onsubmit="return false"><input data-pf-id="s1_msg_input" data-pf-noovl="s1_k" placeholder="Message"><button data-pf-id="s1_send" data-pf-noovl="s1_k" data-pf-long="Send message">Send</button></form>
+</section>
+</section>
+<section class="pf-s2">
+<main class="page">
+  <button class="open" data-pf-id="s2_open" data-pf-toggle="s2_dialog" data-pf-long="Open the account deletion confirmation">Delete account</button>
+  <div class="dialog" data-pf-id="s2_dialog" hidden>
+    <h2 data-pf-id="s2_d_title" data-pf-noovl="s2_d" data-pf-long="Permanently delete your account and all associated data?">Delete account?</h2>
+    <p data-pf-id="s2_d_text" data-pf-noovl="s2_d" data-pf-long="This removes every project, invoice and API key in this workspace. Team members lose access immediately and this cannot be undone.">This cannot be undone.</p>
+    <div class="d_actions" data-pf-id="s2_d_actions" data-pf-noovl="s2_d">
+      <button data-pf-id="s2_cancel" data-pf-noovl="s2_a">Cancel</button>
+      <button class="danger" data-pf-id="s2_confirm" data-pf-noovl="s2_a" data-pf-long="Yes, permanently delete everything">Delete</button>
+    </div>
+  </div>
+</main>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

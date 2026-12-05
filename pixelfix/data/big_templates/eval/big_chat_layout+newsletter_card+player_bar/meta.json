@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "chat_layout",
+    "newsletter_card",
+    "player_bar"
+  ],
+  "split": "eval"
+}

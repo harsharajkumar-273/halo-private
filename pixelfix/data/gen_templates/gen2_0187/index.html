@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<article class="recipe" data-pf-id="rc">
+  <div class="media" data-pf-id="media" data-pf-noovl="split">
+    <span class="badge" data-pf-id="badge" data-pf-long="Ready in about 25 minutes">25 min</span>
+  </div>
+  <div class="body" data-pf-id="body" data-pf-noovl="split">
+    <p class="kicker" data-pf-id="kick" data-pf-long="Weeknight dinner, one pot">Weeknight dinner</p>
+    <h2 data-pf-id="title" data-pf-long="Charred broccoli and lemon pasta with toasted almonds">Charred broccoli pasta</h2>
+    <p class="desc" data-pf-id="desc" data-pf-long="A bright, garlicky pasta that comes together in one pot while the broccoli chars in a hot pan.">Bright, garlicky, one pot.</p>
+    <div class="meta" data-pf-id="meta" data-pf-noovl="pills">
+      <span data-pf-id="m1" data-pf-noovl="pills" data-pf-long="Serves four people">Serves 4</span>
+      <span data-pf-id="m2" data-pf-noovl="pills" data-pf-long="Easy difficulty">Easy</span>
+      <span data-pf-id="m3" data-pf-noovl="pills" data-pf-long="Vegetarian, with a vegan option">Veg</span>
+    </div>
+    <button class="toggle" type="button" data-pf-id="tgl" data-pf-toggle="ings">Ingredients</button>
+    <ul class="ings" data-pf-id="ings" hidden>
+      <li data-pf-id="i1" data-pf-long="350 g short pasta, such as orecchiette or rigatoni">350 g short pasta</li>
+      <li data-pf-id="i2" data-pf-long="1 large head of broccoli, cut into small florets">1 head broccoli</li>
+      <li data-pf-id="i3" data-pf-long="2 cloves garlic, thinly sliced, plus the zest of one lemon">2 cloves garlic</li>
+    </ul>
+  </div>
+</article>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

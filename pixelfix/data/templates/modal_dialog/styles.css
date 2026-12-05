@@ -1,0 +1,10 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.page { padding: 24px 16px; }
+.open { padding: 10px 16px; border: 1px solid #fca5a5; border-radius: 8px; background: #fff; color: #b91c1c; font: inherit; overflow-wrap: anywhere; max-width: 100%; }
+.dialog { margin: 24px auto 0; max-width: 440px; padding: 20px; border-radius: 12px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+.dialog h2 { margin: 0 0 8px; font-size: 1.25rem; overflow-wrap: anywhere; }
+.dialog p { margin: 0 0 16px; color: #4b5563; overflow-wrap: anywhere; }
+.d_actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.d_actions button { min-width: 0; padding: 8px 14px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; font: inherit; overflow-wrap: anywhere; }
+.d_actions .danger { background: #dc2626; border-color: #dc2626; color: #fff; }

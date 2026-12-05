@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<div class="layout" data-pf-id="s0_layout">
+  <article class="post" data-pf-id="s0_post" data-pf-noovl="s0_l">
+    <h1 data-pf-id="s0_ph" data-pf-long="Why we rewrote our ingestion pipeline in a single quarter">Rewriting ingestion</h1>
+    <p data-pf-id="s0_pp" data-pf-long="The old pipeline buffered every event in memory before flushing, which meant a single slow consumer could stall the whole fleet for minutes at a time.">The old pipeline buffered too much.</p>
+  </article>
+  <aside class="aside" data-pf-id="s0_aside" data-pf-noovl="s0_l">
+    <h2 data-pf-id="s0_ah">Related</h2>
+    <a data-pf-id="s0_al1" data-pf-long="Backpressure in streaming systems, explained">Backpressure</a>
+    <a data-pf-id="s0_al2">Batching</a>
+  </aside>
+</div>
+</section>
+<section class="pf-s1">
+<section class="tiers" data-pf-id="s1_tiers">
+  <div class="tier" data-pf-id="s1_t1" data-pf-noovl="s1_t"><h3 data-pf-id="s1_t1h">Starter</h3><p data-pf-id="s1_t1p" data-pf-long="Everything a solo developer needs to ship a first project">For individuals</p><b data-pf-id="s1_t1c">$0</b></div>
+  <div class="tier" data-pf-id="s1_t2" data-pf-noovl="s1_t"><h3 data-pf-id="s1_t2h">Team</h3><p data-pf-id="s1_t2p" data-pf-long="Shared projects, role-based access and priority email support">For small teams</p><b data-pf-id="s1_t2c">$20</b></div>
+  <div class="tier" data-pf-id="s1_t3" data-pf-noovl="s1_t"><h3 data-pf-id="s1_t3h" data-pf-long="Enterprise and regulated industries">Enterprise</h3><p data-pf-id="s1_t3p">Custom terms</p><b data-pf-id="s1_t3c">Call us</b></div>
+</section>
+</section>
+<section class="pf-s2">
+<form class="settings" data-pf-id="s2_settings" onsubmit="return false">
+  <div class="setting" data-pf-id="s2_row1" data-pf-noovl="s2_r"><span data-pf-id="s2_row1l" data-pf-noovl="s2_r1" data-pf-long="Email me a weekly summary of incidents and response times">Weekly summary</span><input type="checkbox" data-pf-id="s2_row1c" data-pf-noovl="s2_r1" checked></div>
+  <div class="setting" data-pf-id="s2_row2" data-pf-noovl="s2_r"><span data-pf-id="s2_row2l" data-pf-noovl="s2_r2" data-pf-long="Send push notifications for high-severity alerts outside working hours">Night alerts</span><input type="checkbox" data-pf-id="s2_row2c" data-pf-noovl="s2_r2"></div>
+  <div class="setting" data-pf-id="s2_row3" data-pf-noovl="s2_r"><span data-pf-id="s2_row3l" data-pf-noovl="s2_r3" data-pf-long="Show experimental features before they are generally available">Beta features</span><input type="checkbox" data-pf-id="s2_row3c" data-pf-noovl="s2_r3"></div>
+  <button data-pf-id="s2_save" data-pf-noovl="s2_r" data-pf-long="Save notification preferences">Save</button>
+</form>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

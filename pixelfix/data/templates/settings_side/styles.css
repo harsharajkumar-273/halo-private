@@ -1,0 +1,13 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.set { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+.snav { display: flex; gap: 12px; min-width: 0; }
+.snav a { overflow-wrap: anywhere; }
+.panel { min-width: 0; }
+.panel h2 { margin: 0 0 8px; overflow-wrap: anywhere; }
+.panel p { overflow-wrap: anywhere; }
+@media (min-width: 768px) {
+  .set { flex-direction: row; align-items: flex-start; }
+  .snav { flex: 0 0 200px; flex-direction: column; }
+  .panel { flex: 0 1 480px; }
+}

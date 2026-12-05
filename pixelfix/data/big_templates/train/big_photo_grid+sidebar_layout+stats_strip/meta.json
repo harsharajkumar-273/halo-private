@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "photo_grid",
+    "sidebar_layout",
+    "stats_strip"
+  ],
+  "split": "train"
+}

@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "chat_thread",
+    "inline_form",
+    "product_detail"
+  ],
+  "split": "train"
+}

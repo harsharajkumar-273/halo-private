@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="dir" data-pf-id="dir">
+  <h2 data-pf-id="dtitle" data-pf-long="Team directory — product and design organisation">Team directory</h2>
+  <article class="card" data-pf-id="card">
+    <div class="row" data-pf-id="row">
+      <div class="who" data-pf-id="who" data-pf-noovl="r">
+        <span class="av" data-pf-id="av">AK</span>
+        <div class="id" data-pf-id="id" data-pf-noovl="w">
+          <span class="name" data-pf-id="name" data-pf-long="Amina Kowalski-van der Berg">Amina Kowalski</span>
+          <span class="mail" data-pf-id="mail" data-pf-long="amina.kowalski@example-company.com">amina.k@example.com</span>
+        </div>
+      </div>
+      <ul class="meta" data-pf-id="meta" data-pf-noovl="r">
+        <li class="tag" data-pf-id="tag1" data-pf-noovl="m" data-pf-long="Product Design and Research">Design</li>
+        <li class="tag" data-pf-id="tag2" data-pf-noovl="m" data-pf-long="Rotterdam, Netherlands">Rotterdam</li>
+      </ul>
+      <div class="act" data-pf-id="act" data-pf-noovl="r">
+        <button type="button" data-pf-id="more" data-pf-toggle="extra">Details</button>
+      </div>
+    </div>
+    <div class="extra" data-pf-id="extra" data-pf-noovl="c" hidden>
+      <p data-pf-id="x1" data-pf-long="Last active on 14 March at 09:42 CET from a managed device.">Last active 14 Mar</p>
+      <p data-pf-id="x2" data-pf-long="Reports to the Head of Product Design in the Amsterdam office.">Reports to Head of Design</p>
+    </div>
+  </article>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

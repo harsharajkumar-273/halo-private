@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<article class="comment" data-pf-id="s0_comment">
+  <div class="av" data-pf-id="s0_av" data-pf-noovl="s0_c"></div>
+  <div class="main" data-pf-id="s0_main" data-pf-noovl="s0_c">
+    <div class="meta" data-pf-id="s0_meta"><strong data-pf-id="s0_who" data-pf-noovl="s0_m" data-pf-long="Alexandra Kowalczyk-Brennan">Alex K.</strong><time data-pf-id="s0_when" data-pf-noovl="s0_m" data-pf-long="3 hours ago, edited">3h</time></div>
+    <p data-pf-id="s0_ctext" data-pf-long="I think we should split the retry logic out of the HTTP client entirely. Right now every caller has slightly different backoff behaviour and it makes incidents much harder to reason about.">Let's split out the retry logic.</p>
+    <div class="acts" data-pf-id="s0_acts"><button data-pf-id="s0_reply" data-pf-noovl="s0_b">Reply</button><button data-pf-id="s0_like" data-pf-noovl="s0_b" data-pf-long="Like this comment (12)">Like</button></div>
+  </div>
+</article>
+</section>
+<section class="pf-s1">
+<div class="set" data-pf-id="s1_set">
+  <nav class="snav" data-pf-id="s1_snav" data-pf-noovl="s1_s"><a data-pf-id="s1_n1">Profile</a><a data-pf-id="s1_n2">Security</a><a data-pf-id="s1_n3" data-pf-long="Notification preferences">Alerts</a></nav>
+  <section class="panel" data-pf-id="s1_panel" data-pf-noovl="s1_s">
+    <h2 data-pf-id="s1_ph" data-pf-long="Two-factor authentication and recovery codes">Security</h2>
+    <p data-pf-id="s1_pp" data-pf-long="Store your recovery codes somewhere safe. Each code works once and lets you sign in if you lose your device.">Keep codes safe.</p>
+    <button data-pf-id="s1_more" data-pf-toggle="s1_adv" type="button">Advanced</button>
+    <div data-pf-id="s1_adv" hidden><p data-pf-id="s1_advp" data-pf-long="Revoke every active session on every device, including this one.">Sign out everywhere.</p></div>
+  </section>
+</div>
+</section>
+<section class="pf-s2">
+<section class="stats" data-pf-id="s2_stats">
+  <div class="stat" data-pf-id="s2_s1" data-pf-noovl="s2_s"><span class="label" data-pf-id="s2_s1l" data-pf-long="Monthly recurring revenue">Revenue</span><span class="num" data-pf-id="s2_s1n">$84.2k</span></div>
+  <div class="stat" data-pf-id="s2_s2" data-pf-noovl="s2_s"><span class="label" data-pf-id="s2_s2l" data-pf-long="Active customers this billing period">Customers</span><span class="num" data-pf-id="s2_s2n">1,284</span></div>
+  <div class="stat" data-pf-id="s2_s3" data-pf-noovl="s2_s"><span class="label" data-pf-id="s2_s3l" data-pf-long="Net revenue churn over the last thirty days">Churn</span><span class="num" data-pf-id="s2_s3n">1.8%</span></div>
+</section>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

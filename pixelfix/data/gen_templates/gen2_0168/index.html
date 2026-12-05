@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="trk" data-pf-id="trk">
+  <div class="main" data-pf-id="main" data-pf-noovl="cols">
+    <p class="kicker">DHL Express</p>
+    <h2 class="ttl" data-pf-id="ttl" data-pf-long="Parcel 1Z999AA10123456784 from Rotterdam">Parcel 1Z999AA10123456784</h2>
+    <p class="eta" data-pf-id="eta" data-pf-long="Estimated delivery Thursday 14 March between 09:00 and 13:00">Arriving Thu, 14 Mar · 09:00–13:00</p>
+    <ol class="steps">
+      <li class="step" data-pf-id="s1" data-pf-noovl="st">
+        <span class="num">01</span>
+        <span class="lbl" data-pf-id="s1t" data-pf-long="Order received and confirmed by the warehouse">Order received</span>
+        <span class="when">Mon 11:02</span>
+      </li>
+      <li class="step" data-pf-id="s2" data-pf-noovl="st">
+        <span class="num">02</span>
+        <span class="lbl" data-pf-id="s2t" data-pf-long="Packed and labelled at the Rotterdam sorting hub">Packed</span>
+        <span class="when">Mon 18:40</span>
+      </li>
+      <li class="step is-now" data-pf-id="s3" data-pf-noovl="st">
+        <span class="num">03</span>
+        <span class="lbl" data-pf-id="s3t" data-pf-long="In transit — departed the regional sorting centre">In transit</span>
+        <span class="when">Tue 04:15</span>
+      </li>
+      <li class="step" data-pf-id="s4" data-pf-noovl="st">
+        <span class="num">04</span>
+        <span class="lbl" data-pf-id="s4t" data-pf-long="Out for delivery with your local courier">Out for delivery</span>
+        <span class="when">Thu 08:30</span>
+      </li>
+    </ol>
+  </div>
+
+  <aside class="side" data-pf-id="side" data-pf-noovl="cols">
+    <h3 class="sh" data-pf-id="sh" data-pf-long="Cost breakdown">Costs</h3>
+    <div class="row" data-pf-id="r1" data-pf-noovl="r">
+      <span class="rl" data-pf-long="Shipping and handling">Shipping</span>
+      <span class="rv">$6.50</span>
+    </div>
+    <div class="row" data-pf-id="r2" data-pf-noovl="r">
+      <span class="rl" data-pf-long="Import duties and taxes">Duties</span>
+      <span class="rv">$2.00</span>
+    </div>
+    <div class="row row-tot" data-pf-id="r3" data-pf-noovl="r">
+      <span class="rl" data-pf-long="Total charged at checkout">Total</span>
+      <span class="rv">$8.50</span>
+    </div>
+    <p class="wt" data-pf-id="wt" data-pf-long="Package weight 1.24 kg, dimensions 32 × 24 × 12 cm">1.24 kg · 32 × 24 × 12 cm</p>
+    <button class="tog" type="button" data-pf-id="tog" data-pf-toggle="dets">Delivery details</button>
+    <div class="dets" data-pf-id="dets" hidden>
+      <p class="dp" data-pf-id="dp" data-pf-long="Signature required. If you are out, the courier leaves the parcel with reception.">Signature required</p>
+    </div>
+  </aside>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

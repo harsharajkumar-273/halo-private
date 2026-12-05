@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="rooms" data-pf-id="rooms">
+  <article class="room" data-pf-id="r1">
+    <header class="rhd" data-pf-id="rhd">
+      <h2 data-pf-id="rn" data-pf-noovl="h" data-pf-long="Deluxe King Room with Harbour View and Private Balcony">Deluxe King</h2>
+      <p class="price" data-pf-id="rp" data-pf-noovl="h">$189<span> / night</span></p>
+    </header>
+    <dl class="meta" data-pf-id="meta">
+      <div data-pf-id="m1" data-pf-noovl="m"><dt>Guest</dt><dd data-pf-id="g1" data-pf-long="Alexandra Montgomery-Fitzgerald">A. Rivera</dd></div>
+      <div data-pf-id="m2" data-pf-noovl="m"><dt>Check-in</dt><dd data-pf-id="d1">Fri, 14 Mar</dd></div>
+      <div data-pf-id="m3" data-pf-noovl="m"><dt>Check-out</dt><dd data-pf-id="d2">Sun, 16 Mar</dd></div>
+    </dl>
+    <button type="button" data-pf-id="tgl" data-pf-toggle="rdet">Room details</button>
+    <div class="det" data-pf-id="rdet" hidden>
+      <p data-pf-id="rdp" data-pf-long="Includes breakfast for two, free cancellation until 48 hours before arrival, and complimentary access to the rooftop pool and spa.">Breakfast for two, free cancellation up to 48 hours before arrival.</p>
+    </div>
+  </article>
+  <article class="room" data-pf-id="r2">
+    <header class="rhd">
+      <h2 data-pf-id="rn2" data-pf-noovl="h" data-pf-long="Twin Room with City View and Extra Bed">Twin City View</h2>
+      <p class="price" data-pf-noovl="h">$142<span> / night</span></p>
+    </header>
+    <dl class="meta">
+      <div data-pf-noovl="m"><dt>Guest</dt><dd data-pf-long="Jonas van der Berg-Okonkwo">J. van der Berg</dd></div>
+      <div data-pf-noovl="m"><dt>Check-in</dt><dd>Tue, 08 Apr</dd></div>
+      <div data-pf-noovl="m"><dt>Check-out</dt><dd>Thu, 10 Apr</dd></div>
+    </dl>
+    <button type="button" data-pf-id="tgl2" data-pf-toggle="rdet2">Room details</button>
+    <div class="det" data-pf-id="rdet2" hidden>
+      <p data-pf-long="Two single beds, work desk, air conditioning and a city-facing window on a high floor. Breakfast not included.">Two single beds, work desk and air conditioning.</p>
+    </div>
+  </article>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

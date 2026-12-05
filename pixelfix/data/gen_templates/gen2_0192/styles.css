@@ -1,0 +1,134 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.tx {
+  max-width: 1040px;
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid #e4e7ec;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #101828;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.tx-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tx-titlewrap {
+  min-width: 0;
+}
+
+.tx-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.tx-sub {
+  margin: 2px 0 0;
+  font-size: 0.8125rem;
+  color: #667085;
+  overflow-wrap: anywhere;
+}
+
+.tx-btn {
+  flex: 0 0 auto;
+  max-width: 100%;
+  padding: 8px 14px;
+  border: 1px solid #d0d5dd;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #344054;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.tx-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #eaecf0;
+  border-radius: 10px;
+  background: #fcfcfd;
+}
+
+.who {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.date {
+  flex: 0 0 auto;
+  font-size: 0.8125rem;
+  color: #667085;
+  white-space: nowrap;
+}
+
+.amt {
+  flex: 0 0 auto;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.amt-in {
+  color: #067647;
+}
+
+.amt-out {
+  color: #101828;
+}
+
+.arch {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed #d0d5dd;
+}
+
+.arch-note {
+  margin: 10px 0 0;
+  font-size: 0.8125rem;
+  color: #667085;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .tx {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .tx-list {
+    grid-template-columns: 1fr;
+  }
+
+  .row {
+    padding: 10px 12px;
+  }
+}

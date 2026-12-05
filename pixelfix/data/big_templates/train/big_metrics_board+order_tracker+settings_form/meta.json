@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "metrics_board",
+    "order_tracker",
+    "settings_form"
+  ],
+  "split": "train"
+}

@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "search_bar",
+    "settings_form",
+    "stats_strip"
+  ],
+  "split": "train"
+}

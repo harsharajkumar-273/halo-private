@@ -1,0 +1,145 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.tx {
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #fff;
+  color: #111827;
+  font: 15px/1.45 system-ui, -apple-system, sans-serif;
+}
+
+.txhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.txhead h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.txtoggle {
+  flex: 0 0 auto;
+  padding: 7px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  background: #fff;
+  color: #111827;
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.txtoggle:hover {
+  background: #f3f4f6;
+}
+
+.txtoggle:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.txsum {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid #eef0f3;
+  border-radius: 10px;
+  background: #f9fafb;
+}
+
+.txsumrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.txsumrow span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.txsumamt {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.txlist {
+  margin-top: 16px;
+}
+
+.txrow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.txrow:last-child {
+  border-bottom: 0;
+}
+
+.txmain {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.txname {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.txmeta {
+  color: #6b7280;
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.txamt {
+  flex: 0 0 auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pos {
+  color: #15803d;
+}
+
+@media (min-width: 720px) {
+  .txlist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .txrow {
+    padding: 14px;
+    border: 1px solid #eef0f3;
+    border-radius: 10px;
+    background: #fcfcfd;
+  }
+
+  .txrow:last-child {
+    border-bottom: 1px solid #eef0f3;
+  }
+}

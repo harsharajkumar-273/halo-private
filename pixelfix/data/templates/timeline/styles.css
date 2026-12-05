@@ -1,0 +1,6 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.tl { list-style: none; max-width: 640px; margin: 24px auto; padding: 0 16px; border-left: 2px solid #c7d2fe; }
+.ev { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 8px 0 8px 12px; }
+.date { flex: 0 0 auto; font-family: ui-monospace, monospace; color: #4338ca; }
+.what { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }

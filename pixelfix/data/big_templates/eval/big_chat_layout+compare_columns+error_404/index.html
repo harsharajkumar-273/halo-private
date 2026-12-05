@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<div class="cl" data-pf-id="s0_cl">
+  <ul class="rooms" data-pf-id="s0_rooms" data-pf-noovl="s0_c"><li data-pf-id="s0_rm1">#general</li><li data-pf-id="s0_rm2" data-pf-long="#incident-2291-payments-latency">#incidents</li></ul>
+  <section class="conv" data-pf-id="s0_conv" data-pf-noovl="s0_c">
+    <p data-pf-id="s0_msg1" data-pf-long="Deploy 4812 is rolling back; error rate on checkout crossed two percent at 14:02.">Rolling back deploy.</p>
+    <input data-pf-id="s0_compose" placeholder="Message">
+  </section>
+</div>
+</section>
+<section class="pf-s1">
+<section class="cmp" data-pf-id="s1_cmp">
+  <div class="col" data-pf-id="s1_a" data-pf-noovl="s1_c"><h3 data-pf-id="s1_ah">Basic</h3><p data-pf-id="s1_ap" data-pf-long="Up to three projects with community support">3 projects</p></div>
+  <div class="col" data-pf-id="s1_b" data-pf-noovl="s1_c"><h3 data-pf-id="s1_bh">Plus</h3><p data-pf-id="s1_bp" data-pf-long="Unlimited projects, audit log and single sign-on">Unlimited</p></div>
+  <div class="col" data-pf-id="s1_c" data-pf-noovl="s1_c"><h3 data-pf-id="s1_ch">Max</h3><p data-pf-id="s1_cp">Dedicated</p></div>
+</section>
+</section>
+<section class="pf-s2">
+<main class="err" data-pf-id="s2_err">
+  <p class="code" data-pf-id="s2_code" data-pf-noovl="s2_e">404</p>
+  <h1 data-pf-id="s2_eh" data-pf-noovl="s2_e" data-pf-long="We couldn't find the page you were looking for in this workspace">Page not found</h1>
+  <div class="eb" data-pf-id="s2_eb" data-pf-noovl="s2_e">
+    <a data-pf-id="s2_home" data-pf-noovl="s2_b" data-pf-long="Go back to the dashboard home page">Go home</a>
+    <a data-pf-id="s2_support" data-pf-noovl="s2_b" data-pf-long="Contact our support team">Contact support</a>
+  </div>
+</main>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

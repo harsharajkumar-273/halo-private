@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="cta" data-pf-id="cta">
+  <div class="cta-text" data-pf-id="txt" data-pf-noovl="row">
+    <h2 data-pf-id="head" data-pf-long="Ship smarter with automatic rate comparison">Ship smarter</h2>
+    <p data-pf-id="sub" data-pf-long="Connect your carriers once and let Shipping compare live rates, transit times and carbon cost on every order.">Compare live carrier rates on every order.</p>
+  </div>
+  <div class="cta-act" data-pf-id="act" data-pf-noovl="row">
+    <button class="cta-go" type="button" data-pf-id="go" data-pf-noovl="btns" data-pf-long="Start your free 14-day trial">Start trial</button>
+    <button class="cta-tgl" type="button" data-pf-id="tgl" data-pf-noovl="btns" data-pf-toggle="dets">Details</button>
+  </div>
+  <div class="cta-more" data-pf-id="dets" hidden>
+    <p data-pf-id="morep" data-pf-long="No card required. Cancel any time. Includes 500 free labels, webhook access and priority email support for the first month.">No card required. 500 free labels included.</p>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

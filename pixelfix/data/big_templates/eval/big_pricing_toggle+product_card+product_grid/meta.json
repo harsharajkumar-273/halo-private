@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "pricing_toggle",
+    "product_card",
+    "product_grid"
+  ],
+  "split": "eval"
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<article class="card" data-pf-id="card">
+  <header class="hdr" data-pf-id="hdr">
+    <div class="who" data-pf-id="who" data-pf-noovl="h">
+      <span class="av" data-pf-id="av" data-pf-noovl="h">AK</span>
+      <div class="meta" data-pf-id="meta" data-pf-noovl="h">
+        <h2 data-pf-id="name" data-pf-long="Amina Kowalska — Head of Procurement">Amina Kowalska</h2>
+        <p data-pf-id="role" data-pf-long="Head of Procurement at Northwind Logistics, Rotterdam">Head of Procurement</p>
+      </div>
+    </div>
+    <span class="badge" data-pf-id="badge" data-pf-noovl="h">Active</span>
+  </header>
+
+  <div class="body" data-pf-id="body">
+    <dl class="stats">
+      <div class="stat">
+        <dt>Orders</dt>
+        <dd>148</dd>
+      </div>
+      <div class="stat">
+        <dt>Lifetime value</dt>
+        <dd>$12,480.00</dd>
+      </div>
+      <div class="stat">
+        <dt>Avg. order</dt>
+        <dd>$84.32</dd>
+      </div>
+    </dl>
+
+    <button class="tbtn" type="button" data-pf-id="tb" data-pf-toggle="details">Show account details</button>
+
+    <div class="details" data-pf-id="details" hidden>
+      <div class="row" data-pf-id="r1" data-pf-noovl="d">
+        <span data-pf-id="r1k" data-pf-noovl="d1" data-pf-long="Open orders awaiting fulfilment">Open orders</span>
+        <span class="val" data-pf-id="r1v" data-pf-noovl="d1">3</span>
+      </div>
+      <div class="row" data-pf-id="r2" data-pf-noovl="d">
+        <span data-pf-id="r2k" data-pf-noovl="d2" data-pf-long="Outstanding balance due">Balance</span>
+        <span class="val" data-pf-id="r2v" data-pf-noovl="d2">$1,240.50</span>
+      </div>
+      <div class="row">
+        <span>Payment terms</span>
+        <span class="val">Net 30</span>
+      </div>
+    </div>
+  </div>
+
+  <footer class="actions" data-pf-id="actions" data-pf-noovl="a">
+    <button class="primary" type="button" data-pf-id="msg" data-pf-noovl="a">Message</button>
+    <button type="button" data-pf-id="inv" data-pf-noovl="a">New invoice</button>
+  </footer>
+</article>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

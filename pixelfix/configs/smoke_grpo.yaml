@@ -1,0 +1,70 @@
+# PixelFix GRPO SMOKE TEST: 2 optimizer steps on 16 training tasks. Checks that reward flows end to end
+# and measures seconds per step; it is not an experiment. Keys follow Halo 1.3.0's
+# examples/grpo/environmental/gemma4/vllm/gemma4-26b-a4b-code-contests-lora-ep1.yaml (read from the image).
+# Run: .venv/bin/modal run deploy/modal_halo.py::smoke   (GPU 0 trains, GPU 1 serves vLLM, one container)
+# --- Model ---
+model_name_or_path: google/gemma-4-26B-A4B-it
+chat_template: jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+force_chat_template: true
+attn_implementation: sdpa          # only viable backend for Gemma 4 (recipe)
+# --- Parallelism: one trainer GPU ---
+expert_parallel_size: 1
+fsdp_reshard_after_forward: false
+# --- LoRA (recipe: r=64 on attention projections) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+# --- Environment ---
+environment_type: pixelfix         # registered by scripts/train_pixelfix.py
+max_turns: 12
+environment_kwargs:
+  reward_regime: fixed
+  reward_mode: binary
+  allow_render: true
+  max_renders: 8
+  log_heldout: false
+rewards:
+  - source: environment
+# --- Rollouts: one vLLM server in the same container ---
+rollout_server_url: "http://127.0.0.1:8000"
+rollout_actor_budget: 16
+rollout_connection_timeout: 600.0
+request_timeout: 600.0
+episode_timeout: 1800
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 4096
+rollout_reasoning_end_token: "<channel|>"
+# --- Dataset: 16 training tasks, one per template (rows carry pf_draw) ---
+dataset:
+  - /opt/pixelfix/data/bench/halo_smoke.jsonl
+max_prompt_length: null
+context_fields: [pf_draw]          # REQUIRED: Halo drops every column but prompt/answer unless listed here,
+                                   # and the sampled reward's per-group draw comes from pf_draw (halo_env.GROUP_KEYS)
+# --- GRPO objective (recipe defaults) ---
+num_generations: 4
+use_chunked_grpo_logprobs: true    # required for Gemma 4's vocabulary
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: batch
+scale_rewards_std_floor: 0.2
+drop_degenerate_groups: true
+# --- Training ---
+seed: 42
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8     # 8 episodes per step = 2 groups of 4; divisible by num_generations
+max_steps: 2
+learning_rate: 3.0e-06
+lr_scheduler_type: constant
+moe_balancing: none
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+fp32_grad_reduce: true
+output_dir: checkpoints/pixelfix-smoke
+save_steps: 1000
+logging_steps: 1
+logging_first_step: true
+report_to: []

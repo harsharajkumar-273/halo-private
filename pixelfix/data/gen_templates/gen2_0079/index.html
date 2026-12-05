@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="sk" data-pf-id="sk">
+  <header class="sk-head" data-pf-id="skhead" data-pf-noovl="h">
+    <h2 class="sk-title" data-pf-id="skt" data-pf-long="Skills and the last time each was used">Skills</h2>
+    <span class="sk-badge" data-pf-id="skb" data-pf-noovl="h" data-pf-long="6 of 10 skills verified by a teammate">6 verified</span>
+  </header>
+  <ul class="sk-grid" data-pf-id="skg">
+    <li class="sk-item" data-pf-id="t1">
+      <span class="sk-name" data-pf-id="t1n" data-pf-long="Accessibility auditing and WCAG reviews">Accessibility</span>
+      <span class="sk-date" data-pf-id="t1d">Mar 2025</span>
+    </li>
+    <li class="sk-item" data-pf-id="t2">
+      <span class="sk-name" data-pf-id="t2n" data-pf-long="Design system maintenance and tokens">Design systems</span>
+      <span class="sk-date" data-pf-id="t2d">Jan 2025</span>
+    </li>
+    <li class="sk-item" data-pf-id="t3">
+      <span class="sk-name" data-pf-id="t3n">React</span>
+      <span class="sk-date" data-pf-id="t3d">Feb 2025</span>
+    </li>
+    <li class="sk-item" data-pf-id="t4">
+      <span class="sk-name" data-pf-id="t4n">TypeScript</span>
+      <span class="sk-date" data-pf-id="t4d">Feb 2025</span>
+    </li>
+    <li class="sk-item" data-pf-id="t5">
+      <span class="sk-name" data-pf-id="t5n">Figma</span>
+      <span class="sk-date" data-pf-id="t5d">Dec 2024</span>
+    </li>
+    <li class="sk-item" data-pf-id="t6">
+      <span class="sk-name" data-pf-id="t6n" data-pf-long="User research interviews and synthesis">User research</span>
+      <span class="sk-date" data-pf-id="t6d">Nov 2024</span>
+    </li>
+  </ul>
+  <button class="sk-toggle" type="button" data-pf-id="sktog" data-pf-toggle="skextra" data-pf-long="Show four more archived skills">Show 4 more</button>
+  <ul class="sk-grid sk-grid-extra" data-pf-id="skextra" hidden>
+    <li class="sk-item" data-pf-id="t7">
+      <span class="sk-name" data-pf-id="t7n">Prototyping</span>
+      <span class="sk-date" data-pf-id="t7d">Oct 2024</span>
+    </li>
+    <li class="sk-item" data-pf-id="t8">
+      <span class="sk-name" data-pf-id="t8n" data-pf-long="Product copy writing and tone of voice">Copy writing</span>
+      <span class="sk-date" data-pf-id="t8d">Sep 2024</span>
+    </li>
+    <li class="sk-item" data-pf-id="t9">
+      <span class="sk-name" data-pf-id="t9n">SQL</span>
+      <span class="sk-date" data-pf-id="t9d">Aug 2024</span>
+    </li>
+    <li class="sk-item" data-pf-id="t10">
+      <span class="sk-name" data-pf-id="t10n">Motion design</span>
+      <span class="sk-date" data-pf-id="t10d">Jun 2024</span>
+    </li>
+  </ul>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

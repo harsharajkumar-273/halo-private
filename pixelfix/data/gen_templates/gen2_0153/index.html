@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<form class="addr" data-pf-id="addr">
+  <h2 class="addr__title" data-pf-id="ah" data-pf-long="Where should we deliver your order?">Shipping address</h2>
+  <div class="grid" data-pf-id="grid">
+    <label class="fld" data-pf-id="f1" data-pf-noovl="g">
+      <span data-pf-id="f1l" data-pf-long="First name as shown on your payment card">First name</span>
+      <input class="in" type="text" value="Ada" autocomplete="given-name">
+    </label>
+    <label class="fld" data-pf-id="f2" data-pf-noovl="g">
+      <span data-pf-id="f2l">Last name</span>
+      <input class="in" type="text" value="Lovelace" autocomplete="family-name">
+    </label>
+    <label class="fld fld--wide" data-pf-id="f3" data-pf-noovl="g">
+      <span data-pf-id="f3l" data-pf-long="Street address, house number and street name">Street address</span>
+      <input class="in" type="text" value="12 Analytical Way" autocomplete="street-address">
+    </label>
+    <label class="fld" data-pf-id="f4" data-pf-noovl="g">
+      <span data-pf-id="f4l">City</span>
+      <input class="in" type="text" value="London" autocomplete="address-level2">
+    </label>
+    <label class="fld" data-pf-id="f5" data-pf-noovl="g">
+      <span data-pf-id="f5l">Postcode</span>
+      <input class="in" type="text" value="EC1A 1BB" autocomplete="postal-code">
+    </label>
+    <label class="fld fld--wide" data-pf-id="f6" data-pf-noovl="g">
+      <span data-pf-id="f6l">Country</span>
+      <input class="in" type="text" value="United Kingdom" autocomplete="country-name">
+    </label>
+  </div>
+  <button type="button" class="toggle" data-pf-id="tgl" data-pf-toggle="extra">Add apartment, suite, etc.</button>
+  <div class="extra" data-pf-id="extra" hidden>
+    <label class="fld" data-pf-id="f7">
+      <span data-pf-id="f7l">Apartment / suite</span>
+      <input class="in" type="text" placeholder="Apt 4B">
+    </label>
+    <label class="fld" data-pf-id="f8">
+      <span data-pf-id="f8l" data-pf-long="Delivery notes for the courier, such as a safe place">Delivery notes</span>
+      <input class="in" type="text" placeholder="Leave at reception">
+    </label>
+  </div>
+  <button type="submit" class="save" data-pf-id="save">Save address</button>
+</form>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

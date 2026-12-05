@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<div class="checkout" data-pf-id="s0_checkout">
+  <form class="form" data-pf-id="s0_form" data-pf-noovl="s0_c">
+    <label data-pf-id="s0_l1">Email<input data-pf-id="s0_email" type="email"></label>
+    <label data-pf-id="s0_l2"><span data-pf-id="s0_l2t" data-pf-long="Shipping address including apartment or suite number">Address</span><input data-pf-id="s0_addr"></label>
+    <button data-pf-id="s0_pay" type="button">Pay now</button>
+  </form>
+  <aside class="summary" data-pf-id="s0_summary" data-pf-noovl="s0_c">
+    <h2 data-pf-id="s0_sh">Order</h2>
+    <p data-pf-id="s0_item" data-pf-long="Ergonomic split keyboard with hot-swappable switches (UK layout)">Keyboard</p>
+    <b data-pf-id="s0_total">$149</b>
+  </aside>
+</div>
+</section>
+<section class="pf-s1">
+<div class="mail" data-pf-id="s1_mail">
+  <nav class="folders" data-pf-id="s1_folders" data-pf-noovl="s1_m"><a data-pf-id="s1_inbox">Inbox</a><a data-pf-id="s1_sent">Sent</a></nav>
+  <ul class="list" data-pf-id="s1_list" data-pf-noovl="s1_m">
+    <li data-pf-id="s1_m1" data-pf-long="Quarterly planning: please review the draft roadmap before Thursday">Quarterly planning</li>
+    <li data-pf-id="s1_m2">Lunch?</li>
+  </ul>
+  <article class="read" data-pf-id="s1_read" data-pf-noovl="s1_m">
+    <h2 data-pf-id="s1_rh" data-pf-long="Quarterly planning: please review the draft roadmap before Thursday">Quarterly planning</h2>
+    <p data-pf-id="s1_rp" data-pf-long="Hi all, the draft is in the shared folder. Comments inline are best; I will consolidate everything on Friday morning.">Draft is in the folder.</p>
+  </article>
+</div>
+</section>
+<section class="pf-s2">
+<section class="pg" data-pf-id="s2_pg">
+  <figure data-pf-id="s2_g1" data-pf-noovl="s2_g"><div class="ph"></div><figcaption data-pf-id="s2_g1c" data-pf-long="Sunrise over the harbour, taken from the old lighthouse">Harbour</figcaption></figure>
+  <figure data-pf-id="s2_g2" data-pf-noovl="s2_g"><div class="ph"></div><figcaption data-pf-id="s2_g2c">Market</figcaption></figure>
+  <figure data-pf-id="s2_g3" data-pf-noovl="s2_g"><div class="ph"></div><figcaption data-pf-id="s2_g3c" data-pf-long="The cathedral roof during restoration works">Cathedral</figcaption></figure>
+  <figure data-pf-id="s2_g4" data-pf-noovl="s2_g"><div class="ph"></div><figcaption data-pf-id="s2_g4c">Bridge</figcaption></figure>
+</section>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

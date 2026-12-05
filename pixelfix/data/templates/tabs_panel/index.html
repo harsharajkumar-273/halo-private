@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="tabs" data-pf-id="tabs">
+  <div class="tablist" data-pf-id="tablist">
+    <button data-pf-id="t_overview" data-pf-noovl="t" data-pf-toggle="p_details" data-pf-long="Show the detailed technical specification">Details</button>
+    <button data-pf-id="t_reviews" data-pf-noovl="t" data-pf-toggle="p_reviews" data-pf-long="Read customer reviews and ratings">Reviews</button>
+  </div>
+  <div class="panel" data-pf-id="p_details" hidden data-pf-long="Machined from a single block of recycled aluminium, weighs 410 grams, supports up to eight kilograms, and ships with a two-year warranty covering manufacturing defects.">Aluminium, 410 g, two-year warranty.</div>
+  <div class="panel" data-pf-id="p_reviews" hidden data-pf-long="Rated 4.8 out of 5 by 1,204 customers. Most mention the sturdy build, the quiet hinge and how easily it folds into a laptop sleeve.">4.8 out of 5 from 1,204 reviews.</div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

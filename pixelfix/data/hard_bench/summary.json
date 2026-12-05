@@ -1,0 +1,18 @@
+{
+  "train": {
+    "tasks": 344,
+    "templates": 43,
+    "by_k": {
+      "multi2": 172,
+      "multi3": 172
+    }
+  },
+  "eval": {
+    "tasks": 146,
+    "templates": 19,
+    "by_k": {
+      "multi2": 76,
+      "multi3": 70
+    }
+  }
+}

@@ -1,0 +1,131 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.onb {
+  box-sizing: border-box;
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid #e6e8ee;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1f2430;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.onb-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  min-width: 0;
+}
+.onb-title {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.onb-sub {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: 0.85rem;
+  color: #667085;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bar {
+  box-sizing: border-box;
+  height: 6px;
+  margin: 12px 0 16px;
+  border-radius: 999px;
+  background: #eef1f6;
+  overflow: hidden;
+}
+.bar-fill {
+  width: 50%;
+  height: 100%;
+  border-radius: 999px;
+  background: #2f6bff;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #e6e8ee;
+  border-radius: 10px;
+  background: #fbfcfe;
+}
+.tick {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e3f5ea;
+  color: #1a7f4b;
+  font-size: 12px;
+  line-height: 1;
+}
+.tick-off {
+  background: #eef1f6;
+  color: #98a2b3;
+}
+.step-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.step-meta {
+  flex: 0 0 auto;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #667085;
+  white-space: nowrap;
+}
+.tg {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid #cdd6e6;
+  border-radius: 10px;
+  background: #f4f7ff;
+  color: #1f3fa6;
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.extra {
+  box-sizing: border-box;
+  min-width: 0;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px dashed #d6dbe6;
+  border-radius: 10px;
+  background: #f7f8fb;
+}
+.extra-p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #475467;
+  overflow-wrap: anywhere;
+}

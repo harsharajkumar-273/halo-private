@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<header class="hdr" data-pf-id="s0_hdr">
+  <span class="logo" data-pf-id="s0_logo" data-pf-noovl="s0_h" data-pf-long="Fieldstone Incident Management">Fieldstone</span>
+  <div class="menu" data-pf-id="s0_menu" data-pf-noovl="s0_h">
+    <button data-pf-id="s0_avatar_btn" data-pf-toggle="s0_menu_list" data-pf-long="Account menu for Priya Raman">Account</button>
+    <ul class="list" data-pf-id="s0_menu_list" hidden>
+      <li data-pf-id="s0_m_profile" data-pf-long="Your profile and notification preferences">Profile</li>
+      <li data-pf-id="s0_m_billing" data-pf-long="Billing, invoices and payment methods">Billing</li>
+      <li data-pf-id="s0_m_logout">Log out</li>
+    </ul>
+  </div>
+</header>
+</section>
+<section class="pf-s1">
+<section class="features" data-pf-id="s1_features">
+  <div class="f" data-pf-id="s1_f1" data-pf-noovl="s1_f"><div class="icon"></div><h3 data-pf-id="s1_f1h" data-pf-long="Automatic retries with exponential backoff">Retries</h3><p data-pf-id="s1_f1p" data-pf-long="Failed deliveries are retried for up to seventy-two hours with jitter, so brief outages never lose events.">Never lose an event.</p></div>
+  <div class="f" data-pf-id="s1_f2" data-pf-noovl="s1_f"><div class="icon"></div><h3 data-pf-id="s1_f2h" data-pf-long="Signed payloads and replay protection">Security</h3><p data-pf-id="s1_f2p" data-pf-long="Every request carries an HMAC signature and timestamp so receivers can reject tampered or replayed messages.">Signed requests.</p></div>
+  <div class="f" data-pf-id="s1_f3" data-pf-noovl="s1_f"><div class="icon"></div><h3 data-pf-id="s1_f3h" data-pf-long="Searchable delivery logs for ninety days">Logs</h3><p data-pf-id="s1_f3p" data-pf-long="Inspect the exact request and response for every attempt, filter by status code, and replay any delivery.">Inspect every attempt.</p></div>
+</section>
+</section>
+<section class="pf-s2">
+<header class="top">
+  <form class="search" data-pf-id="s2_search" onsubmit="return false">
+    <input class="q" data-pf-id="s2_query" data-pf-noovl="s2_s" placeholder="Search">
+    <select data-pf-id="s2_scope" data-pf-noovl="s2_s"><option>All</option><option>Docs</option></select>
+    <button data-pf-id="s2_go" data-pf-noovl="s2_s" data-pf-long="Search the documentation">Search</button>
+  </form>
+  <p class="hint" data-pf-id="s2_hint" data-pf-long="Tip: use quotes for exact phrases, a minus sign to exclude words, and site: to limit results to one section.">Tip: use quotes for exact phrases.</p>
+</header>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

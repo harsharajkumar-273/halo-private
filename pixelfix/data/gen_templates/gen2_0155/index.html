@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="chips" data-pf-id="chips">
+  <header class="chips-head" data-pf-id="chead" data-pf-noovl="s">
+    <h2 data-pf-id="ctitle" data-pf-noovl="h" data-pf-long="Browse every product category in the catalogue">Categories</h2>
+    <p data-pf-id="cmeta" data-pf-noovl="h" data-pf-long="24 categories · 1,482 items · $86,940 in stock">24 categories · 1,482 items</p>
+  </header>
+  <ul class="chip-list" data-pf-id="clist" data-pf-noovl="s">
+    <li data-pf-id="cat1" data-pf-noovl="c">
+      <span data-pf-long="Audio and headphones">Audio</span>
+      <span>128 · $4,120</span>
+    </li>
+    <li data-pf-id="cat2" data-pf-noovl="c">
+      <span data-pf-long="Laptops and desktop computers">Laptops</span>
+      <span>64 · $21,900</span>
+    </li>
+    <li data-pf-id="cat3" data-pf-noovl="c">
+      <span data-pf-long="Keyboards, mice and input devices">Input</span>
+      <span>212 · $7,340</span>
+    </li>
+    <li data-pf-id="cat4" data-pf-noovl="c">
+      <span data-pf-long="Monitors and display accessories">Displays</span>
+      <span>47 · $15,600</span>
+    </li>
+    <li data-pf-id="cat5" data-pf-noovl="c">
+      <span data-pf-long="Cables, hubs and charging accessories">Accessories</span>
+      <span>391 · $3,280</span>
+    </li>
+  </ul>
+  <button class="chips-toggle" type="button" data-pf-id="ctoggle" data-pf-toggle="cextra" data-pf-noovl="s">Show 2 more categories</button>
+  <ul class="chip-list" data-pf-id="cextra" data-pf-noovl="s" hidden>
+    <li data-pf-id="cat6" data-pf-noovl="c">
+      <span data-pf-long="Storage drives and memory upgrades">Storage</span>
+      <span>83 · $6,410</span>
+    </li>
+    <li data-pf-id="cat7" data-pf-noovl="c">
+      <span data-pf-long="Webcams, microphones and lighting">Streaming</span>
+      <span>29 · $2,870</span>
+    </li>
+  </ul>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<article class="card" data-pf-id="card">
+  <div class="main" data-pf-id="main" data-pf-noovl="card">
+    <p class="kicker">Design · Level 2 · Self-paced</p>
+    <h2 class="title" data-pf-id="title" data-pf-long="Interaction Design Foundations: from wireframes to shipped prototypes">Interaction Design Foundations</h2>
+    <p class="by" data-pf-id="by" data-pf-long="Taught by Miriam Okonkwo, principal designer at Northwind Studio">Miriam Okonkwo · Northwind Studio</p>
+    <ul class="stats" data-pf-id="stats">
+      <li data-pf-id="s1" data-pf-noovl="stat"><b>4.8</b><span>Avg. rating</span></li>
+      <li data-pf-id="s2" data-pf-noovl="stat"><b>24</b><span>Lessons</span></li>
+      <li data-pf-id="s3" data-pf-noovl="stat"><b>6.5h</b><span>Video time</span></li>
+    </ul>
+    <p class="desc" data-pf-id="desc" data-pf-long="A practical, project-based course covering research, wireframes, prototyping and developer handoff, ending with a portfolio-ready case study.">A practical, project-based course ending with a portfolio-ready case study.</p>
+    <button class="more" type="button" data-pf-id="more" data-pf-toggle="syllabus">Show syllabus</button>
+    <div class="syllabus" data-pf-id="syllabus" hidden>
+      <div class="row" data-pf-id="mod1" data-pf-noovl="row"><span data-pf-noovl="row">Research and framing</span><span data-pf-noovl="row">1h 20m</span></div>
+      <div class="row" data-pf-id="mod2" data-pf-noovl="row"><span data-pf-noovl="row">Wireframes to flows</span><span data-pf-noovl="row">2h 05m</span></div>
+      <div class="row" data-pf-id="mod3" data-pf-noovl="row"><span data-pf-noovl="row">Prototype and handoff</span><span data-pf-noovl="row">3h 15m</span></div>
+    </div>
+  </div>
+  <div class="rail" data-pf-id="rail" data-pf-noovl="card">
+    <p class="price" data-pf-id="price">$129</p>
+    <p class="note" data-pf-id="note" data-pf-long="One-time payment · lifetime access · certificate included">One-time · lifetime access</p>
+    <button class="enroll" type="button" data-pf-id="enroll">Enroll now</button>
+  </div>
+</article>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

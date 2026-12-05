@@ -1,0 +1,8 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.ph { padding: 16px; border-bottom: 1px solid #e5e7eb; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 6px; font-size: .875rem; color: #6b7280; }
+.crumbs a, .crumbs span { overflow-wrap: anywhere; min-width: 0; }
+.titlebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.titlebar h1 { margin: 0; font-size: 1.5rem; overflow-wrap: anywhere; min-width: 0; }
+.titlebar button { padding: 8px 16px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; font: inherit; overflow-wrap: anywhere; max-width: 100%; }

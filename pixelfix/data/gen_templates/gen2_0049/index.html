@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<article class="ticket" data-pf-id="ticket">
+  <header class="thead" data-pf-id="thead">
+    <div class="htext" data-pf-id="htext" data-pf-noovl="head">
+      <h1 data-pf-id="title" data-pf-long="Checkout page returns a 500 error after applying a discount code">Checkout returns a 500 error</h1>
+      <p class="meta" data-pf-id="meta" data-pf-noovl="metarow">
+        <span class="tag" data-pf-id="tid">#4821</span>
+        <span class="tag open" data-pf-id="tstat">Open</span>
+        <span class="tag" data-pf-id="tprio" data-pf-long="Priority: urgent — customer is blocked">Urgent</span>
+      </p>
+    </div>
+    <div class="hact" data-pf-id="hact" data-pf-noovl="head">
+      <button class="ghost" type="button" data-pf-id="tgl" data-pf-toggle="extra">Show details</button>
+    </div>
+  </header>
+
+  <div class="tbody" data-pf-id="tbody">
+    <section class="main" data-pf-id="main" data-pf-noovl="body">
+      <p class="desc" data-pf-id="desc" data-pf-long="The customer says the payment step fails every time a discount code is applied, and the cart is emptied afterwards. Reproduced on staging with code SPRING20 on two separate accounts.">The customer says payment fails every time a discount code is applied, and the cart is emptied afterwards.</p>
+
+      <div class="extra" data-pf-id="extra" hidden>
+        <h2 data-pf-id="exh">Environment</h2>
+        <p data-pf-id="exp" data-pf-long="Chromium 121 on macOS 14.3, production build 2.9.4, region eu-west-1, logged in as a returning customer.">Chromium 121 on macOS, production build 2.9.4.</p>
+      </div>
+
+      <ol class="thread" data-pf-id="thread">
+        <li data-pf-id="m1">
+          <p class="who" data-pf-id="m1w" data-pf-long="Maya Lindqvist · Customer Support">Maya · Support</p>
+          <p data-pf-id="m1t" data-pf-long="Thanks for the report — I could reproduce it straight away with SPRING20, so I am escalating this to the payments team.">Thanks for the report — reproduced with SPRING20.</p>
+        </li>
+        <li data-pf-id="m2">
+          <p class="who" data-pf-id="m2w" data-pf-long="Tobias Krüger · Payments Engineering">Tobias · Payments</p>
+          <p data-pf-id="m2t" data-pf-long="It looks like the discount validation runs before the cart total is recalculated, so the order is rejected. Patching now.">Discount validation runs before the total is recalculated. Patching.</p>
+        </li>
+      </ol>
+    </section>
+
+    <aside class="side" data-pf-id="side" data-pf-noovl="body">
+      <dl>
+        <div data-pf-id="f1"><dt>Requester</dt><dd data-pf-id="f1v" data-pf-long="Annelies van der Berg">A. van der Berg</dd></div>
+        <div data-pf-id="f2"><dt>Assignee</dt><dd data-pf-id="f2v">Tobias Krüger</dd></div>
+        <div data-pf-id="f3"><dt>Created</dt><dd data-pf-id="f3v">14 Mar 2024</dd></div>
+        <div data-pf-id="f4"><dt>Updated</dt><dd data-pf-id="f4v">18 Mar 2024</dd></div>
+      </dl>
+    </aside>
+  </div>
+
+  <footer class="actions" data-pf-id="actions" data-pf-noovl="act">
+    <button class="ghost" type="button" data-pf-id="aassign">Assign</button>
+    <button class="ghost" type="button" data-pf-id="areply">Reply</button>
+    <button class="primary" type="button" data-pf-id="aresolve">Resolve</button>
+  </footer>
+</article>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

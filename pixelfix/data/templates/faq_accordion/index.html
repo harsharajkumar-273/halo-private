@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="faq">
+  <h1 data-pf-id="faq_title" data-pf-long="Frequently asked questions about billing and accounts">FAQ</h1>
+  <div class="item">
+    <button class="q" data-pf-id="q1" data-pf-toggle="a1" data-pf-long="Can I change my plan in the middle of a billing cycle?">Can I change plans?</button>
+    <div class="a" id="a1" data-pf-id="a1" hidden data-pf-long="Yes. Upgrades take effect immediately and are prorated; downgrades take effect at the start of your next billing cycle, and any unused credit carries over.">Yes, at any time. Changes are prorated.</div>
+  </div>
+  <div class="item">
+    <button class="q" data-pf-id="q2" data-pf-toggle="a2" data-pf-long="How do I export all of my data before cancelling?">How do I export data?</button>
+    <div class="a" id="a2" data-pf-id="a2" hidden data-pf-long="Open Settings, choose Export, and pick CSV or JSON. Large workspaces are exported in the background and we email you a download link when it is ready.">Settings, then Export.</div>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.getElementById(b.getAttribute('data-pf-toggle'));
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

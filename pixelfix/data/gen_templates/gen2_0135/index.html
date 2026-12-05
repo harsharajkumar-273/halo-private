@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="dlv" data-pf-id="dlv">
+  <div class="col-main" data-pf-id="dlvm" data-pf-noovl="cols">
+    <h2 class="ttl" data-pf-id="dh" data-pf-long="Choose how you would like your parcel delivered">Delivery options</h2>
+    <ul class="opts" data-pf-id="opts">
+      <li class="opt-row" data-pf-id="o1" data-pf-noovl="opt">
+        <label class="opt">
+          <input class="radio" type="radio" name="delivery" checked>
+          <span class="oname" data-pf-id="o1n" data-pf-long="Standard delivery before 6pm on Thursday">Standard</span>
+          <span class="oprice">Free</span>
+        </label>
+      </li>
+      <li class="opt-row" data-pf-id="o2" data-pf-noovl="opt">
+        <label class="opt">
+          <input class="radio" type="radio" name="delivery">
+          <span class="oname" data-pf-id="o2n" data-pf-long="Next-day delivery before noon tomorrow">Next day</span>
+          <span class="oprice">$6.90</span>
+        </label>
+      </li>
+      <li class="opt-row" data-pf-id="o3" data-pf-noovl="opt">
+        <label class="opt">
+          <input class="radio" type="radio" name="delivery">
+          <span class="oname" data-pf-id="o3n" data-pf-long="Evening delivery between 6pm and 9pm">Evening</span>
+          <span class="oprice">$9.50</span>
+        </label>
+      </li>
+    </ul>
+    <button class="tbtn" type="button" data-pf-id="pkbtn" data-pf-toggle="pkpoints" data-pf-long="Show nearby pickup points">Pickup points</button>
+    <div class="points" data-pf-id="pkpoints" hidden>
+      <p class="ptxt" data-pf-id="pkp" data-pf-long="Three pickup points within walking distance of your address, open until 10pm.">3 points near you.</p>
+    </div>
+  </div>
+  <aside class="sum" data-pf-id="dlvs" data-pf-noovl="cols">
+    <h3 class="sttl" data-pf-id="sh" data-pf-long="Summary of your delivery">Summary</h3>
+    <div class="row" data-pf-id="r1" data-pf-noovl="row">
+      <span class="rk">Service</span>
+      <span class="rv" data-pf-id="r1v" data-pf-long="Standard delivery, Thursday before 6pm">Standard</span>
+    </div>
+    <div class="row" data-pf-id="r2" data-pf-noovl="row">
+      <span class="rk">Cost</span>
+      <span class="rv">Free</span>
+    </div>
+    <div class="row" data-pf-id="r3" data-pf-noovl="row">
+      <span class="rk">Arrives</span>
+      <span class="rv">Thu, 9–6</span>
+    </div>
+  </aside>
+</div>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+{
+  "templates": {
+    "train": 0,
+    "eval": 32
+  },
+  "tasks": {
+    "train": 0,
+    "eval": 192
+  },
+  "by_class": {
+    "train": {},
+    "eval": {
+      "overflow": 113,
+      "responsive": 4,
+      "overlap": 75
+    }
+  },
+  "by_mutation": {
+    "train": {},
+    "eval": {
+      "overflow/content_box_100": 14,
+      "overflow/fixed_width": 10,
+      "overflow/media_unbounded": 2,
+      "overflow/min_width": 13,
+      "overflow/negative_inline_margin": 17,
+      "overflow/no_shrink": 14,
+      "overflow/nowrap_clip": 35,
+      "overflow/vw_width": 8,
+      "overlap/absolute_pin": 18,
+      "overlap/fixed_height": 12,
+      "overlap/fixed_position": 11,
+      "overlap/grid_same_cell": 9,
+      "overlap/negative_margin": 15,
+      "overlap/transform_shift": 10,
+      "responsive/flex_nowrap_rigid": 2,
+      "responsive/grid_fixed_columns": 2
+    }
+  },
+  "templates_with_responsive": {
+    "train": 0,
+    "eval": 4
+  },
+  "dropped_templates": [],
+  "template_split": {
+    "train": [],
+    "eval": [
+      "mdn_breadcrumb",
+      "mdn_card",
+      "mdn_columns_flex",
+      "mdn_columns_flex_wrap",
+      "mdn_columns_grid",
+      "mdn_fixed_info_box",
+      "mdn_fx_cards",
+      "mdn_fx_input_button",
+      "mdn_fx_label_input_button",
+      "mdn_fx_media",
+      "mdn_fx_navigation",
+      "mdn_fx_navigation_flex",
+      "mdn_grid_wrapper",
+      "mdn_layers_media_order",
+      "mdn_list_badges",
+      "mdn_media_objects",
+      "mdn_media_objects_fallback",
+      "mdn_mq_and",
+      "mdn_mq_grid",
+      "mdn_mq_max_width",
+      "mdn_mq_or",
+      "mdn_mq_step2",
+      "mdn_mq_step3",
+      "mdn_pagination",
+      "mdn_rwd_flex",
+      "mdn_rwd_float",
+      "mdn_rwd_grid",
+      "mdn_rwd_type",
+      "mdn_split_nav",
+      "mdn_sticky_footer_flex",
+      "mdn_tabbed_info_box",
+      "mdn_vf_sample_page"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="ticket" data-pf-id="tk">
+  <div class="tk-body" data-pf-id="tkb">
+    <p class="kicker" data-pf-id="kick">Admit one</p>
+    <h2 class="title" data-pf-id="ttl" data-pf-long="Neon Nights: A Synthwave Orchestra Live">Neon Nights</h2>
+    <div class="fields" data-pf-id="fld">
+      <div class="field" data-pf-id="f1" data-pf-noovl="f">
+        <span class="lbl">Date</span>
+        <span class="val" data-pf-id="f1v" data-pf-long="Saturday 14 June 2025">Sat 14 Jun</span>
+      </div>
+      <div class="field" data-pf-id="f2" data-pf-noovl="f">
+        <span class="lbl">Door</span>
+        <span class="val" data-pf-id="f2v" data-pf-long="Doors open at 19:00">19:00</span>
+      </div>
+      <div class="field" data-pf-id="f3" data-pf-noovl="f">
+        <span class="lbl">Section</span>
+        <span class="val" data-pf-id="f3v" data-pf-long="Orchestra, row F">F</span>
+      </div>
+      <div class="field" data-pf-id="f4" data-pf-noovl="f">
+        <span class="lbl">Seat</span>
+        <span class="val" data-pf-id="f4v" data-pf-long="Seat 12, aisle side">12</span>
+      </div>
+    </div>
+  </div>
+  <div class="tk-stub" data-pf-id="stb">
+    <span class="lbl" data-pf-id="slbl">Total paid</span>
+    <span class="price" data-pf-id="prc" data-pf-long="$128.00 including service fees">$128</span>
+    <button class="tg" type="button" data-pf-id="tgb" data-pf-toggle="extra">Details</button>
+    <div class="extra" data-pf-id="extra" hidden>
+      <p data-pf-id="exp" data-pf-long="Doors open 19:00. No large bags. Re-entry is not allowed after 21:00.">Doors 19:00. No large bags.</p>
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

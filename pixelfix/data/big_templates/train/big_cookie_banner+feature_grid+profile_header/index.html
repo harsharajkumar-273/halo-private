@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<main class="content"><p data-pf-id="s0_body_text" data-pf-long="Welcome to the documentation. Start with the quickstart guide, then read about authentication, rate limits and webhooks before going to production.">Welcome to the docs.</p></main>
+<div class="cookies" data-pf-id="s0_cookies">
+  <p data-pf-id="s0_ck_text" data-pf-noovl="s0_k" data-pf-long="We use strictly necessary cookies to keep you signed in, and optional analytics cookies to understand which pages are useful. You can change this at any time.">We use cookies to keep you signed in.</p>
+  <div class="ck_btns" data-pf-id="s0_ck_btns" data-pf-noovl="s0_k">
+    <button data-pf-id="s0_ck_reject" data-pf-noovl="s0_b" data-pf-long="Reject optional cookies">Reject</button>
+    <button data-pf-id="s0_ck_accept" data-pf-noovl="s0_b" data-pf-long="Accept all cookies">Accept</button>
+  </div>
+</div>
+</section>
+<section class="pf-s1">
+<section class="features" data-pf-id="s1_features">
+  <div class="f" data-pf-id="s1_f1" data-pf-noovl="s1_f"><div class="icon"></div><h3 data-pf-id="s1_f1h" data-pf-long="Automatic retries with exponential backoff">Retries</h3><p data-pf-id="s1_f1p" data-pf-long="Failed deliveries are retried for up to seventy-two hours with jitter, so brief outages never lose events.">Never lose an event.</p></div>
+  <div class="f" data-pf-id="s1_f2" data-pf-noovl="s1_f"><div class="icon"></div><h3 data-pf-id="s1_f2h" data-pf-long="Signed payloads and replay protection">Security</h3><p data-pf-id="s1_f2p" data-pf-long="Every request carries an HMAC signature and timestamp so receivers can reject tampered or replayed messages.">Signed requests.</p></div>
+  <div class="f" data-pf-id="s1_f3" data-pf-noovl="s1_f"><div class="icon"></div><h3 data-pf-id="s1_f3h" data-pf-long="Searchable delivery logs for ninety days">Logs</h3><p data-pf-id="s1_f3p" data-pf-long="Inspect the exact request and response for every attempt, filter by status code, and replay any delivery.">Inspect every attempt.</p></div>
+</section>
+</section>
+<section class="pf-s2">
+<header class="profile" data-pf-id="s2_profile">
+  <div class="pic" data-pf-id="s2_pic" data-pf-noovl="s2_p"></div>
+  <div class="who" data-pf-id="s2_who" data-pf-noovl="s2_p">
+    <h1 data-pf-id="s2_pname" data-pf-long="Dr. Oluwaseun Adebayo-Fitzgerald">Seun Adebayo</h1>
+    <p data-pf-id="s2_role" data-pf-long="Principal Engineer, Distributed Storage and Replication">Principal Engineer</p>
+  </div>
+  <div class="pbtns" data-pf-id="s2_pbtns" data-pf-noovl="s2_p">
+    <button data-pf-id="s2_follow" data-pf-noovl="s2_b">Follow</button>
+    <button data-pf-id="s2_message" data-pf-noovl="s2_b" data-pf-long="Send a direct message">Message</button>
+  </div>
+</header>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

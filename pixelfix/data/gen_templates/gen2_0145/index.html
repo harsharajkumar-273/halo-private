@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<article class="tx" data-pf-id="tx">
+  <header class="txhead" data-pf-id="head" data-pf-noovl="head">
+    <h2 data-pf-id="title" data-pf-long="Recent transactions on your personal account">Recent transactions</h2>
+    <button type="button" data-pf-id="tgl" data-pf-toggle="filters">Filters</button>
+  </header>
+  <div class="filters" data-pf-id="filters" hidden>
+    <span class="chip">All</span>
+    <span class="chip">Pending</span>
+    <span class="chip">Completed</span>
+    <span class="chip">Refunds</span>
+  </div>
+  <ul class="list">
+    <li data-pf-id="r1">
+      <div class="who" data-pf-id="r1w" data-pf-noovl="r1">
+        <span class="name" data-pf-id="r1n" data-pf-long="Blue Bottle Coffee Roasters, Ferry Building">Blue Bottle Coffee</span>
+        <span class="meta" data-pf-id="r1m" data-pf-long="Card ending 4417 · Today at 9:12 AM">Card •• 4417 · Today</span>
+      </div>
+      <span class="amt" data-pf-id="r1a" data-pf-long="−$6.75 USD">−$6.75</span>
+    </li>
+    <li data-pf-id="r2">
+      <div class="who" data-pf-id="r2w" data-pf-noovl="r2">
+        <span class="name" data-pf-id="r2n" data-pf-long="Figma professional plan subscription">Figma</span>
+        <span class="meta" data-pf-id="r2m" data-pf-long="Subscription · February 3, 2024">Subscription · Feb 3</span>
+      </div>
+      <span class="amt" data-pf-id="r2a" data-pf-long="−$15.00 USD">−$15.00</span>
+    </li>
+    <li data-pf-id="r3">
+      <div class="who" data-pf-id="r3w" data-pf-noovl="r3">
+        <span class="name" data-pf-id="r3n" data-pf-long="Refund from Acme Supply Company">Refund · Acme Supply</span>
+        <span class="meta" data-pf-id="r3m" data-pf-long="Card ending 4417 · February 1, 2024">Card •• 4417 · Feb 1</span>
+      </div>
+      <span class="amt in" data-pf-id="r3a" data-pf-long="+$42.10 USD">+$42.10</span>
+    </li>
+  </ul>
+  <footer class="txfoot" data-pf-id="foot">
+    <button type="button" data-pf-id="more" data-pf-long="View all transactions in this account">View all transactions</button>
+  </footer>
+</article>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

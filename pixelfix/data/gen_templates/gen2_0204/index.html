@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="picker" data-pf-id="picker">
+  <div class="preview" data-pf-id="preview" data-pf-noovl="split">
+    <div class="chip" data-pf-id="chip"></div>
+    <p class="pname" data-pf-id="pname" data-pf-long="Harbour Blue — matte-glazed stoneware, 240 ml">Harbour Blue</p>
+    <p class="pmeta" data-pf-id="pmeta" data-pf-long="SKU 88-2140 · matte glaze · 240 ml · dishwasher safe">SKU 88-2140</p>
+  </div>
+
+  <div class="options" data-pf-id="options" data-pf-noovl="split">
+    <h2 class="oh" data-pf-id="oh" data-pf-long="Choose a colour for your bottle">Colour</h2>
+
+    <div class="swatches" data-pf-id="sw">
+      <button type="button" class="sw sw-blue sw-on" data-pf-id="sw1" data-pf-noovl="dots" aria-label="Harbour Blue"></button>
+      <button type="button" class="sw sw-clay" data-pf-id="sw2" data-pf-noovl="dots" aria-label="Terracotta"></button>
+      <button type="button" class="sw sw-forest" data-pf-id="sw3" data-pf-noovl="dots" aria-label="Forest"></button>
+      <button type="button" class="sw sw-iris" data-pf-id="sw4" data-pf-noovl="dots" aria-label="Iris"></button>
+    </div>
+
+    <button type="button" class="add" data-pf-id="add" data-pf-noovl="stack" data-pf-long="Add Harbour Blue bottle to cart">Add to cart</button>
+    <button type="button" class="more" data-pf-id="more" data-pf-noovl="stack" data-pf-toggle="extra" data-pf-long="Show material, care and shipping details">More details</button>
+
+    <div class="extra" data-pf-id="extra" data-pf-noovl="stack" hidden>
+      <p data-pf-id="extratext" data-pf-long="Stoneware fired at 1200 °C, glazed inside and out. Dishwasher safe on a normal cycle; ships in recycled packaging within two working days.">Stoneware fired at 1200 °C. Dishwasher safe; ships in recycled packaging.</p>
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

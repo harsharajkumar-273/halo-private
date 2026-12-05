@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="tracker" data-pf-id="trk">
+  <header class="thead">
+    <div class="ttl" data-pf-id="ttl" data-pf-noovl="h">
+      <h2 data-pf-id="tt" data-pf-long="Shipment 4821 — fulfilment progress for your order">Order progress</h2>
+      <p data-pf-id="ts" data-pf-long="Estimated delivery Thursday between 09:00 and 13:00">Arrives Thursday</p>
+    </div>
+    <button type="button" class="tbtn" data-pf-id="dtg" data-pf-toggle="dts" data-pf-noovl="h">Details</button>
+  </header>
+
+  <ol class="steps" data-pf-id="steps">
+    <li class="step done" data-pf-id="s1"><span class="dot" aria-hidden="true">1</span><span class="lbl" data-pf-long="Order confirmed and payment received">Confirmed</span></li>
+    <li class="step done" data-pf-id="s2"><span class="dot" aria-hidden="true">2</span><span class="lbl" data-pf-long="Packed and labelled at the warehouse">Packed</span></li>
+    <li class="step active" data-pf-id="s3"><span class="dot" aria-hidden="true">3</span><span class="lbl" data-pf-long="In transit with the local courier">In transit</span></li>
+    <li class="step" data-pf-id="s4"><span class="dot" aria-hidden="true">4</span><span class="lbl" data-pf-long="Delivered to the front door">Delivered</span></li>
+  </ol>
+
+  <div class="details" data-pf-id="dts" hidden>
+    <p data-pf-id="dtp" data-pf-long="Packed in Rotterdam. Tracking number 3SR-99210-NL. Signature is required on delivery.">Packed in Rotterdam. Tracking 3SR-99210-NL.</p>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

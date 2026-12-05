@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "chat_layout",
+    "profile_card_row",
+    "weather_card"
+  ],
+  "split": "eval"
+}

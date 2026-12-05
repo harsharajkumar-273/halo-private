@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "cart_summary",
+    "inline_form",
+    "stats_strip"
+  ],
+  "split": "train"
+}

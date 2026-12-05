@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s0 .hdr { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 16px; background: #fafafa; border-bottom: 1px solid #e5e7eb; }
+.pf-s0 .logo { font-weight: 700; overflow-wrap: anywhere; min-width: 0; }
+.pf-s0 .menu { min-width: 0; max-width: 100%; }
+.pf-s0 .menu button { padding: 6px 12px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; font: inherit; overflow-wrap: anywhere; max-width: 100%; }
+.pf-s0 .list { list-style: none; margin: 8px 0 0; padding: 8px; border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; max-width: 280px; }
+.pf-s0 .list li { padding: 6px 8px; overflow-wrap: anywhere; }
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s1 .features { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 1080px; margin: 0 auto; padding: 32px 16px; }
+@media (min-width: 760px) { .pf-s1 .features { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pf-s1 .f { min-width: 0; }
+.pf-s1 .icon { width: 40px; height: 40px; border-radius: 10px; background: #c4b5fd; margin-bottom: 12px; }
+.pf-s1 .f h3 { margin: 0 0 6px; overflow-wrap: anywhere; }
+.pf-s1 .f p { margin: 0; color: #4b5563; overflow-wrap: anywhere; }
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .top { padding: 16px; background: #eef2ff; }
+.pf-s2 .search { display: flex; flex-wrap: wrap; gap: 8px; max-width: 760px; margin: 0 auto; }
+.pf-s2 .q { flex: 1 1 220px; min-width: 0; padding: 10px 12px; border: 1px solid #c7d2fe; border-radius: 8px; font: inherit; }
+.pf-s2 .search select { flex: 0 0 auto; padding: 10px; border-radius: 8px; border: 1px solid #c7d2fe; font: inherit; }
+.pf-s2 .search button { flex: 0 1 auto; min-width: 0; padding: 10px 16px; border: 0; border-radius: 8px; background: #4338ca; color: #fff; font: inherit; overflow-wrap: anywhere; }
+.pf-s2 .hint { max-width: 760px; margin: 8px auto 0; font-size: .875rem; color: #4338ca; overflow-wrap: anywhere; }

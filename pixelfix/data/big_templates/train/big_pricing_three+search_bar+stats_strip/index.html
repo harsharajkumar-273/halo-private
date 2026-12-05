@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<section class="tiers" data-pf-id="s0_tiers">
+  <div class="tier" data-pf-id="s0_t1" data-pf-noovl="s0_t"><h3 data-pf-id="s0_t1h">Starter</h3><p data-pf-id="s0_t1p" data-pf-long="Everything a solo developer needs to ship a first project">For individuals</p><b data-pf-id="s0_t1c">$0</b></div>
+  <div class="tier" data-pf-id="s0_t2" data-pf-noovl="s0_t"><h3 data-pf-id="s0_t2h">Team</h3><p data-pf-id="s0_t2p" data-pf-long="Shared projects, role-based access and priority email support">For small teams</p><b data-pf-id="s0_t2c">$20</b></div>
+  <div class="tier" data-pf-id="s0_t3" data-pf-noovl="s0_t"><h3 data-pf-id="s0_t3h" data-pf-long="Enterprise and regulated industries">Enterprise</h3><p data-pf-id="s0_t3p">Custom terms</p><b data-pf-id="s0_t3c">Call us</b></div>
+</section>
+</section>
+<section class="pf-s1">
+<header class="top">
+  <form class="search" data-pf-id="s1_search" onsubmit="return false">
+    <input class="q" data-pf-id="s1_query" data-pf-noovl="s1_s" placeholder="Search">
+    <select data-pf-id="s1_scope" data-pf-noovl="s1_s"><option>All</option><option>Docs</option></select>
+    <button data-pf-id="s1_go" data-pf-noovl="s1_s" data-pf-long="Search the documentation">Search</button>
+  </form>
+  <p class="hint" data-pf-id="s1_hint" data-pf-long="Tip: use quotes for exact phrases, a minus sign to exclude words, and site: to limit results to one section.">Tip: use quotes for exact phrases.</p>
+</header>
+</section>
+<section class="pf-s2">
+<section class="strip" data-pf-id="s2_strip">
+  <div class="st" data-pf-id="s2_s1" data-pf-noovl="s2_s"><b data-pf-id="s2_s1v">99.99%</b><span data-pf-id="s2_s1l" data-pf-long="Uptime over the trailing twelve months">Uptime</span></div>
+  <div class="st" data-pf-id="s2_s2" data-pf-noovl="s2_s"><b data-pf-id="s2_s2v">42ms</b><span data-pf-id="s2_s2l">p50</span></div>
+  <div class="st" data-pf-id="s2_s3" data-pf-noovl="s2_s"><b data-pf-id="s2_s3v">1.2B</b><span data-pf-id="s2_s3l" data-pf-long="Events processed every day">Events/day</span></div>
+  <div class="st" data-pf-id="s2_s4" data-pf-noovl="s2_s"><b data-pf-id="s2_s4v">180</b><span data-pf-id="s2_s4l">Regions</span></div>
+</section>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

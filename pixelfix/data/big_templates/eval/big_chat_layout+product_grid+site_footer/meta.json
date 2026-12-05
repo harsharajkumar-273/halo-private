@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "chat_layout",
+    "product_grid",
+    "site_footer"
+  ],
+  "split": "eval"
+}

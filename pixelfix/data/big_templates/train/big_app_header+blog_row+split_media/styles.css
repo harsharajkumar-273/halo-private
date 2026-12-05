@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s0 .ah { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #e5e7eb; }
+.pf-s0 .search { width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+.pf-s0 .acts { display: flex; gap: 12px; min-width: 0; }
+.pf-s0 .acts a { overflow-wrap: anywhere; }
+@media (min-width: 900px) {
+  .pf-s0 .ah { display: grid; grid-template-columns: 220px minmax(0, 1fr) 220px; align-items: center; gap: 24px; }
+  .pf-s0 .acts { justify-content: flex-end; }
+}
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s1 .row { display: flex; gap: 16px; max-width: 720px; margin: 24px auto; padding: 0 16px; }
+.pf-s1 .thumb { flex: 0 0 280px; height: 160px; border-radius: 10px; background: #fde68a; }
+.pf-s1 .txt { flex: 1 1 auto; min-width: 200px; }
+.pf-s1 .txt h3 { margin: 0 0 6px; overflow-wrap: anywhere; }
+.pf-s1 .txt p { margin: 0; color: #4b5563; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .pf-s1 .row { flex-direction: column; }
+  .pf-s1 .thumb { flex-basis: auto; }
+}
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .split { display: flex; align-items: center; gap: 32px; max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
+.pf-s2 .pic { flex: 0 0 320px; height: 220px; border-radius: 16px; background: linear-gradient(135deg, #93c5fd, #c4b5fd); }
+.pf-s2 .copy { flex: 1 1 auto; min-width: 220px; }
+.pf-s2 .copy h2 { margin: 0 0 8px; overflow-wrap: anywhere; }
+.pf-s2 .copy p { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .pf-s2 .split { flex-direction: column; align-items: stretch; }
+  .pf-s2 .pic { flex-basis: auto; }
+}

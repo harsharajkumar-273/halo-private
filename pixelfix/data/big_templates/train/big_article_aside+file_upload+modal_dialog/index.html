@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<div class="layout" data-pf-id="s0_layout">
+  <article class="post" data-pf-id="s0_post" data-pf-noovl="s0_l">
+    <h1 data-pf-id="s0_ph" data-pf-long="Why we rewrote our ingestion pipeline in a single quarter">Rewriting ingestion</h1>
+    <p data-pf-id="s0_pp" data-pf-long="The old pipeline buffered every event in memory before flushing, which meant a single slow consumer could stall the whole fleet for minutes at a time.">The old pipeline buffered too much.</p>
+  </article>
+  <aside class="aside" data-pf-id="s0_aside" data-pf-noovl="s0_l">
+    <h2 data-pf-id="s0_ah">Related</h2>
+    <a data-pf-id="s0_al1" data-pf-long="Backpressure in streaming systems, explained">Backpressure</a>
+    <a data-pf-id="s0_al2">Batching</a>
+  </aside>
+</div>
+</section>
+<section class="pf-s1">
+<section class="up" data-pf-id="s1_up">
+  <div class="drop" data-pf-id="s1_drop">
+    <p data-pf-id="s1_drop_text" data-pf-long="Drag CSV, JSON or Parquet files here, up to two gigabytes each, or choose them from your computer">Drag files here</p>
+    <button data-pf-id="s1_browse" data-pf-long="Choose files from your computer">Browse</button>
+  </div>
+  <div class="file" data-pf-id="s1_file1" data-pf-noovl="s1_f"><span data-pf-id="s1_f1name" data-pf-noovl="s1_fx" data-pf-long="customer_transactions_2026_q3_cleaned_final_v2.parquet">data.csv</span><span data-pf-id="s1_f1size" data-pf-noovl="s1_fx">1.2 MB</span></div>
+</section>
+</section>
+<section class="pf-s2">
+<main class="page">
+  <button class="open" data-pf-id="s2_open" data-pf-toggle="s2_dialog" data-pf-long="Open the account deletion confirmation">Delete account</button>
+  <div class="dialog" data-pf-id="s2_dialog" hidden>
+    <h2 data-pf-id="s2_d_title" data-pf-noovl="s2_d" data-pf-long="Permanently delete your account and all associated data?">Delete account?</h2>
+    <p data-pf-id="s2_d_text" data-pf-noovl="s2_d" data-pf-long="This removes every project, invoice and API key in this workspace. Team members lose access immediately and this cannot be undone.">This cannot be undone.</p>
+    <div class="d_actions" data-pf-id="s2_d_actions" data-pf-noovl="s2_d">
+      <button data-pf-id="s2_cancel" data-pf-noovl="s2_a">Cancel</button>
+      <button class="danger" data-pf-id="s2_confirm" data-pf-noovl="s2_a" data-pf-long="Yes, permanently delete everything">Delete</button>
+    </div>
+  </div>
+</main>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

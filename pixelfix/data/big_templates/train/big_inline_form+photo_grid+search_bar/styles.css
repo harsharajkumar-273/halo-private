@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s0 .inl { display: grid; grid-template-columns: 160px 320px; gap: 12px 16px; align-items: center; justify-content: center; padding: 24px 16px; }
+.pf-s0 .inl label { min-width: 0; overflow-wrap: anywhere; }
+.pf-s0 .inl input { width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+.pf-s0 .inl button { grid-column: 2; justify-self: start; padding: 8px 16px; }
+@media (max-width: 560px) {
+  .pf-s0 .inl { grid-template-columns: minmax(0, 1fr); }
+  .pf-s0 .inl button { grid-column: 1; }
+}
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s1 .pg { display: grid; grid-template-columns: repeat(4, 160px); justify-content: center; gap: 12px; padding: 24px 16px; }
+.pf-s1 .pg figure { margin: 0; min-width: 0; }
+.pf-s1 .ph { height: 120px; border-radius: 8px; background: #bbf7d0; }
+.pf-s1 .pg figcaption { margin-top: 4px; font-size: .875rem; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .pf-s1 .pg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .top { padding: 16px; background: #eef2ff; }
+.pf-s2 .search { display: flex; flex-wrap: wrap; gap: 8px; max-width: 760px; margin: 0 auto; }
+.pf-s2 .q { flex: 1 1 220px; min-width: 0; padding: 10px 12px; border: 1px solid #c7d2fe; border-radius: 8px; font: inherit; }
+.pf-s2 .search select { flex: 0 0 auto; padding: 10px; border-radius: 8px; border: 1px solid #c7d2fe; font: inherit; }
+.pf-s2 .search button { flex: 0 1 auto; min-width: 0; padding: 10px 16px; border: 0; border-radius: 8px; background: #4338ca; color: #fff; font: inherit; overflow-wrap: anywhere; }
+.pf-s2 .hint { max-width: 760px; margin: 8px auto 0; font-size: .875rem; color: #4338ca; overflow-wrap: anywhere; }

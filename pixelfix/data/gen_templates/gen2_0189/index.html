@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="dh" data-pf-id="dh">
+  <div class="brand" data-pf-id="brand" data-pf-noovl="hdr">
+    <div class="mark" data-pf-id="mark">AA</div>
+    <div class="btxt" data-pf-id="btxt">
+      <div class="btitle" data-pf-id="btitle" data-pf-long="Acme Analytics — Production Workspace">Acme Analytics</div>
+      <div class="bsub" data-pf-id="bsub" data-pf-long="Production workspace · last synced 4 minutes ago">Production · synced 4m ago</div>
+    </div>
+  </div>
+  <div class="actions" data-pf-id="actions" data-pf-noovl="hdr">
+    <button class="btn" type="button" data-pf-id="tgl" data-pf-toggle="filters" data-pf-long="Filters and saved views">Filters</button>
+    <button class="btn primary" type="button" data-pf-id="newbtn" data-pf-long="New report">New report</button>
+  </div>
+  <div class="filters" data-pf-id="filters" data-pf-noovl="hdr" hidden>
+    <div class="frow" data-pf-id="frow">
+      <span class="chip" data-pf-id="frange" data-pf-noovl="fl" data-pf-long="Range: last 7 days (rolling window)">Range: last 7 days</span>
+      <span class="chip" data-pf-id="fregion" data-pf-noovl="fl" data-pf-long="Region: all regions including EU and APAC">Region: all regions</span>
+    </div>
+  </div>
+</header>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

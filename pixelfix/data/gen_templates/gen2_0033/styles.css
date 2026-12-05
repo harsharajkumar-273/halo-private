@@ -1,0 +1,76 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.cta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px;
+  border-radius: 16px;
+  background: #111827;
+  color: #f9fafb;
+  box-sizing: border-box;
+}
+.cta-text,
+.cta-act,
+.cta-more {
+  min-width: 0;
+}
+.cta h2 {
+  margin: 0 0 8px;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.cta p {
+  margin: 0;
+  color: #cbd5e1;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.cta-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.cta button {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 12px 20px;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.cta-go {
+  background: #f59e0b;
+  color: #111827;
+  border: 1px solid #f59e0b;
+}
+.cta-tgl {
+  background: transparent;
+  color: #e5e7eb;
+  border: 1px solid #4b5563;
+}
+.cta button:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+.cta-more {
+  grid-column: 1 / -1;
+  padding-top: 12px;
+  border-top: 1px solid #374151;
+}
+@media (min-width: 720px) {
+  .cta {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    align-items: center;
+    padding: 28px 32px;
+  }
+  .cta-act {
+    justify-content: flex-end;
+  }
+}

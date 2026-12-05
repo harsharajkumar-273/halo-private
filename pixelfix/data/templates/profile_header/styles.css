@@ -1,0 +1,9 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.profile { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 24px 16px; max-width: 960px; margin: 0 auto; }
+.pic { flex: 0 0 72px; height: 72px; border-radius: 50%; background: #86efac; }
+.who { flex: 1 1 220px; min-width: 0; }
+.who h1 { margin: 0; font-size: 1.5rem; overflow-wrap: anywhere; }
+.who p { margin: 4px 0 0; color: #6b7280; overflow-wrap: anywhere; }
+.pbtns { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.pbtns button { min-width: 0; padding: 8px 16px; border: 1px solid #d1d5db; border-radius: 999px; background: #fff; font: inherit; overflow-wrap: anywhere; }

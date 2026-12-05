@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s0 .chat { display: flex; flex-direction: column; gap: 8px; max-width: 560px; margin: 0 auto; padding: 16px; }
+.pf-s0 .bubble { max-width: 80%; padding: 10px 14px; border-radius: 16px; line-height: 1.4; overflow-wrap: anywhere; }
+.pf-s0 .them { align-self: flex-start; background: #f3f4f6; }
+.pf-s0 .me { align-self: flex-end; background: #2563eb; color: #fff; }
+.pf-s0 .composer { display: flex; gap: 8px; margin-top: 8px; }
+.pf-s0 .composer input { flex: 1 1 auto; min-width: 0; padding: 10px; border: 1px solid #d1d5db; border-radius: 999px; font: inherit; }
+.pf-s0 .composer button { flex: 0 1 auto; min-width: 0; padding: 10px 16px; border: 0; border-radius: 999px; background: #2563eb; color: #fff; font: inherit; overflow-wrap: anywhere; }
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s1 .inl { display: grid; grid-template-columns: 160px 320px; gap: 12px 16px; align-items: center; justify-content: center; padding: 24px 16px; }
+.pf-s1 .inl label { min-width: 0; overflow-wrap: anywhere; }
+.pf-s1 .inl input { width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+.pf-s1 .inl button { grid-column: 2; justify-self: start; padding: 8px 16px; }
+@media (max-width: 560px) {
+  .pf-s1 .inl { grid-template-columns: minmax(0, 1fr); }
+  .pf-s1 .inl button { grid-column: 1; }
+}
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .pd { display: flex; flex-direction: column; gap: 16px; max-width: 1100px; margin: 0 auto; padding: 16px; }
+.pf-s2 .gallery { height: 260px; border-radius: 12px; background: #e0e7ff; }
+.pf-s2 .info { min-width: 0; }
+.pf-s2 .info h1 { margin: 0 0 8px; font-size: 1.5rem; overflow-wrap: anywhere; }
+.pf-s2 .info p { overflow-wrap: anywhere; }
+@media (min-width: 820px) {
+  .pf-s2 .pd { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 32px; }
+  .pf-s2 .gallery { height: 400px; }
+}

@@ -1,0 +1,44 @@
+/* Source: https://github.com/mdn/css-examples/blob/65b08d2236b304d50d28a807a48c35f6889d902d/flexbox/use-cases/cards.html (CC0-1.0); converted for PixelFix */
+body {
+        font:
+          1.2em Helvetica,
+          Arial,
+          sans-serif;
+        margin: 20px;
+        padding: 0;
+      }
+      section {
+        width: 90%;
+        max-width: 700px;
+        border: 1px solid #4d4e53;
+        border-radius: 2px;
+        padding: 10px 14px 10px 10px;
+        margin-bottom: 10px;
+      }
+      section input {
+        display: block;
+        margin: 5px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        grid-gap: 10px;
+      }
+      .card {
+        border: 2px solid rgb(96 139 168);
+        border-radius: 5px;
+      }
+      .card .content {
+        padding: 10px;
+      }
+      .card footer {
+        background-color: rgb(96 139 168 / 0.2);
+        padding: 10px;
+      }
+.card {
+  display: flex;
+  flex-direction: column;
+}
+.card .content {
+  flex: 1 1 auto;
+}

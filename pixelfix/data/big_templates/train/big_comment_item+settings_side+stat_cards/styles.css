@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s0 .comment { display: flex; gap: 12px; max-width: 640px; margin: 24px auto; padding: 0 16px; }
+.pf-s0 .av { flex: 0 0 40px; height: 40px; border-radius: 50%; background: #fdba74; }
+.pf-s0 .main { flex: 1 1 auto; min-width: 0; }
+.pf-s0 .meta { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: .875rem; }
+.pf-s0 .meta strong, .pf-s0 .meta time { overflow-wrap: anywhere; min-width: 0; }
+.pf-s0 .meta time { color: #6b7280; }
+.pf-s0 .main p { margin: 6px 0; overflow-wrap: anywhere; }
+.pf-s0 .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf-s0 .acts button { min-width: 0; padding: 4px 10px; border: 1px solid #e5e7eb; border-radius: 6px; background: #fff; font: inherit; font-size: .875rem; overflow-wrap: anywhere; }
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s1 .set { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+.pf-s1 .snav { display: flex; gap: 12px; min-width: 0; }
+.pf-s1 .snav a { overflow-wrap: anywhere; }
+.pf-s1 .panel { min-width: 0; }
+.pf-s1 .panel h2 { margin: 0 0 8px; overflow-wrap: anywhere; }
+.pf-s1 .panel p { overflow-wrap: anywhere; }
+@media (min-width: 768px) {
+  .pf-s1 .set { flex-direction: row; align-items: flex-start; }
+  .pf-s1 .snav { flex: 0 0 200px; flex-direction: column; }
+  .pf-s1 .panel { flex: 0 1 480px; }
+}
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .stats { display: flex; flex-wrap: wrap; gap: 12px; padding: 16px; }
+.pf-s2 .stat { flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; }
+.pf-s2 .label { font-size: .8rem; color: #166534; text-transform: uppercase; letter-spacing: .04em; overflow-wrap: anywhere; }
+.pf-s2 .num { font-size: 1.75rem; font-weight: 700; color: #14532d; }

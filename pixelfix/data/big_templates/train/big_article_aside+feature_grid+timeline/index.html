@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<div class="layout" data-pf-id="s0_layout">
+  <article class="post" data-pf-id="s0_post" data-pf-noovl="s0_l">
+    <h1 data-pf-id="s0_ph" data-pf-long="Why we rewrote our ingestion pipeline in a single quarter">Rewriting ingestion</h1>
+    <p data-pf-id="s0_pp" data-pf-long="The old pipeline buffered every event in memory before flushing, which meant a single slow consumer could stall the whole fleet for minutes at a time.">The old pipeline buffered too much.</p>
+  </article>
+  <aside class="aside" data-pf-id="s0_aside" data-pf-noovl="s0_l">
+    <h2 data-pf-id="s0_ah">Related</h2>
+    <a data-pf-id="s0_al1" data-pf-long="Backpressure in streaming systems, explained">Backpressure</a>
+    <a data-pf-id="s0_al2">Batching</a>
+  </aside>
+</div>
+</section>
+<section class="pf-s1">
+<section class="features" data-pf-id="s1_features">
+  <div class="f" data-pf-id="s1_f1" data-pf-noovl="s1_f"><div class="icon"></div><h3 data-pf-id="s1_f1h" data-pf-long="Automatic retries with exponential backoff">Retries</h3><p data-pf-id="s1_f1p" data-pf-long="Failed deliveries are retried for up to seventy-two hours with jitter, so brief outages never lose events.">Never lose an event.</p></div>
+  <div class="f" data-pf-id="s1_f2" data-pf-noovl="s1_f"><div class="icon"></div><h3 data-pf-id="s1_f2h" data-pf-long="Signed payloads and replay protection">Security</h3><p data-pf-id="s1_f2p" data-pf-long="Every request carries an HMAC signature and timestamp so receivers can reject tampered or replayed messages.">Signed requests.</p></div>
+  <div class="f" data-pf-id="s1_f3" data-pf-noovl="s1_f"><div class="icon"></div><h3 data-pf-id="s1_f3h" data-pf-long="Searchable delivery logs for ninety days">Logs</h3><p data-pf-id="s1_f3p" data-pf-long="Inspect the exact request and response for every attempt, filter by status code, and replay any delivery.">Inspect every attempt.</p></div>
+</section>
+</section>
+<section class="pf-s2">
+<ol class="tl" data-pf-id="s2_tl">
+  <li class="ev" data-pf-id="s2_e1" data-pf-noovl="s2_e"><span class="date" data-pf-id="s2_e1d">09:02</span><span class="what" data-pf-id="s2_e1w" data-pf-long="Alert fired: p99 latency above 2 seconds on the checkout service in eu-west">Alert fired</span></li>
+  <li class="ev" data-pf-id="s2_e2" data-pf-noovl="s2_e"><span class="date" data-pf-id="s2_e2d">09:05</span><span class="what" data-pf-id="s2_e2w" data-pf-long="Incident declared and on-call engineer paged; status page updated">Incident declared</span></li>
+  <li class="ev" data-pf-id="s2_e3" data-pf-noovl="s2_e"><span class="date" data-pf-id="s2_e3d">09:41</span><span class="what" data-pf-id="s2_e3w" data-pf-long="Bad deploy rolled back; latency recovered to normal within four minutes">Rolled back</span></li>
+</ol>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

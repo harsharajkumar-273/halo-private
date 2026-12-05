@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="dh" data-pf-id="dh">
+  <div class="dh-brand" data-pf-id="brand" data-pf-noovl="hd">
+    <span class="dh-logo">N</span>
+    <span class="dh-name" data-pf-id="name" data-pf-long="Northwind Analytics Platform">Northwind</span>
+  </div>
+  <nav class="dh-nav" data-pf-id="nav" data-pf-noovl="hd">
+    <a class="dh-link" data-pf-id="nv1">Overview</a>
+    <a class="dh-link" data-pf-id="nv2" data-pf-long="Reports and saved segments">Reports</a>
+    <a class="dh-link" data-pf-id="nv3">Billing</a>
+  </nav>
+  <div class="dh-actions" data-pf-id="acts" data-pf-noovl="hd">
+    <span class="dh-ws" data-pf-id="ws" data-pf-long="Workspace: Acme International (production)">Acme</span>
+    <button class="dh-btn" type="button" data-pf-id="tgl" data-pf-toggle="acct">Account</button>
+  </div>
+  <div class="dh-menu" data-pf-id="acct" hidden>
+    <div class="dh-menu-row">
+      <p class="dh-menu-lead" data-pf-id="acctp" data-pf-long="Signed in as dana.reyes@northwind.example with full admin access to this workspace.">Signed in as dana.reyes@northwind.example</p>
+      <a class="dh-menu-link" data-pf-id="acct1" data-pf-long="Manage your profile, password and notification settings">Profile</a>
+      <a class="dh-menu-link" data-pf-id="acct2">Sign out</a>
+    </div>
+  </div>
+</header>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

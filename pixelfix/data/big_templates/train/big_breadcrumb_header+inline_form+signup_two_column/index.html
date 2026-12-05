@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<header class="ph" data-pf-id="s0_ph">
+  <nav class="crumbs" data-pf-id="s0_crumbs" data-pf-noovl="s0_p">
+    <a data-pf-id="s0_b1" data-pf-noovl="s0_b">Home</a><span>/</span>
+    <a data-pf-id="s0_b2" data-pf-noovl="s0_b" data-pf-long="Infrastructure and platform services">Services</a><span>/</span>
+    <span data-pf-id="s0_b3" data-pf-noovl="s0_b" data-pf-long="payments-gateway-production-eu-west">payments</span>
+  </nav>
+  <div class="titlebar" data-pf-id="s0_titlebar" data-pf-noovl="s0_p">
+    <h1 data-pf-id="s0_svc" data-pf-noovl="s0_t" data-pf-long="payments-gateway-production-eu-west">payments</h1>
+    <button data-pf-id="s0_deploy" data-pf-noovl="s0_t" data-pf-long="Deploy the latest build to production">Deploy</button>
+  </div>
+</header>
+</section>
+<section class="pf-s1">
+<form class="inl" data-pf-id="s1_inl">
+  <label data-pf-id="s1_nl" data-pf-noovl="s1_r1">Full name</label><input data-pf-id="s1_ni" data-pf-noovl="s1_r1">
+  <label data-pf-id="s1_el" data-pf-noovl="s1_r2" data-pf-long="Work email address (we never share it)">Email</label><input data-pf-id="s1_ei" data-pf-noovl="s1_r2">
+  <button data-pf-id="s1_go" type="button">Save</button>
+</form>
+</section>
+<section class="pf-s2">
+<main class="signup" data-pf-id="s2_signup">
+  <section class="pitch" data-pf-id="s2_pitch" data-pf-noovl="s2_cols">
+    <h1 data-pf-id="s2_headline" data-pf-long="Ship faster with automated release notes for every team">Ship faster</h1>
+    <p data-pf-id="s2_sub" data-pf-long="Connect your repository and we draft clear, accurate release notes from every merged pull request, ready to review and publish.">Release notes, written for you.</p>
+  </section>
+  <form class="form" data-pf-id="s2_form" data-pf-noovl="s2_cols" onsubmit="return false">
+    <input data-pf-id="s2_name" placeholder="Name">
+    <input data-pf-id="s2_mail" placeholder="Email">
+    <button data-pf-id="s2_cta" data-pf-long="Create your free account today">Create account</button>
+  </form>
+</main>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

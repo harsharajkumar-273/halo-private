@@ -1,0 +1,9 @@
+/* Source: https://github.com/mdn/css-examples/blob/65b08d2236b304d50d28a807a48c35f6889d902d/learn/media-queries/and.html (CC0-1.0); converted for PixelFix */
+html {
+        font-size: 1em;
+      }
+      @media screen and (min-width: 600px) and (orientation: landscape) {
+        body {
+          color: blue;
+        }
+      }

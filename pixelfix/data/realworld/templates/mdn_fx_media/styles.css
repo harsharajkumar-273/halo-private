@@ -1,0 +1,39 @@
+/* Source: https://github.com/mdn/css-examples/blob/65b08d2236b304d50d28a807a48c35f6889d902d/flexbox/use-cases/media.html (CC0-1.0); converted for PixelFix */
+body {
+        font:
+          1.2em Helvetica,
+          Arial,
+          sans-serif;
+        margin: 20px;
+        padding: 0;
+      }
+      section {
+        width: 90%;
+        max-width: 700px;
+        border: 1px solid #4d4e53;
+        border-radius: 2px;
+        padding: 10px 14px 10px 10px;
+        margin-bottom: 10px;
+      }
+      section input {
+        display: block;
+        margin: 5px;
+      }
+      .media {
+        width: 500px;
+        border: 2px dotted rgb(96 139 168);
+      }
+      .media .image {
+        margin: 0 10px 0 0;
+      }
+img {
+  max-width: 100%;
+}
+.media {
+  display: flex;
+  align-items: flex-start;
+}
+.media .content {
+  flex: 1;
+  padding: 10px;
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="poll" data-pf-id="poll">
+  <div class="poll-head" data-pf-id="head">
+    <h2 class="poll-title" data-pf-id="q" data-pf-noovl="h" data-pf-long="Which day works best for the quarterly team offsite?">Offsite day</h2>
+    <span class="poll-meta" data-pf-id="meta" data-pf-noovl="h" data-pf-long="14 of 22 people have voted · poll closes Friday at noon">14 of 22 voted</span>
+  </div>
+  <div class="split" data-pf-id="split">
+    <div class="col" data-pf-id="colA">
+      <ul class="opts">
+        <li data-pf-id="o1">
+          <div class="row">
+            <span class="opt-name" data-pf-id="o1n" data-pf-noovl="r1" data-pf-long="Thursday, 14 March — main conference room">Thu 14 Mar</span>
+            <span class="opt-val" data-pf-id="o1v" data-pf-noovl="r1">48%</span>
+          </div>
+          <div class="bar"><span class="fill f48"></span></div>
+        </li>
+        <li data-pf-id="o2">
+          <div class="row">
+            <span class="opt-name" data-pf-id="o2n" data-pf-noovl="r2" data-pf-long="Friday, 15 March — off-site at the harbour studio">Fri 15 Mar</span>
+            <span class="opt-val" data-pf-id="o2v" data-pf-noovl="r2">32%</span>
+          </div>
+          <div class="bar"><span class="fill f32"></span></div>
+        </li>
+        <li data-pf-id="o3">
+          <div class="row">
+            <span class="opt-name" data-pf-noovl="r3" data-pf-long="Monday, 18 March — remote only">Mon 18 Mar</span>
+            <span class="opt-val" data-pf-noovl="r3">20%</span>
+          </div>
+          <div class="bar"><span class="fill f20"></span></div>
+        </li>
+      </ul>
+    </div>
+    <div class="col" data-pf-id="colB">
+      <button class="tgl" type="button" data-pf-id="tgl" data-pf-toggle="voters" data-pf-long="Show everyone who has voted so far">Show voters</button>
+      <ul class="voters" data-pf-id="voters" hidden>
+        <li class="vrow" data-pf-id="v1">
+          <span class="vname" data-pf-id="v1n" data-pf-noovl="v1" data-pf-long="Alexandra Kowalczyk">A. Kowalczyk</span>
+          <span class="vdate" data-pf-id="v1d" data-pf-noovl="v1">Mar 2</span>
+        </li>
+        <li class="vrow">
+          <span class="vname" data-pf-noovl="v2" data-pf-long="Bartholomew Okonkwo-Ferreira">B. Okonkwo</span>
+          <span class="vdate" data-pf-noovl="v2">Mar 3</span>
+        </li>
+        <li class="vrow">
+          <span class="vname" data-pf-noovl="v3" data-pf-long="Chen Wei-Ling">Chen W.</span>
+          <span class="vdate" data-pf-noovl="v3">Mar 4</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

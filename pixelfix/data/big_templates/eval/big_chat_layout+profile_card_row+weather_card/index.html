@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<div class="cl" data-pf-id="s0_cl">
+  <ul class="rooms" data-pf-id="s0_rooms" data-pf-noovl="s0_c"><li data-pf-id="s0_rm1">#general</li><li data-pf-id="s0_rm2" data-pf-long="#incident-2291-payments-latency">#incidents</li></ul>
+  <section class="conv" data-pf-id="s0_conv" data-pf-noovl="s0_c">
+    <p data-pf-id="s0_msg1" data-pf-long="Deploy 4812 is rolling back; error rate on checkout crossed two percent at 14:02.">Rolling back deploy.</p>
+    <input data-pf-id="s0_compose" placeholder="Message">
+  </section>
+</div>
+</section>
+<section class="pf-s1">
+<section class="pcr" data-pf-id="s1_pcr">
+  <div class="av" data-pf-id="s1_av" data-pf-noovl="s1_p"></div>
+  <div class="who" data-pf-id="s1_who" data-pf-noovl="s1_p">
+    <h2 data-pf-id="s1_nm" data-pf-long="Dr. Oluwaseun Adeyemi-Lindqvist">Seun Adeyemi</h2>
+    <p data-pf-id="s1_bio" data-pf-long="Works on compilers, garbage collectors and, on weekends, very slow bread.">Compilers and bread.</p>
+  </div>
+  <button class="fol" data-pf-id="s1_fol" data-pf-noovl="s1_p" type="button">Follow</button>
+</section>
+</section>
+<section class="pf-s2">
+<article class="weather" data-pf-id="s2_weather">
+  <div class="now" data-pf-id="s2_now" data-pf-noovl="s2_w"><span class="temp" data-pf-id="s2_temp">14°</span><span data-pf-id="s2_city" data-pf-long="Rotterdam, South Holland, Netherlands">Rotterdam</span></div>
+  <ul class="days" data-pf-id="s2_days" data-pf-noovl="s2_w">
+    <li data-pf-id="s2_d1" data-pf-noovl="s2_d"><span data-pf-id="s2_d1n" data-pf-long="Tomorrow">Tue</span> 12°</li>
+    <li data-pf-id="s2_d2" data-pf-noovl="s2_d"><span data-pf-id="s2_d2n" data-pf-long="Wednesday">Wed</span> 9°</li>
+    <li data-pf-id="s2_d3" data-pf-noovl="s2_d"><span data-pf-id="s2_d3n" data-pf-long="Thursday">Thu</span> 11°</li>
+  </ul>
+</article>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

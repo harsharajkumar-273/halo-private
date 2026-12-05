@@ -1,0 +1,46 @@
+{
+  "seed": 7,
+  "params": {
+    "fixed_width": 580,
+    "min_width": 468,
+    "clip_width": 188,
+    "pad": 24,
+    "neg_inline": 72,
+    "unbounded": 728,
+    "neg_top": 64,
+    "fixed_height": 12,
+    "shift": 48,
+    "rigid_col": 272,
+    "row_min": 572,
+    "autofill_min": 364,
+    "grid_cols": 4,
+    "grid_col_w": 252
+  },
+  "tasks": 290,
+  "dropped_identical_to_bench": 72,
+  "templates": 50,
+  "by_class": {
+    "overflow": 168,
+    "responsive": 18,
+    "overlap": 104
+  },
+  "by_mutation": {
+    "overflow/content_box_100": 24,
+    "overflow/fixed_width": 23,
+    "overflow/media_unbounded": 7,
+    "overflow/min_width": 24,
+    "overflow/negative_inline_margin": 30,
+    "overflow/no_shrink": 3,
+    "overflow/nowrap_clip": 48,
+    "overflow/vw_width": 9,
+    "overlap/absolute_pin": 8,
+    "overlap/fixed_height": 26,
+    "overlap/fixed_position": 14,
+    "overlap/grid_same_cell": 2,
+    "overlap/negative_margin": 35,
+    "overlap/transform_shift": 19,
+    "responsive/autofill_min_too_large": 3,
+    "responsive/breakpoint_shift_rigid": 9,
+    "responsive/grid_fixed_columns": 6
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "inline_form",
+    "photo_grid",
+    "search_bar"
+  ],
+  "split": "train"
+}

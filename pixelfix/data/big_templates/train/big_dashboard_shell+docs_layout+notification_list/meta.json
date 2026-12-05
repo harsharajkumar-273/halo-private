@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "dashboard_shell",
+    "docs_layout",
+    "notification_list"
+  ],
+  "split": "train"
+}

@@ -1,0 +1,134 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.bill {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 24px;
+  box-sizing: border-box;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 28px);
+  color: #111827;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.45;
+}
+
+.side {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 20px;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  align-self: start;
+}
+
+.side-h {
+  margin: 0 0 14px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b7280;
+  overflow-wrap: anywhere;
+}
+
+.lbl {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #6b7280;
+  overflow-wrap: anywhere;
+}
+
+.val {
+  margin: 2px 0 14px;
+  font-size: 1.25rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.brk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.bk {
+  min-width: 0;
+  font-size: 0.8125rem;
+  color: #374151;
+  overflow-wrap: anywhere;
+}
+
+.bk.num {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.main {
+  min-width: 0;
+}
+
+.main-h {
+  margin: 0 0 10px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  min-width: 0;
+  padding: 12px 0;
+  border-top: 1px solid #eef2f7;
+}
+
+.date {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 0.8125rem;
+  color: #6b7280;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.desc {
+  flex: 1 1 130px;
+  min-width: 0;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.amt {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.tot {
+  border-top: 2px solid #e5e7eb;
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .bill {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

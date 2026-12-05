@@ -1,0 +1,27 @@
+/* Source: https://github.com/mdn/css-examples/blob/65b08d2236b304d50d28a807a48c35f6889d902d/css-cookbook/columns-grid--download.html (CC0-1.0); converted for PixelFix */
+body {
+        background-color: #fff;
+        color: #333;
+        font:
+          1.2em / 1.5 Helvetica Neue,
+          Helvetica,
+          Arial,
+          sans-serif;
+        padding: 0;
+        margin: 0;
+      }
+      .container {
+        border: 2px solid rgb(75 70 74);
+        border-radius: 0.5em;
+        padding: 20px;
+        width: 500px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-gap: 20px;
+      }
+      .container > * {
+        padding: 10px;
+        border: 2px solid rgb(95 97 110);
+        border-radius: 0.5em;
+        margin: 0;
+      }

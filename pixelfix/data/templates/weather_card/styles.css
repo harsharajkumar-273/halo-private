@@ -1,0 +1,8 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.weather { max-width: 420px; margin: 24px auto; padding: 20px; border-radius: 16px; background: linear-gradient(160deg, #60a5fa, #1e3a8a); color: #fff; }
+.now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
+.now span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.temp { font-size: 3rem; font-weight: 700; }
+.days { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 16px 0 0; padding: 0; }
+.days li { flex: 1 1 80px; min-width: 0; padding: 8px; border-radius: 8px; background: rgba(255,255,255,.15); text-align: center; overflow-wrap: anywhere; }

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelFix: budget confound</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a research-results page, clinical and exact; the finding is the title.
+   IDEA: a lab notebook's figure plate: one headline chart, then the specimen (one real episode) under glass.
+   PICTURE: paired bars per model (success vs wasted turns), then a turn-by-turn strip and live page previews.
+   COLOUR and TYPE: white / plum-black night ground; blue = default reasoning, orange = low effort; Inter Tight + Inter.
+   LAYOUT: title + key figures, chart at full width, episode strips, previews in a row, method and reproduce last. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a0f1f);--ink:light-dark(#16121a,#f3eef5);--mut:light-dark(#5f5866,#b3a8ba);
+--line:light-dark(#e6e1ea,#3a2b42);--card:light-dark(#f7f5f9,#24162b);--def:light-dark(#257de0,#338ced);--low:light-dark(#f47230,#e76624);
+--bad:light-dark(#c9c2cf,#5b4a64)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font:300 clamp(32px,5vw,52px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 16px;text-wrap:balance;max-width:20ch}
+h2{font:500 26px/1.15 "Inter Tight",Inter,sans-serif;margin:0 0 8px;text-wrap:balance}
+p{max-width:70ch;margin:0 0 12px}.mut{color:var(--mut)}.small{font-size:13px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;margin:28px 0 8px;border-top:1px solid var(--line);padding-top:20px}
+.fig1 b{display:block;font:300 clamp(32px,4vw,44px)/1 "Inter Tight",sans-serif;white-space:nowrap}.fig1 span{color:var(--mut);font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tabs button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--def);outline-offset:2px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;align-items:center;padding:5px 0}
+.row .lab{font-size:14px;line-height:1.25}.row .lab em{display:block;font-style:normal;color:var(--mut);font-size:13px}
+.track{position:relative;height:22px}.bar{height:100%;border-radius:0 4px 4px 0;min-width:2px;position:relative;cursor:default}
+.bar span{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);font-size:13px;white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}
+.na{font-size:13px;color:var(--mut)}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;max-width:260px;z-index:9}
+.strip{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 92px;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.cells{display:flex;gap:2px}
+.cell{flex:1 1 0;max-width:64px;height:44px;border-radius:4px;border:0;font:500 10.5px Inter,sans-serif;color:#fff;cursor:pointer;padding:0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cell.ok{background:var(--def)}.cell.low{background:var(--low)}
+.cell.waste{background:repeating-linear-gradient(45deg,var(--bad) 0 5px,transparent 5px 9px);color:var(--ink);outline:1px solid var(--bad);outline-offset:-1px}
+.cell[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.res{font-size:14px;font-weight:600;text-align:right;white-space:nowrap}.res.f{color:var(--mut);font-weight:500}
+.detail{background:var(--card);border-radius:8px;padding:14px 16px;margin-top:14px;font-size:14px}
+.detail pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.45 ui-monospace,Menlo,monospace;margin:6px 0 10px;max-height:220px;overflow:auto}
+.prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;margin-top:16px}
+.shot{width:calc(375px * var(--k,.66) + 2px);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.shot iframe{width:375px;height:640px;border:0;transform:scale(var(--k,.66));transform-origin:0 0;display:block}
+.frame{height:calc(640px * var(--k,.66));overflow:hidden}
+.cap{font-size:14px;margin:8px 0 0}.cap b{display:block}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left;white-space:normal}
+pre.code{background:var(--card);border-radius:8px;padding:14px;font:13px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto}
+details{margin-top:14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.row,.strip{grid-template-columns:minmax(0,1fr)}.res{text-align:left}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+<h1>A one-line inference setting beat 25 steps of browser-rewarded RL</h1>
+<p class="mut">PixelFix trains Gemma 4 26B-A4B to repair CSS layout bugs, rewarded in a real browser. RL helped, and much of that help coincided with the model wasting fewer turns on an exhausted reply budget. Setting low reasoning effort with a thinking cap, with no training, did far better.</p>
+<div class="figs">
+<div class="fig1"><b>25.8% → 48–64%</b><span>Held-out success on big multi-bug pages, base model, default → low effort with thinking cap, across four evaluation runs (+23 to +38 pts)</span></div>
+<div class="fig1"><b>29.7%</b><span>Best RL policy after 25 GRPO steps at default effort, same pages</span></div>
+<div class="fig1"><b>36% → 8%</b><span>Turns wasted on empty or cut-off replies, big pages</span></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Success rises as wasted turns fall</h2>
+<p class="mut">Held-out success means the bug is fixed and nothing else broke, under screen widths, text lengths and states the reward never checked. Temperature 0, 10 turns, same serving path for every model.</p>
+<div class="tabs" role="group" aria-label="Evaluation set" id="tabs"></div>
+<div class="legend"><span><i style="background:var(--def)"></i>Default reasoning</span><span><i style="background:var(--low)"></i>Low effort + 1,536-token thinking cap</span></div>
+<div class="charts">
+<div><h3 style="margin:8px 0">Held-out success</h3><div id="c1"></div></div>
+<div><h3 style="margin:8px 0">Wasted turns</h3><div id="c2"></div></div>
+</div>
+<details><summary>Show as a table</summary><div class="scroll"><table id="tbl"></table></div></details>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>One task, seven runs</h2>
+<p id="report" class="mut"></p>
+<p class="small mut">Labels: check = run_checks, render, write = write_file, submit. Each square is one turn. Hatched squares are wasted: an empty reply because reasoning used the whole budget, or a tool call cut off mid-file. Select a square to read the turn.</p>
+<div id="strips"></div>
+<div class="detail" id="detail" aria-live="polite">Select a turn above.</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>The page at 375 px, before and after</h2>
+<p class="mut">Live renders of the files each run left behind. The base model at default effort never wrote a file, so its page is still the broken one.</p>
+<div class="prev" id="prev"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>What this means</h2>
+<p><b>The measured RL advantage does not survive a budget-tuned base.</b> At default effort RL raised big-page success from 25.8% to 29.7% and trimmed wasted turns. Evaluated at low effort, the same step-25 policies score 64.8% (fixed) and 60.9% (sampled) against 64.1% for the untrained model: no detectable improvement, though the intervals (for fixed, −7.0 to +8.6 points) still allow a modest one. These were measured on big pages only so far.</p>
+<p><b>RL trained at low effort shows no detectable gain yet.</b> A 10-step run scores 58.6%, 66.0% and 97.0% against 64.1%, 69.5% and 95.8% for the low-effort base. One seed and ten steps is short, so this is absence of evidence, not proof RL cannot help.</p>
+<p><b>No verifier gaming.</b> No trained episode adds a width-keyed media query, a hiding rule or <code>!important</code>. Fixed and sampled reward conditions do not differ detectably on hard pages; on single-bug pages fixed is ahead (4.8 points, CI −9.0 to −0.6 for sampled minus fixed), where bug reports use the fixed regime's own widths.</p>
+<p><b>Recommendation.</b> Tune the base model's inference budget before training, and report RL gains against that tuned baseline. Still to separate: the effect of reasoning effort from the thinking cap, the reply budget, and whole-file writes.</p>
+<h2 style="margin-top:28px">Reproduce</h2>
+<pre class="code">modal run --detach deploy/modal_halo.py::eval_model                 # base, default effort
+modal run --detach deploy/modal_halo.py::eval_model --low-effort    # base, low effort
+modal run --detach deploy/modal_halo.py::eval_model --run gemma4_fixed_grpo --checkpoint checkpoint-25 --low-effort
+python scripts/compare_evals.py base=DIR fixed=DIR sampled=DIR      # paired template-bootstrap CIs</pre>
+<p class="small mut">One run per configuration, single seed. Step-25 policies at low effort were evaluated on big pages only. Every episode's records are released with the dataset.</p>
+</div></section>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<script src="data.js"></script>
+<script>
+{
+const M=[["base_default","Base","default"],["fixed_default","RL fixed, 25 steps","default"],["sampled_default","RL sampled, 25 steps","default"],
+["base_low","Base","low"],["fixed_low","RL fixed, 25 steps","low"],["sampled_low","RL sampled, 25 steps","low"],["rl_low10","RL sampled, trained low, 10 steps","low"]];
+const SETS=[["big","Big multi-bug pages"],["realworld","Real-world pages"],["single","Single-bug pages"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=x=>(x*100).toFixed(1)+"%";
+let set="big";
+const tabs=document.getElementById("tabs"),tip=document.getElementById("tip");
+tabs.innerHTML=SETS.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===set}">${l}</button>`).join("");
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;set=b.dataset.k;draw()});
+function bars(key,max){return M.map(([id,name,eff])=>{const v=AGG[id]?.[set];
+ const lab=`<div class="lab">${esc(name)}<em>${eff==="low"?"low effort":"default effort"}</em></div>`;
+ if(!v)return `<div class="row">${lab}<div class="na">not evaluated on this set</div></div>`;
+ const w=Math.max(.5,v[key]/max*100);
+ return `<div class="row">${lab}<div class="track"><div class="bar" style="width:${w*.82}%;background:var(--${eff==="low"?"low":"def"})" data-t="${esc(name)}, ${eff} effort: ${key==="success"?"held-out success":"wasted turns"} ${pct(v[key])} · submitted ${pct(v.submitted)} · n=${v.n}"><span>${pct(v[key])}</span></div></div></div>`}).join("")}
+function draw(){
+ for(const b of tabs.children)b.setAttribute("aria-pressed",b.dataset.k===set);
+ document.getElementById("c1").innerHTML=bars("success",1);
+ document.getElementById("c2").innerHTML=bars("wasted",.4);
+ document.getElementById("tbl").innerHTML="<tr><th>Model</th><th>Effort</th><th>Success</th><th>Wasted turns</th><th>Submitted</th><th>Tasks</th></tr>"+
+  M.map(([id,n,e])=>{const v=AGG[id]?.[set];return v?`<tr><td>${esc(n)}</td><td>${e}</td><td>${pct(v.success)}</td><td>${pct(v.wasted)}</td><td>${pct(v.submitted)}</td><td>${v.n}</td></tr>`:""}).join("");
+}
+document.addEventListener("pointermove",e=>{const b=e.target.closest(".bar");if(!b){tip.style.opacity=0;return}
+ tip.textContent=b.dataset.t;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+"px";tip.style.top=(e.clientY+14)+"px"});
+draw();
+
+// episode strips
+const KIND={empty:"empty",cutoff:"cut",run_checks:"check",render:"render",write_file:"write",read_file:"read",list_files:"list",submit:"submit"};
+document.getElementById("report").textContent="Bug report: "+TASK.report;
+const strips=document.getElementById("strips");
+strips.innerHTML=M.map(([id,name,eff])=>{const r=EX[id];const cells=r.turns.map((t,i)=>{const w=t.kind==="empty"||t.kind==="cutoff";
+ return `<button class="cell ${w?"waste":eff==="low"?"low":"ok"}" data-r="${id}" data-i="${i}" aria-pressed="false" aria-label="${esc(name)} turn ${i+1}: ${KIND[t.kind]||t.kind}">${KIND[t.kind]||esc(t.kind)}</button>`}).join("");
+ return `<div class="strip"><div class="lab" style="font-size:14px;line-height:1.25">${esc(name)}<em style="display:block;font-style:normal;color:var(--mut);font-size:13px">${eff==="low"?"low effort":"default effort"}</em></div><div class="cells">${cells}</div><div class="res ${r.success?"":"f"}">${r.success?"Fixed":"Not fixed"}</div></div>`}).join("");
+const det=document.getElementById("detail");
+strips.addEventListener("click",e=>{const c=e.target.closest(".cell");if(!c)return;
+ for(const x of strips.querySelectorAll(".cell"))x.setAttribute("aria-pressed",x===c);
+ const t=EX[c.dataset.r].turns[+c.dataset.i];const name=M.find(m=>m[0]===c.dataset.r);
+ det.innerHTML=`<b>${esc(name[1])}, ${name[2]} effort, turn ${+c.dataset.i+1}</b>`+
+  `<div class="mut small" style="margin-top:6px">What the model sent${t.kind==="empty"?" (nothing: reasoning used the reply budget)":""}</div><pre>${esc(t.action||"(empty reply)")}</pre>`+
+  `<div class="mut small">What the environment replied</div><pre>${esc(t.obs)}</pre>`});
+
+// previews
+const P=[["mutated","Broken page","As given to every model"],["base_default","Base, default effort","Not fixed: never wrote a file"],
+["base_low","Base, low effort","Fixed in 6 turns, no training"],["fixed_default","RL fixed, default effort","Fixed in 10 turns, after 3 wasted"],["original","Original page","Before the bugs were injected"]];
+const prev=document.getElementById("prev");
+prev.innerHTML=P.map(([f,t,s])=>`<figure style="margin:0"><div class="shot"><div class="frame"><iframe src="pages/${f}.html" title="${esc(t)} at 375 pixels" loading="lazy" scrolling="no"></iframe></div></div><p class="cap"><b>${esc(t)}</b><span class="mut">${esc(s)}</span></p></figure>`).join("");
+const fit=new ResizeObserver(()=>{const w=(prev.querySelector("figure")?.clientWidth||250)-2;prev.style.setProperty("--k",Math.min(.8,w/375).toFixed(3))});
+fit.observe(prev);
+}
+</script>
+</body>
+</html>

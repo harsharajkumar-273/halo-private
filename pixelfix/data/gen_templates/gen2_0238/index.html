@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<article class="card" data-pf-id="card">
+  <header class="head" data-pf-id="head">
+    <div class="titles" data-pf-id="titles" data-pf-noovl="h">
+      <h2 class="title" data-pf-id="title" data-pf-long="useDebouncedSearch with abortable fetch and retry">useDebouncedSearch</h2>
+      <p class="path" data-pf-id="path" data-pf-long="src/hooks/useDebouncedSearch.ts">src/hooks/useDebouncedSearch.ts</p>
+    </div>
+    <span class="lang" data-pf-id="lang" data-pf-noovl="h">TypeScript</span>
+  </header>
+  <pre class="code" data-pf-id="code"><code>export function useDebouncedSearch(query: string) {
+  const [results, setResults] = useState&lt;Result[]&gt;([]);
+  // debounce 250ms, cancel in-flight requests
+  useEffect(() =&gt; { /* ... */ }, [query]);
+  return results;
+}</code></pre>
+  <ul class="meta" data-pf-id="meta">
+    <li data-pf-id="m1" data-pf-noovl="m">
+      <span class="k">Created</span>
+      <span class="n" data-pf-id="m1n" data-pf-long="Priya Raman, platform team">Priya Raman</span>
+      <time class="d" data-pf-id="m1d">Mar 3, 2024</time>
+    </li>
+    <li data-pf-id="m2" data-pf-noovl="m">
+      <span class="k">Updated</span>
+      <span class="n" data-pf-id="m2n" data-pf-long="Devon Alvarez, frontend guild">Devon Alvarez</span>
+      <time class="d" data-pf-id="m2d">Apr 12, 2024</time>
+    </li>
+  </ul>
+</article>
+</body>
+</html>

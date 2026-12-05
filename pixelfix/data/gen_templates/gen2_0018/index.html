@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bar" data-pf-id="bar">
+  <p class="msg" data-pf-id="msg" data-pf-long="We use cookies to improve your experience, analyse traffic and personalise recommendations.">We use cookies to improve your experience.</p>
+  <div class="acts" data-pf-id="acts" data-pf-noovl="a">
+    <button class="link" type="button" data-pf-id="det" data-pf-toggle="info" data-pf-noovl="a">Details</button>
+    <button class="ok" type="button" data-pf-id="ok" data-pf-noovl="a">Accept</button>
+  </div>
+  <div class="info" data-pf-id="info" data-pf-noovl="a" hidden>
+    <p data-pf-id="itxt" data-pf-long="Strictly necessary cookies are always on. Analytics cookies help us understand which pages are useful to you.">Analytics cookies help us improve the product.</p>
+  </div>
+</div>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

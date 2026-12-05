@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<article class="wl" data-pf-id="wl">
+  <header class="wl-head" data-pf-id="wlh" data-pf-noovl="gh">
+    <h2 data-pf-id="wlt" data-pf-noovl="gh" data-pf-long="My saved items and price alerts">Wishlist</h2>
+    <span class="wl-meta" data-pf-id="wlm" data-pf-noovl="gh" data-pf-long="2 items · last updated today at 09:41">2 items · updated today</span>
+  </header>
+
+  <ul class="wl-list">
+    <li class="row" data-pf-id="r1" data-pf-noovl="g1">
+      <span class="name" data-pf-id="r1n" data-pf-noovl="g1" data-pf-long="Washed linen duvet cover in sage green, king size, with two pillowcases">Linen duvet cover</span>
+      <span class="date" data-pf-id="r1d" data-pf-noovl="g1">Added 12 Mar</span>
+      <div class="act" data-pf-id="r1a" data-pf-noovl="g1">
+        <button type="button" class="btn">Move to cart</button>
+        <button type="button" class="btn ghost" data-pf-id="r1t" data-pf-toggle="r1x">Details</button>
+      </div>
+      <div class="detail" data-pf-id="r1x" hidden data-pf-long="Colour: sage green. Size: king. Ships in 3–5 working days. Price includes VAT and delivery to the Netherlands.">Colour: sage green. Size: king. Ships in 3–5 days.</div>
+    </li>
+
+    <li class="row" data-pf-id="r2" data-pf-noovl="g2">
+      <span class="name" data-pf-id="r2n" data-pf-noovl="g2" data-pf-long="Walnut desk tray with felt lining and a cable cut-out">Walnut desk tray</span>
+      <span class="date" data-pf-id="r2d" data-pf-noovl="g2">Added 3 Feb</span>
+      <div class="act" data-pf-id="r2a" data-pf-noovl="g2">
+        <button type="button" class="btn">Move to cart</button>
+        <button type="button" class="btn ghost" data-pf-id="r2t">Remove</button>
+      </div>
+    </li>
+  </ul>
+
+  <footer class="wl-foot" data-pf-id="wlf" data-pf-noovl="gf">
+    <span data-pf-id="wlfm" data-pf-noovl="gf" data-pf-long="Prices exclude shipping, taxes and any import duties">Prices exclude shipping</span>
+    <button type="button" class="btn" data-pf-id="wlfb" data-pf-noovl="gf">Clear wishlist</button>
+  </footer>
+</article>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

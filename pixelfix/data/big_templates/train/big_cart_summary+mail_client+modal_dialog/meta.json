@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "cart_summary",
+    "mail_client",
+    "modal_dialog"
+  ],
+  "split": "train"
+}

@@ -1,0 +1,69 @@
+{
+  "templates": {
+    "train": 0,
+    "eval": 16
+  },
+  "tasks": {
+    "train": 0,
+    "eval": 248
+  },
+  "by_class": {
+    "train": {},
+    "eval": {
+      "overflow": 96,
+      "responsive": 56,
+      "overlap": 96
+    }
+  },
+  "by_mutation": {
+    "train": {},
+    "eval": {
+      "overflow/content_box_100": 18,
+      "overflow/fixed_width": 15,
+      "overflow/media_unbounded": 9,
+      "overflow/min_width": 16,
+      "overflow/negative_inline_margin": 11,
+      "overflow/no_shrink": 3,
+      "overflow/nowrap_clip": 20,
+      "overflow/vw_width": 4,
+      "overlap/absolute_pin": 21,
+      "overlap/fixed_height": 32,
+      "overlap/fixed_position": 16,
+      "overlap/grid_same_cell": 3,
+      "overlap/negative_margin": 12,
+      "overlap/transform_shift": 12,
+      "responsive/breakpoint_shift": 9,
+      "responsive/breakpoint_shift_rigid": 20,
+      "responsive/breakpoint_shrink": 7,
+      "responsive/grid_fixed_columns": 11,
+      "responsive/media_flip": 6,
+      "responsive/mobile_rule_dropped": 3
+    }
+  },
+  "templates_with_responsive": {
+    "train": 0,
+    "eval": 15
+  },
+  "dropped_templates": [],
+  "template_split": {
+    "train": [],
+    "eval": [
+      "big_chat_layout+compare_columns+error_404",
+      "big_chat_layout+newsletter_card+player_bar",
+      "big_chat_layout+pricing_toggle+product_grid",
+      "big_chat_layout+product_grid+site_footer",
+      "big_chat_layout+profile_card_row+weather_card",
+      "big_compare_columns+mega_footer+pricing_toggle",
+      "big_compare_columns+stepper+team_grid",
+      "big_data_table+error_404+mega_footer",
+      "big_data_table+hero_banner+pricing_toggle",
+      "big_data_table+hero_banner+team_grid",
+      "big_hero_banner+pricing_toggle+team_grid",
+      "big_mega_footer+newsletter_card+tabs_panel",
+      "big_mega_footer+profile_card_row+stepper",
+      "big_newsletter_card+pricing_grid+site_footer",
+      "big_newsletter_card+profile_card_row+team_grid",
+      "big_pricing_toggle+product_card+product_grid"
+    ]
+  }
+}

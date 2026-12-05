@@ -1,0 +1,130 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.zip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  max-width: 880px;
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #111827;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.45;
+}
+.head {
+  min-width: 0;
+}
+.body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.zip h2 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+.zip p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.zip .lede {
+  color: #4b5563;
+  font-size: 0.9375rem;
+}
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.field span {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #374151;
+  overflow-wrap: anywhere;
+}
+.field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111827;
+  font: inherit;
+}
+.row button {
+  box-sizing: border-box;
+  padding: 11px 18px;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.zip .chips-lbl {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.chips button {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 6px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  background: #f9fafb;
+  color: #374151;
+  font: inherit;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.zip .result {
+  padding: 10px 12px;
+  border: 1px solid #a7f3d0;
+  border-radius: 8px;
+  background: #ecfdf5;
+  color: #065f46;
+  font-size: 0.9375rem;
+}
+@media (min-width: 720px) {
+  .zip {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 32px;
+    padding: 28px;
+    align-items: start;
+  }
+  .row {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+  .field {
+    flex: 1 1 auto;
+  }
+  .row button {
+    flex: 0 0 auto;
+  }
+}

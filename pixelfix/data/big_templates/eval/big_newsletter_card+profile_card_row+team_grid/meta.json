@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "newsletter_card",
+    "profile_card_row",
+    "team_grid"
+  ],
+  "split": "eval"
+}

@@ -1,0 +1,7 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pg { display: grid; grid-template-columns: repeat(4, 160px); justify-content: center; gap: 12px; padding: 24px 16px; }
+.pg figure { margin: 0; min-width: 0; }
+.ph { height: 120px; border-radius: 8px; background: #bbf7d0; }
+.pg figcaption { margin-top: 4px; font-size: .875rem; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .pg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

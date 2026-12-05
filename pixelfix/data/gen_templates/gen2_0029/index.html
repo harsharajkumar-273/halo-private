@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="bh" data-pf-id="bh">
+  <header class="bh-head" data-pf-id="bhh" data-pf-noovl="head">
+    <h2 class="bh-title" data-pf-id="bht" data-pf-long="Billing history and downloadable receipts">Billing history</h2>
+    <button type="button" class="bh-btn" data-pf-id="bhtog" data-pf-toggle="bhmore" data-pf-noovl="head">Show older</button>
+  </header>
+
+  <ul class="bh-list" data-pf-id="bhlist">
+    <li class="bh-item" data-pf-id="i1">
+      <div class="bh-main" data-pf-id="i1m" data-pf-noovl="i1">
+        <span class="bh-name" data-pf-id="i1n" data-pf-noovl="i1" data-pf-long="Pro plan — monthly subscription renewal">Pro plan — monthly</span>
+        <span class="bh-date" data-pf-id="i1d" data-pf-noovl="i1">14 Jun 2024</span>
+      </div>
+      <div class="bh-side" data-pf-id="i1s" data-pf-noovl="i1">
+        <span class="bh-amt" data-pf-id="i1a" data-pf-noovl="i1">$29.00</span>
+        <span class="bh-tag">Paid</span>
+      </div>
+    </li>
+
+    <li class="bh-item" data-pf-id="i2">
+      <div class="bh-main" data-pf-noovl="i2">
+        <span class="bh-name" data-pf-noovl="i2" data-pf-long="Team seats — four additional members">Team seats × 4</span>
+        <span class="bh-date" data-pf-noovl="i2">14 Jun 2024</span>
+      </div>
+      <div class="bh-side" data-pf-noovl="i2">
+        <span class="bh-amt" data-pf-noovl="i2">$48.00</span>
+        <span class="bh-tag">Paid</span>
+      </div>
+    </li>
+
+    <li class="bh-item" data-pf-id="i3">
+      <div class="bh-main" data-pf-noovl="i3">
+        <span class="bh-name" data-pf-noovl="i3">Pro plan — monthly</span>
+        <span class="bh-date" data-pf-noovl="i3">14 May 2024</span>
+      </div>
+      <div class="bh-side" data-pf-noovl="i3">
+        <span class="bh-amt" data-pf-noovl="i3">$29.00</span>
+        <span class="bh-tag">Paid</span>
+      </div>
+    </li>
+
+    <li class="bh-item" data-pf-id="i4">
+      <div class="bh-main" data-pf-noovl="i4">
+        <span class="bh-name" data-pf-noovl="i4" data-pf-long="Extra storage add-on — 200 gigabytes">Storage add-on</span>
+        <span class="bh-date" data-pf-noovl="i4">02 May 2024</span>
+      </div>
+      <div class="bh-side" data-pf-noovl="i4">
+        <span class="bh-amt" data-pf-noovl="i4">$9.00</span>
+        <span class="bh-tag ref">Refunded</span>
+      </div>
+    </li>
+  </ul>
+
+  <div class="bh-more" data-pf-id="bhmore" hidden>
+    <ul class="bh-list">
+      <li class="bh-item" data-pf-id="i5">
+        <div class="bh-main" data-pf-noovl="i5">
+          <span class="bh-name" data-pf-noovl="i5">Pro plan — monthly</span>
+          <span class="bh-date" data-pf-noovl="i5">14 Apr 2024</span>
+        </div>
+        <div class="bh-side" data-pf-noovl="i5">
+          <span class="bh-amt" data-pf-noovl="i5">$29.00</span>
+          <span class="bh-tag">Paid</span>
+        </div>
+      </li>
+
+      <li class="bh-item" data-pf-id="i6">
+        <div class="bh-main" data-pf-noovl="i6">
+          <span class="bh-name" data-pf-noovl="i6">Pro plan — monthly</span>
+          <span class="bh-date" data-pf-noovl="i6">14 Mar 2024</span>
+        </div>
+        <div class="bh-side" data-pf-noovl="i6">
+          <span class="bh-amt" data-pf-noovl="i6">$29.00</span>
+          <span class="bh-tag">Paid</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

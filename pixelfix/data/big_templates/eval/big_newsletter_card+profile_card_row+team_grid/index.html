@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<main class="page">
+  <article class="card" data-pf-id="s0_card">
+    <h1 class="title" data-pf-id="s0_title" data-pf-noovl="s0_card" data-pf-long="The weekly engineering newsletter for people who build reliable systems">Weekly newsletter</h1>
+    <p class="desc" data-pf-id="s0_desc" data-pf-noovl="s0_card" data-pf-long="One short email every Friday with the most useful articles, tools and talks we found this week, hand-picked by our editors and never more than five minutes to read.">One short email every Friday with the best links we found.</p>
+    <div class="actions" data-pf-id="s0_actions">
+      <button class="btn primary" data-pf-id="s0_subscribe" data-pf-noovl="s0_buttons" data-pf-long="Subscribe to the weekly newsletter">Subscribe</button>
+      <button class="btn" data-pf-id="s0_later" data-pf-noovl="s0_buttons" data-pf-long="Remind me again next month">Maybe later</button>
+    </div>
+  </article>
+</main>
+</section>
+<section class="pf-s1">
+<section class="pcr" data-pf-id="s1_pcr">
+  <div class="av" data-pf-id="s1_av" data-pf-noovl="s1_p"></div>
+  <div class="who" data-pf-id="s1_who" data-pf-noovl="s1_p">
+    <h2 data-pf-id="s1_nm" data-pf-long="Dr. Oluwaseun Adeyemi-Lindqvist">Seun Adeyemi</h2>
+    <p data-pf-id="s1_bio" data-pf-long="Works on compilers, garbage collectors and, on weekends, very slow bread.">Compilers and bread.</p>
+  </div>
+  <button class="fol" data-pf-id="s1_fol" data-pf-noovl="s1_p" type="button">Follow</button>
+</section>
+</section>
+<section class="pf-s2">
+<section class="team" data-pf-id="s2_team">
+  <div class="m" data-pf-id="s2_p1" data-pf-noovl="s2_t"><div class="face"></div><strong data-pf-id="s2_p1n" data-pf-long="Margarethe Vandenberghe-Okafor">Greta V.</strong><span data-pf-id="s2_p1r" data-pf-long="Head of Developer Experience">DevEx</span></div>
+  <div class="m" data-pf-id="s2_p2" data-pf-noovl="s2_t"><div class="face"></div><strong data-pf-id="s2_p2n" data-pf-long="Rajasekharan Subramaniam">Raj S.</strong><span data-pf-id="s2_p2r" data-pf-long="Staff Engineer, Query Planner">Engineering</span></div>
+  <div class="m" data-pf-id="s2_p3" data-pf-noovl="s2_t"><div class="face"></div><strong data-pf-id="s2_p3n">Lee Chen</strong><span data-pf-id="s2_p3r" data-pf-long="Product Design Lead, Onboarding">Design</span></div>
+  <div class="m" data-pf-id="s2_p4" data-pf-noovl="s2_t"><div class="face"></div><strong data-pf-id="s2_p4n">Ana Ruiz</strong><span data-pf-id="s2_p4r" data-pf-long="Customer Success, Enterprise Accounts">Success</span></div>
+</section>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

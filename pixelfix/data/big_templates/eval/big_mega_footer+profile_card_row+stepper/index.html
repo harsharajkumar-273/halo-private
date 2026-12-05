@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<footer class="mf" data-pf-id="s0_mf">
+  <div class="c" data-pf-id="s0_c1" data-pf-noovl="s0_m"><h4 data-pf-id="s0_c1h">Product</h4><a data-pf-id="s0_c1a" data-pf-long="Changelog and release notes">Changelog</a></div>
+  <div class="c" data-pf-id="s0_c2" data-pf-noovl="s0_m"><h4 data-pf-id="s0_c2h">Company</h4><a data-pf-id="s0_c2a">About</a></div>
+  <div class="c" data-pf-id="s0_c3" data-pf-noovl="s0_m"><h4 data-pf-id="s0_c3h" data-pf-long="Developer resources">Developers</h4><a data-pf-id="s0_c3a" data-pf-long="API reference and SDK guides">Docs</a></div>
+  <div class="c" data-pf-id="s0_c4" data-pf-noovl="s0_m"><h4 data-pf-id="s0_c4h">Legal</h4><a data-pf-id="s0_c4a">Privacy</a></div>
+</footer>
+</section>
+<section class="pf-s1">
+<section class="pcr" data-pf-id="s1_pcr">
+  <div class="av" data-pf-id="s1_av" data-pf-noovl="s1_p"></div>
+  <div class="who" data-pf-id="s1_who" data-pf-noovl="s1_p">
+    <h2 data-pf-id="s1_nm" data-pf-long="Dr. Oluwaseun Adeyemi-Lindqvist">Seun Adeyemi</h2>
+    <p data-pf-id="s1_bio" data-pf-long="Works on compilers, garbage collectors and, on weekends, very slow bread.">Compilers and bread.</p>
+  </div>
+  <button class="fol" data-pf-id="s1_fol" data-pf-noovl="s1_p" type="button">Follow</button>
+</section>
+</section>
+<section class="pf-s2">
+<nav class="steps" data-pf-id="s2_steps">
+  <div class="step done" data-pf-id="s2_st1" data-pf-noovl="s2_s"><span class="n">1</span><span data-pf-id="s2_st1l" data-pf-long="Shipping address and delivery preferences">Shipping</span></div>
+  <div class="step current" data-pf-id="s2_st2" data-pf-noovl="s2_s"><span class="n">2</span><span data-pf-id="s2_st2l" data-pf-long="Payment method and billing details">Payment</span></div>
+  <div class="step" data-pf-id="s2_st3" data-pf-noovl="s2_s"><span class="n">3</span><span data-pf-id="s2_st3l" data-pf-long="Review your order and confirm">Review</span></div>
+</nav>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

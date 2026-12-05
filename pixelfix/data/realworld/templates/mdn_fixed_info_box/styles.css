@@ -1,0 +1,71 @@
+/* Source: https://github.com/mdn/learning-area/blob/21973263ba859ff3477919087b488157f9d618a6/css/css-layout/practical-positioning-examples/fixed-info-box.html (CC0-1.0); converted for PixelFix */
+/* General setup */
+      html {
+        font-family: sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      /* info-box setup */
+      .info-box {
+        width: 452px;
+        height: 400px;
+        position: fixed;
+        top: 0;
+      }
+      /* styling info-box tabs */
+      .info-box [role="tablist"] {
+        min-width: 100%;
+        display: flex;
+      }
+      .info-box [role="tab"] {
+        border: none;
+        background: white;
+        padding: 0 1rem 0 1rem;
+        line-height: 3rem;
+        color: #b60000;
+        font-weight: bold;
+        outline: none;
+      }
+      .info-box [role="tab"]:focus span,
+      .info-box [role="tab"]:hover span {
+        outline: 1px solid blue;
+        outline-offset: 6px;
+        border-radius: 4px;
+      }
+      .info-box [role="tab"][aria-selected="true"] {
+        background-color: #b60000;
+        color: white;
+      }
+      /* styling info-box panels */
+      .info-box .panels {
+        height: 352px;
+        clear: both;
+        position: relative;
+      }
+      .info-box [role="tabpanel"] {
+        background-color: #b60000;
+        color: white;
+        position: absolute;
+        padding: 0.8rem 1.2rem;
+        height: 352px;
+        top: 0;
+        left: 0;
+      }
+      .info-box [role="tabpanel"].is-hidden {
+        display: none;
+      }
+      /* Styling our fake content */
+      .fake-content {
+        background-color: #a60000;
+        color: white;
+        padding: 10px;
+        height: 2000px;
+        margin-left: 470px;
+      }
+      .fake-content p {
+        margin-bottom: 200px;
+      }

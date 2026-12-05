@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "pricing_three",
+    "search_bar",
+    "stats_strip"
+  ],
+  "split": "train"
+}

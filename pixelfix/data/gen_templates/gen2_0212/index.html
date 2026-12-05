@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="card" data-pf-id="card">
+  <div class="split">
+    <div class="pane" data-pf-id="paneA" data-pf-noovl="panes">
+      <h2 class="ttl" data-pf-id="ttl" data-pf-long="Usage by team member over the last 30 days">Usage by member</h2>
+      <ul class="keys" data-pf-id="keys">
+        <li class="row" data-pf-id="r1" data-pf-noovl="rows">
+          <span class="sw s1"></span>
+          <span class="nm" data-pf-id="n1" data-pf-noovl="r1" data-pf-long="Amelia Hartley-Weston">Amelia H.</span>
+          <span class="dt" data-pf-id="d1" data-pf-noovl="r1">Mar 3</span>
+        </li>
+        <li class="row" data-pf-id="r2" data-pf-noovl="rows">
+          <span class="sw s2"></span>
+          <span class="nm" data-pf-id="n2" data-pf-noovl="r2" data-pf-long="Bartholomew Okonkwo-Reyes">Bartholomew O.</span>
+          <span class="dt" data-pf-id="d2" data-pf-noovl="r2">Mar 7</span>
+        </li>
+        <li class="row" data-pf-id="r3" data-pf-noovl="rows">
+          <span class="sw s3"></span>
+          <span class="nm" data-pf-id="n3" data-pf-noovl="r3" data-pf-long="Priya Raghunathan">Priya R.</span>
+          <span class="dt" data-pf-id="d3" data-pf-noovl="r3">Feb 28</span>
+        </li>
+      </ul>
+    </div>
+    <div class="side" data-pf-id="paneB" data-pf-noovl="panes">
+      <p class="note" data-pf-id="note" data-pf-long="Totals include shared workspaces and guest seats.">Totals include guests.</p>
+      <button class="btn" type="button" data-pf-id="tgl" data-pf-toggle="dets" data-pf-noovl="side">Show last active</button>
+      <div class="dets" data-pf-id="dets" data-pf-noovl="side">
+        <p data-pf-id="dd1" data-pf-long="Amelia H. was last active on March 3, 2024 at 14:22">Amelia H. — Mar 3</p>
+        <p data-pf-id="dd2" data-pf-long="Bartholomew O. was last active on March 7, 2024 at 09:05">Bartholomew O. — Mar 7</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="gal" data-pf-id="gal">
+  <div class="cap" data-pf-id="cap" data-pf-noovl="g">
+    <p class="kicker" data-pf-id="kick" data-pf-long="Editorial collection — autumn 2024">Autumn 2024</p>
+    <h2 data-pf-id="title" data-pf-long="Harbour at dusk, long exposure study number seven">Harbour at dusk</h2>
+    <p class="sub" data-pf-id="sub" data-pf-long="Shot on medium format film, printed on archival cotton rag paper">Medium format film</p>
+  </div>
+  <ul class="tags" data-pf-id="tags" data-pf-noovl="g">
+    <li data-pf-id="tag1" data-pf-noovl="tg" data-pf-long="Landscape photography">Landscape</li>
+    <li data-pf-id="tag2" data-pf-noovl="tg">Film</li>
+    <li data-pf-id="tag3" data-pf-noovl="tg" data-pf-long="Limited edition print">Limited</li>
+  </ul>
+  <button class="tog" type="button" data-pf-id="tog" data-pf-toggle="dets" data-pf-noovl="g">Details</button>
+  <div class="dets" data-pf-id="dets" data-pf-noovl="g" hidden>
+    <p data-pf-id="d1" data-pf-noovl="dt" data-pf-long="Edition of 25, signed and numbered on the reverse">Edition of 25</p>
+    <p data-pf-id="d2" data-pf-noovl="dt" data-pf-long="Ships flat in a rigid archival box within five working days">Ships flat in 5 days</p>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

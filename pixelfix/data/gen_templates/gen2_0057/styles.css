@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.ticket { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; max-width: 1040px; margin: 0 auto; padding: 24px; align-items: start; }
+.thread, .side { min-width: 0; }
+.thead h2 { margin: 0 0 6px; font-size: 1.25rem; overflow-wrap: anywhere; }
+.meta { margin: 0; color: #6b7280; font-size: 0.875rem; overflow-wrap: anywhere; }
+.msgs { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.msgs li { min-width: 0; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 10px; background: #f9fafb; }
+.who { margin: 0 0 6px; font-size: 0.8125rem; font-weight: 600; color: #374151; overflow-wrap: anywhere; }
+.msgs li p:last-child { margin: 0; overflow-wrap: anywhere; }
+.side { padding: 16px; border: 1px solid #e5e7eb; border-radius: 10px; }
+.side h3 { margin: 0 0 12px; font-size: 1rem; overflow-wrap: anywhere; }
+.facts { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.facts div { display: flex; justify-content: space-between; gap: 12px; min-width: 0; }
+.facts dt { color: #6b7280; font-size: 0.875rem; }
+.facts dd { margin: 0; font-size: 0.875rem; font-weight: 600; min-width: 0; text-align: right; overflow-wrap: anywhere; }
+.side button { width: 100%; margin-top: 16px; padding: 10px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; font: inherit; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .ticket { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
+}

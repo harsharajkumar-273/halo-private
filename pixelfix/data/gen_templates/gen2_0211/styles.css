@@ -1,0 +1,137 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.sp {
+  box-sizing: border-box;
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.sp-title {
+  margin: 0 0 16px;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.sp-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.sp-map {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.sp-cols {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.col {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #94a3b8;
+  overflow-wrap: anywhere;
+}
+.sp-row {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.seat {
+  flex: 1 1 0;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  border: 1.5px solid transparent;
+  border-radius: 6px;
+}
+.aisle {
+  margin-left: 10px;
+}
+.seat--free {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+.seat--picked {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+.seat--taken {
+  background: #e2e8f0;
+  border-color: #e2e8f0;
+}
+.seat--extra {
+  background: #dcfce7;
+  border-color: #22c55e;
+}
+.seat--exit {
+  background: #fef3c7;
+  border-color: #f59e0b;
+}
+.sp-legend {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.sw {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 1.5px solid transparent;
+  border-radius: 5px;
+}
+.sw--free {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+.sw--picked {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+.sw--taken {
+  background: #e2e8f0;
+  border-color: #e2e8f0;
+}
+.sw--extra {
+  background: #dcfce7;
+  border-color: #22c55e;
+}
+.sw--exit {
+  background: #fef3c7;
+  border-color: #f59e0b;
+}
+.sp-legend span {
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: #334155;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 640px) {
+  .sp-split {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 28px;
+  }
+}

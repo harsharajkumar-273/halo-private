@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s0 .pg { display: grid; grid-template-columns: repeat(4, 160px); justify-content: center; gap: 12px; padding: 24px 16px; }
+.pf-s0 .pg figure { margin: 0; min-width: 0; }
+.pf-s0 .ph { height: 120px; border-radius: 8px; background: #bbf7d0; }
+.pf-s0 .pg figcaption { margin-top: 4px; font-size: .875rem; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .pf-s0 .pg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s1 .app { display: flex; flex-direction: column; min-height: 100vh; }
+@media (min-width: 900px) { .pf-s1 .app { flex-direction: row; } }
+.pf-s1 .side { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 16px; background: #1e293b; }
+@media (min-width: 900px) { .pf-s1 .side { flex: 0 0 220px; flex-direction: column; } }
+.pf-s1 .side a { color: #e2e8f0; text-decoration: none; overflow-wrap: anywhere; min-width: 0; }
+.pf-s1 .content { flex: 1 1 auto; min-width: 0; padding: 24px 16px; }
+.pf-s1 .content h1 { margin: 0 0 8px; overflow-wrap: anywhere; }
+.pf-s1 .content p { overflow-wrap: anywhere; }
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .strip { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 12px; max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+.pf-s2 .st { flex: 0 0 130px; min-width: 0; display: flex; flex-direction: column; }
+.pf-s2 .st b { font-size: 1.5rem; }
+.pf-s2 .st span { color: #6b7280; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .pf-s2 .strip { flex-wrap: wrap; }
+  .pf-s2 .st { flex: 1 1 40%; }
+}

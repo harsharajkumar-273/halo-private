@@ -1,0 +1,13 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.cl { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.rooms { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.rooms li { overflow-wrap: anywhere; min-width: 0; }
+.conv { min-width: 0; }
+.conv p { overflow-wrap: anywhere; }
+.conv input { width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+@media (min-width: 720px) {
+  .cl { flex-direction: row; }
+  .rooms { flex: 0 0 200px; flex-direction: column; }
+  .conv { flex: 0 0 440px; }
+}

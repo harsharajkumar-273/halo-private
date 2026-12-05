@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="poll" data-pf-id="poll">
+  <div class="phead" data-pf-id="phead">
+    <h2 class="ptitle" data-pf-id="q" data-pf-long="Which feature should we build next for the analytics dashboard?">Which feature next?</h2>
+    <p class="pmeta" data-pf-id="meta" data-pf-long="1,284 votes · closes in 2 days · visible to your whole workspace">1,284 votes · 2 days left</p>
+  </div>
+
+  <ul class="opts" data-pf-id="opts">
+    <li class="opt" data-pf-id="o1" data-pf-noovl="opts">
+      <div class="orow">
+        <span class="oname" data-pf-id="o1n" data-pf-noovl="o1" data-pf-long="Dark mode with per-workspace overrides">Dark mode</span>
+        <span class="oval" data-pf-id="o1v" data-pf-noovl="o1">42%</span>
+      </div>
+      <div class="bar"><span class="fill w42"></span></div>
+    </li>
+    <li class="opt" data-pf-id="o2" data-pf-noovl="opts">
+      <div class="orow">
+        <span class="oname" data-pf-id="o2n" data-pf-noovl="o2" data-pf-long="Saved report templates you can share with teammates">Saved reports</span>
+        <span class="oval" data-pf-id="o2v" data-pf-noovl="o2">27%</span>
+      </div>
+      <div class="bar"><span class="fill w27"></span></div>
+    </li>
+    <li class="opt" data-pf-id="o3" data-pf-noovl="opts">
+      <div class="orow">
+        <span class="oname" data-pf-id="o3n" data-pf-noovl="o3" data-pf-long="Scheduled email digests every Monday morning">Email digests</span>
+        <span class="oval" data-pf-id="o3v" data-pf-noovl="o3">19%</span>
+      </div>
+      <div class="bar"><span class="fill w19"></span></div>
+    </li>
+    <li class="opt" data-pf-id="o4" data-pf-noovl="opts">
+      <div class="orow">
+        <span class="oname" data-pf-id="o4n" data-pf-noovl="o4" data-pf-long="Custom metric builder with formula support">Metric builder</span>
+        <span class="oval" data-pf-id="o4v" data-pf-noovl="o4">12%</span>
+      </div>
+      <div class="bar"><span class="fill w12"></span></div>
+    </li>
+  </ul>
+
+  <button class="tg" type="button" data-pf-id="tg" data-pf-toggle="det">Show breakdown by plan</button>
+
+  <div class="det" data-pf-id="det" hidden>
+    <div class="drow"><span class="dk">Free plan</span><span class="dv">38%</span></div>
+    <div class="drow"><span class="dk">Team plan</span><span class="dv">44%</span></div>
+    <div class="drow"><span class="dk">Enterprise plan</span><span class="dv">18%</span></div>
+    <p class="dnote">Based on 1,284 responses collected this week.</p>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

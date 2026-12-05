@@ -1,0 +1,6 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; padding: 16px; }
+.stat { flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; }
+.label { font-size: .8rem; color: #166534; text-transform: uppercase; letter-spacing: .04em; overflow-wrap: anywhere; }
+.num { font-size: 1.75rem; font-weight: 700; color: #14532d; }

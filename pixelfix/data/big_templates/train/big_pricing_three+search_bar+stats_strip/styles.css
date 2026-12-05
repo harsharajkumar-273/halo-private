@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+
+/* section 0 */
+.pf-s0 *, .pf-s0 { box-sizing: border-box; }
+.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s0 .tiers { display: grid; grid-template-columns: repeat(3, 200px); justify-content: center; gap: 16px; padding: 24px 16px; }
+.pf-s0 .tier { min-width: 0; padding: 16px; border: 1px solid #e5e7eb; border-radius: 12px; }
+.pf-s0 .tier h3 { margin: 0 0 6px; overflow-wrap: anywhere; }
+.pf-s0 .tier p { margin: 0 0 12px; color: #4b5563; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .pf-s0 .tiers { grid-template-columns: minmax(0, 1fr); } }
+
+/* section 1 */
+.pf-s1 *, .pf-s1 { box-sizing: border-box; }
+.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s1 .top { padding: 16px; background: #eef2ff; }
+.pf-s1 .search { display: flex; flex-wrap: wrap; gap: 8px; max-width: 760px; margin: 0 auto; }
+.pf-s1 .q { flex: 1 1 220px; min-width: 0; padding: 10px 12px; border: 1px solid #c7d2fe; border-radius: 8px; font: inherit; }
+.pf-s1 .search select { flex: 0 0 auto; padding: 10px; border-radius: 8px; border: 1px solid #c7d2fe; font: inherit; }
+.pf-s1 .search button { flex: 0 1 auto; min-width: 0; padding: 10px 16px; border: 0; border-radius: 8px; background: #4338ca; color: #fff; font: inherit; overflow-wrap: anywhere; }
+.pf-s1 .hint { max-width: 760px; margin: 8px auto 0; font-size: .875rem; color: #4338ca; overflow-wrap: anywhere; }
+
+/* section 2 */
+.pf-s2 *, .pf-s2 { box-sizing: border-box; }
+.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.pf-s2 .strip { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 12px; max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+.pf-s2 .st { flex: 0 0 130px; min-width: 0; display: flex; flex-direction: column; }
+.pf-s2 .st b { font-size: 1.5rem; }
+.pf-s2 .st span { color: #6b7280; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .pf-s2 .strip { flex-wrap: wrap; }
+  .pf-s2 .st { flex: 1 1 40%; }
+}

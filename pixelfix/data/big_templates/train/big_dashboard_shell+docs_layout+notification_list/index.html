@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<div class="shell" data-pf-id="s0_shell">
+  <aside class="side" data-pf-id="s0_side" data-pf-noovl="s0_s">
+    <strong data-pf-id="s0_brand">Acme</strong>
+    <a data-pf-id="s0_nav1" data-pf-long="Overview of every workspace">Overview</a>
+    <a data-pf-id="s0_nav2" data-pf-long="Billing and invoices">Billing</a>
+    <a data-pf-id="s0_nav3">Team</a>
+  </aside>
+  <main class="main" data-pf-id="s0_main" data-pf-noovl="s0_s">
+    <h1 data-pf-id="s0_title" data-pf-long="Workspace overview for the last thirty days">Overview</h1>
+    <p data-pf-id="s0_lede" data-pf-long="Requests, errors and spend across every project in this workspace, refreshed every five minutes.">Usage this month.</p>
+  </main>
+</div>
+</section>
+<section class="pf-s1">
+<div class="docs" data-pf-id="s1_docs">
+  <nav class="toc" data-pf-id="s1_toc" data-pf-noovl="s1_d"><a data-pf-id="s1_t1">Install</a><a data-pf-id="s1_t2" data-pf-long="Configuration reference">Configure</a></nav>
+  <main class="body" data-pf-id="s1_body" data-pf-noovl="s1_d">
+    <h1 data-pf-id="s1_dh" data-pf-long="Configuring retries, timeouts and circuit breakers">Configuration</h1>
+    <p data-pf-id="s1_dp" data-pf-long="Every client accepts a retry policy. Policies compose, so a per-call override only replaces the fields it sets.">Every client accepts a policy.</p>
+  </main>
+  <aside class="otp" data-pf-id="s1_otp" data-pf-noovl="s1_d"><b data-pf-id="s1_oh">On this page</b><a data-pf-id="s1_o1">Retries</a></aside>
+</div>
+</section>
+<section class="pf-s2">
+<section class="notes" data-pf-id="s2_notes">
+  <h2 data-pf-id="s2_nh" data-pf-long="Notifications from the last seven days">Notifications</h2>
+  <div class="n" data-pf-id="s2_n1" data-pf-noovl="s2_n"><span class="dot"></span><p data-pf-id="s2_n1t" data-pf-long="Your export of 48,000 rows from the billing workspace is ready to download.">Your export is ready.</p><time data-pf-id="s2_n1w">2m</time></div>
+  <div class="n" data-pf-id="s2_n2" data-pf-noovl="s2_n"><span class="dot"></span><p data-pf-id="s2_n2t" data-pf-long="Alexandra mentioned you in a comment on the retry-logic design document.">Alex mentioned you.</p><time data-pf-id="s2_n2w">1h</time></div>
+  <div class="n" data-pf-id="s2_n3" data-pf-noovl="s2_n"><span class="dot"></span><p data-pf-id="s2_n3t">Invoice paid.</p><time data-pf-id="s2_n3w">3d</time></div>
+</section>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

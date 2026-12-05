@@ -1,0 +1,7 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.mf { display: grid; grid-template-columns: repeat(4, 150px); justify-content: space-between; gap: 16px; max-width: 900px; margin: 0 auto; padding: 32px 16px; }
+.c { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.c h4 { margin: 0; overflow-wrap: anywhere; }
+.c a { color: #4b5563; overflow-wrap: anywhere; }
+@media (max-width: 720px) { .mf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

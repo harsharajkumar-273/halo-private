@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pf-page">
+<section class="pf-s0">
+<section class="mb" data-pf-id="s0_mb">
+  <div class="tile" data-pf-id="s0_k1" data-pf-noovl="s0_k"><span data-pf-id="s0_k1l" data-pf-long="Monthly recurring revenue">MRR</span><b data-pf-id="s0_k1v">$84k</b></div>
+  <div class="tile" data-pf-id="s0_k2" data-pf-noovl="s0_k"><span data-pf-id="s0_k2l">Churn</span><b data-pf-id="s0_k2v">1.9%</b></div>
+  <div class="tile" data-pf-id="s0_k3" data-pf-noovl="s0_k"><span data-pf-id="s0_k3l" data-pf-long="Net promoter score this quarter">NPS</span><b data-pf-id="s0_k3v">61</b></div>
+  <div class="tile" data-pf-id="s0_k4" data-pf-noovl="s0_k"><span data-pf-id="s0_k4l">Seats</span><b data-pf-id="s0_k4v">2,310</b></div>
+</section>
+</section>
+<section class="pf-s1">
+<ol class="track" data-pf-id="s1_track">
+  <li data-pf-id="s1_o1" data-pf-noovl="s1_o"><b data-pf-id="s1_o1t">Ordered</b><span data-pf-id="s1_o1d">Mon</span></li>
+  <li data-pf-id="s1_o2" data-pf-noovl="s1_o"><b data-pf-id="s1_o2t">Packed</b><span data-pf-id="s1_o2d">Tue</span></li>
+  <li data-pf-id="s1_o3" data-pf-noovl="s1_o"><b data-pf-id="s1_o3t" data-pf-long="Handed to the courier at the regional depot">Shipped</b><span data-pf-id="s1_o3d">Wed</span></li>
+  <li data-pf-id="s1_o4" data-pf-noovl="s1_o"><b data-pf-id="s1_o4t">Delivered</b><span data-pf-id="s1_o4d">Fri</span></li>
+</ol>
+</section>
+<section class="pf-s2">
+<form class="settings" data-pf-id="s2_settings" onsubmit="return false">
+  <div class="setting" data-pf-id="s2_row1" data-pf-noovl="s2_r"><span data-pf-id="s2_row1l" data-pf-noovl="s2_r1" data-pf-long="Email me a weekly summary of incidents and response times">Weekly summary</span><input type="checkbox" data-pf-id="s2_row1c" data-pf-noovl="s2_r1" checked></div>
+  <div class="setting" data-pf-id="s2_row2" data-pf-noovl="s2_r"><span data-pf-id="s2_row2l" data-pf-noovl="s2_r2" data-pf-long="Send push notifications for high-severity alerts outside working hours">Night alerts</span><input type="checkbox" data-pf-id="s2_row2c" data-pf-noovl="s2_r2"></div>
+  <div class="setting" data-pf-id="s2_row3" data-pf-noovl="s2_r"><span data-pf-id="s2_row3l" data-pf-noovl="s2_r3" data-pf-long="Show experimental features before they are generally available">Beta features</span><input type="checkbox" data-pf-id="s2_row3c" data-pf-noovl="s2_r3"></div>
+  <button data-pf-id="s2_save" data-pf-noovl="s2_r" data-pf-long="Save notification preferences">Save</button>
+</form>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+
+</body>
+</html>

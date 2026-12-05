@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<article class="card" data-pf-id="card">
+  <header class="head" data-pf-id="head">
+    <div class="titles" data-pf-id="titles" data-pf-noovl="head">
+      <h2 data-pf-id="title" data-pf-long="useDebouncedSearch with abort support and cleanup">useDebouncedSearch</h2>
+      <p data-pf-id="sub" data-pf-long="React hook · src/hooks/useDebouncedSearch.ts">React hook</p>
+    </div>
+    <div class="hact" data-pf-id="hact" data-pf-noovl="head">
+      <span class="badge" data-pf-id="badge" data-pf-noovl="hact">TypeScript</span>
+      <button class="copy" type="button" data-pf-id="copy" data-pf-noovl="hact">Copy</button>
+    </div>
+  </header>
+  <div class="body" data-pf-id="body">
+    <dl class="facts" data-pf-id="facts" data-pf-noovl="body">
+      <dt data-pf-id="f1k">Language</dt>
+      <dd data-pf-id="f1v" data-pf-long="TypeScript 5.4, strict mode enabled">TypeScript</dd>
+      <dt data-pf-id="f2k">Updated</dt>
+      <dd data-pf-id="f2v" data-pf-long="3 days ago by Marta Kowalska">3 days ago</dd>
+      <dt data-pf-id="f3k">License</dt>
+      <dd data-pf-id="f3v">MIT</dd>
+    </dl>
+    <pre class="code" data-pf-id="code" data-pf-noovl="body"><code>const value = useDebouncedSearch(query, 250);
+
+useEffect(() =&gt; {
+  const t = setTimeout(() =&gt; setResult(search(query)), 250);
+  return () =&gt; clearTimeout(t);
+}, [query, search]);</code></pre>
+  </div>
+</article>
+</body>
+</html>

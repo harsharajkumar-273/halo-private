@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "chat_thread",
+    "metrics_board",
+    "timeline"
+  ],
+  "split": "train"
+}

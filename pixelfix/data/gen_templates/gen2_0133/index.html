@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="ws" data-pf-id="ws">
+  <header class="ws-head" data-pf-id="head">
+    <h2 class="ws-title" data-pf-id="title" data-pf-noovl="hd" data-pf-long="Workspaces you can switch between">Workspaces</h2>
+    <button class="ws-toggle" type="button" data-pf-id="tg" data-pf-noovl="hd" data-pf-toggle="more">Show details</button>
+  </header>
+  <div class="ws-body">
+    <ul class="ws-list" data-pf-id="list" data-pf-noovl="cols">
+      <li class="ws-item" data-pf-id="it1">
+        <span class="ws-name" data-pf-id="n1" data-pf-noovl="r1" data-pf-long="Northwind Studio — product design and research">Northwind Studio</span>
+        <span class="ws-date" data-pf-id="d1" data-pf-noovl="r1">12 Mar 2021</span>
+      </li>
+      <li class="ws-item" data-pf-id="it2">
+        <span class="ws-name" data-pf-id="n2" data-pf-noovl="r2" data-pf-long="Harbour Logistics — fleet operations">Harbour Logistics</span>
+        <span class="ws-date" data-pf-id="d2" data-pf-noovl="r2">04 Sep 2022</span>
+      </li>
+      <li class="ws-item" data-pf-id="it3">
+        <span class="ws-name" data-pf-id="n3" data-pf-noovl="r3" data-pf-long="Cedar & Pine — personal sandbox">Cedar &amp; Pine</span>
+        <span class="ws-date" data-pf-id="d3" data-pf-noovl="r3">28 Jan 2024</span>
+      </li>
+    </ul>
+    <aside class="ws-side" data-pf-id="side" data-pf-noovl="cols">
+      <h3 class="ws-sub" data-pf-id="sh" data-pf-long="Northwind Studio">Current workspace</h3>
+      <p class="ws-meta" data-pf-id="sd" data-pf-long="8 members · Pro plan · created 12 March 2021">8 members · Pro plan</p>
+    </aside>
+  </div>
+  <div class="ws-more" data-pf-id="more" hidden>
+    <p class="ws-mtext" data-pf-id="mtext" data-pf-long="Last activity 2 hours ago. Billing renews on 1 May 2025 and the owner is Dana Whitfield.">Last activity 2 hours ago.</p>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-pf-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.querySelector('[data-pf-id="' + b.getAttribute('data-pf-toggle') + '"]');
+    t.hidden = !t.hidden;
+  });
+});
+</script>
+</body>
+</html>

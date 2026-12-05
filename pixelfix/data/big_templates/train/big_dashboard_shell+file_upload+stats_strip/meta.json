@@ -1,0 +1,8 @@
+{
+  "sections": [
+    "dashboard_shell",
+    "file_upload",
+    "stats_strip"
+  ],
+  "split": "train"
+}
