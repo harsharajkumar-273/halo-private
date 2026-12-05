@@ -23,7 +23,7 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "opt-gemma"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
@@ -31,10 +31,10 @@ track: ""
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Thinking-token cap for Gemma 4 rollouts in Halo environmental GRPO: fewer wasted turns, shorter steps"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Config-only change, Halo unchanged. In Halo 1.3.0 environmental GRPO on Gemma 4 26B-A4B, much rollout compute is spent on turns that hit the per-turn token limit while still thinking: the turn is cut, Halo nudges and retries, and the tokens are thrown away. Halo cannot see this waste for text-protocol environments (episode/length_cutoff_turns stays 0). Setting rollout_max_answer_tokens: 2560 with rollout_max_tokens: 4096 makes Halo send vLLM a thinking_token_budget of 1536, so vLLM ends the thought and leaves room for the answer; reasoning_effort: low in environment_kwargs is optional and adds speed. Both keys already exist in Halo. Measured on the PixelFix CSS-repair environment with a rollout benchmark (rollout_opt/bench/rollout_bench.py) and two matched 10-step GRPO runs (rollout_opt/configs/)."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +54,11 @@ base_commit: "71fadc48426797d70e9f69a90944587dd86d839a"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "python rollout_opt/bench/compare_training.py rollout_opt/results/train-train_baseline rollout_opt/results/train-train_low_cap1536 && python rollout_opt/bench/report.py rollout_opt/results/bench-v1"       # ONE command that reproduces your result
+  config: "rollout_opt/configs/train_low_cap1536.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 1     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,13 +68,13 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
+  metric: "seconds per GRPO step (rollout and training), PixelFix environment"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "s"
   baseline: null    # headline number WITHOUT your change (base commit, or the base model)
   value: null       # the same WITH it
   repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  seed: 42
+  conditions: "Not filled: fewer than 3 repeats per side were measured (rollout benchmark 2 rounds per arm, training 1 run per arm), so baseline, value and points are left empty. The measured numbers are in notes."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
@@ -89,12 +89,12 @@ optimization:
   # A reference row gives it (README, "Measuring an optimization").
   # You are compared with submissions of the same category. Mistral Small 4 and Nemotron have no online RL in Halo
   # yet: for them async-rl means offline RL (offline GRPO) and weight-sync means weight loading only.
-  category: ""
+  category: "async-rl"
   # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
   # explain why in `dataset_reason`.
-  dataset: ""
+  dataset: "PixelFix tasks: rollout_opt/data/tasks_pilot32.jsonl (benchmark, 32 tasks); https://huggingface.co/datasets/hrajkum/pixelfix-data data/train_mix_hard/halo_train.jsonl (training, private)"
   subset: ""
-  dataset_reason: ""
+  dataset_reason: "The waste is in multi-turn agent episodes: turns cut while thinking inside an environment. FineWeb raw text has no environment or episodes, so it cannot show it. No reference row measures async RL on Gemma 4."
   post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
                     # optimization, with a link to your writeup. Recommended for your final submission.
 
@@ -155,11 +155,11 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["rollout_opt/results/bench-v1/REPORT.md", "rollout_opt/results/bench-v1/summary.json", "rollout_opt/results/bench-v1/episodes.jsonl", "rollout_opt/results/train-train_baseline/train.log", "rollout_opt/results/train-train_low_cap1536/train.log", "rollout_opt/results/TRAINING_COMPARISON.md"]       # paths with logs, traces or profiles
+agents: [{name: "Claude Code", model: "claude-opus-5-5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "run.command recomputes the reported tables from the committed logs in seconds, on CPU, with no token; it does not rerun the GPU measurement, and rollout_opt/ does not exist on base_commit (Halo code is identical on both sides; the change is two existing config keys). The GPU measurement is bash rollout_opt/deploy/whitehalo/bench.sh (1 GPU, about 65 min, needs an HF token and installs Playwright and Chromium at start) and rollout_opt/deploy/whitehalo/train.sh (2 GPUs per run); that recipe has passed dry runs only, our runs used Modal with the same images, flags and configs. Measured, below the 3-repeat minimum: matched 10-step GRPO, 1 run per arm, seed 42, 2x H200, mean step time 584 s baseline vs 382 s with low effort + cap, 97 vs 64 min wall-clock, truncated episodes 32% vs 8%. Rollout benchmark, 32 tasks x 2 rounds per arm at temperature 1.0, 1x H200: round time 542 s baseline, 350 s cap alone, 281 s low effort + cap; wasted turns 32%, 8%, 8%; episodes per GPU-hour 213, 329, 410."           # free form: anything else the judges should know
+limitations: "Fewer than 3 repeats per side; one environment (PixelFix) only; 10 training steps per arm, so effects on final model quality are not measured; effort and cap were trained together; the answer room must fit the longest legitimate tool call of the environment; the whitehalo rerun recipe has not run on real GPUs; the training data repo is private."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {model: "google/gemma-4-26B-A4B-it"}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}

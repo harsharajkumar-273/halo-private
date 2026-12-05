@@ -5,38 +5,43 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: opt-gemma
+- Model: google/gemma-4-26B-A4B-it
+- Category (optimization tracks): async-rl
+- Reference row (optimization tracks): none (no row measures async RL on Gemma 4; own benchmark)
+- Best-use tracks: none
+- Team lead: @harsharajkumar-273
+- Branch of the public fork that holds the final code: rollout-opt
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+A config-only change; Halo itself is unchanged. In Halo 1.3.0 environmental GRPO on Gemma 4 26B-A4B, much rollout compute goes to turns that reach the per-turn token limit while still thinking: the turn is cut, Halo nudges and retries, and those tokens are thrown away. For text-protocol environments Halo does not report this waste (`episode/length_cutoff_turns` stays 0). Setting `rollout_max_answer_tokens: 2560` with `rollout_max_tokens: 4096` makes Halo send vLLM a `thinking_token_budget` of 1536, so vLLM ends the thought and leaves room for the answer. `reasoning_effort: low` in `environment_kwargs` is optional and adds speed. Both keys already exist in Halo. Code, benchmark and logs are in `rollout_opt/`; the writeup draft is `rollout_opt/README.md`.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+No judged result yet: fewer than 3 repeats per side were measured, so `result` keeps only the metric (seconds per GRPO step, PixelFix environment, seed 42) and leaves the numbers empty. Measured so far, below the minimum:
+
+- Matched 10-step GRPO, 1 run per arm, seed 42, 2x H200: mean step time 584 s baseline vs 382 s with low effort + cap; 97 vs 64 min wall-clock; truncated episodes 32% vs 8%.
+- Rollout benchmark, 32 tasks x 2 rounds per arm, temperature 1.0, 1x H200: round time 542 s baseline, 350 s cap alone, 281 s low effort + cap; wasted turns 32%, 8%, 8%; episodes per GPU-hour 213, 329, 410.
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+python rollout_opt/bench/compare_training.py rollout_opt/results/train-train_baseline rollout_opt/results/train-train_low_cap1536 && python rollout_opt/bench/report.py rollout_opt/results/bench-v1
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+This recomputes the tables from the committed logs on CPU in about 1 minute, with no token. It does not rerun the GPU measurement. The GPU measurement (H200) is `bash rollout_opt/deploy/whitehalo/bench.sh` (1 GPU) and `bash rollout_opt/deploy/whitehalo/train.sh` (2 GPUs per run). It needs an HF token and installs Playwright and Chromium at start; see `rollout_opt/deploy/whitehalo/README.md`. Our runs used Modal with the same images, flags and configs.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+Nothing from other participants. Halo 1.3.0 and its Gemma 4 recipe and chat template; the PixelFix environment, our own project (branch `pixelfix`).
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+- Fewer than 3 repeats per side; one environment (PixelFix) only.
+- 10 training steps per arm, so effects on final model quality are not measured; effort and cap were trained together.
+- The answer room must fit the environment's longest legitimate tool call.
+- The whitehalo rerun recipe has not run on real GPUs, and the training data repo is private.
 
 ## Acknowledgment
 
