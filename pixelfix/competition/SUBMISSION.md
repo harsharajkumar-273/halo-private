@@ -123,7 +123,7 @@ The split is by template and was locked before training (`data/split.json`).
 
 - Adapter: `<HF model link>`
 - Dataset and eval outputs: `<HF dataset link>`
-- Paper draft (ICML 2027 submission): "Reasoning Budgets Confound RL Gains in Browser-Verified Repair Agents"
+- Paper: in preparation (a preprint link will be added when it is public).
 - Writeup / demo: `<HF Space or Lovable link>`
 - Platforms used: Halo 1.3.0; Modal (training and evals); Hugging Face (datasets, code); Nebius Token Factory (template generation); OpenRouter (early base-model evals).
 - Team lead: `<…>`

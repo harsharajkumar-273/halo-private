@@ -22,7 +22,7 @@ MAX_FILE = int(9.5 * 1024 * 1024)
 MAX_TOTAL = 95 * 1024 * 1024
 SECRET = re.compile(r"(sk-[A-Za-z0-9-]{20,}|tvly-[A-Za-z0-9_-]{20,}|hf_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|"
                     r"gh[pousr]_[A-Za-z0-9]{20,}|v1\.CmQK[A-Za-z0-9._-]{20,}|[A-Z]{2,}-HALO-COMPETITION-[A-Z0-9]+)")
-SKIP_PREFIXES = ("release/", "runs/", "checkpoints/")
+SKIP_PREFIXES = ("release/", "runs/", "checkpoints/", "paper/")  # the paper is under double-blind review: not in the public repo
 
 
 def tracked():
