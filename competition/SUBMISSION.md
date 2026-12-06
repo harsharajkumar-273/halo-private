@@ -9,7 +9,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: google/gemma-4-26B-A4B-it
 - Category (optimization tracks): async-rl
 - Reference row (optimization tracks): none (no row measures async RL on Gemma 4; own benchmark)
-- Best-use tracks: none
+- Best-use tracks: modal
 - Team lead: @harsharajkumar-273
 - Branch of the public fork that holds the final code: rollout-opt
 

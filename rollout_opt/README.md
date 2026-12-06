@@ -197,6 +197,11 @@ EVAL_BASE_URL=http://127.0.0.1:8766/v1 EVAL_MODEL=mock python bench/rollout_benc
 - **Two evaluation setups.** The benchmark samples at the training temperature (1.0, 12 turns) to measure rollouts as training sees them. The held-out evaluation uses temperature 0 and 10 turns. The absolute success rates are therefore not comparable between the two tables; the direction is the same.
 - **Timing is approximate.** Round wall-clock on a dedicated inference GPU stands in for a step's rollout phase. In training, the same GPU also receives weight syncs.
 
+## Platforms used
+
+- **Modal** (best-use track): every GPU run. The rollout benchmark ran on 1× H200 and the two matched training runs on 2× H200 each, one container per run built from Halo's 1.3.0 trainer image with Halo's vLLM packages and Chromium added (`deploy/halo_combined.Dockerfile`, `deploy/modal_bench.py`, `deploy/modal_train.py`). Hours and cost per run are in the compute log below.
+- **Hugging Face**: hosted the Gemma 4 weights and the PixelFix training data (`hrajkum/pixelfix-data`).
+
 ## Compute used
 
 | run | hardware | time | cost (at $4.99 per GPU-hour) |
