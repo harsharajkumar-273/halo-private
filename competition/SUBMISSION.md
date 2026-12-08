@@ -44,6 +44,8 @@ Nothing from other participants. Halo 1.3.0 and its Gemma 4 recipe; Playwright/C
 - Eval noise is large on big pages (runs of one configuration differ by up to 12 points), so only the single-bug gain is significant once run noise is included.
 - Text observations, Chromium and Gemma 4 only.
 - Elements the agent adds are not checked.
+- Fresh items (seed 7, 290 single-bug tasks, one run each): base 89.3% vs RL 87.9% (−1.4, CI −4.4 to +1.6). The single-bug benchmark gain did not carry over to regenerated items. The generator makes single-bug items only, so the multi-bug gains have no fresh-item test.
+- No measurable loss of general capability (both models with the thinking cap, one run each): IFEval 92.2 vs 93.0, GSM8K 95.5 vs 96.0, MMLU 90.5 vs 90.4, PyFix tool use 72.2 vs 75.9; every 95% interval includes zero.
 
 ## Acknowledgment
 

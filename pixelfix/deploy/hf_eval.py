@@ -32,7 +32,8 @@ LOCAL = os.environ.get("PIXELFIX_LOCAL") == "1"
 CODE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) if LOCAL else "/opt/pixelfix"
 TEMPLATE = f"{CODE}/deploy/templates/gemma4-reasoning-effort.jinja"  # the template saved with the training checkpoints
 EVAL_SETS = {"big": "data/big_bench/eval.jsonl", "realworld": "data/realworld/hard_bench/eval.jsonl",
-             "single": "data/bench/eval.jsonl"}
+             "single": "data/bench/eval.jsonl", "pyfix": "data/pyfix/eval.jsonl",
+             "fresh": "data/fresh/seed7/eval.jsonl"}  # fresh: regenerated items, scripts/fresh_items.py --seed 7  # pyfix: scripts/eval_pyfix.py
 # Same server env and flags as the Modal eval (modal_halo.VLLM_ENV / SERVE_ARGS), minus weight-sync settings.
 VLLM_ENV = {"PYTHONPATH": "/opt/vllm_patches:/opt/nccl_compat", "VLLM_USE_V2_MODEL_RUNNER": "1",
             "VLLM_ENABLE_CUDA_COMPATIBILITY": "0", "VLLM_ENFORCE_STRICT_TOOL_CALLING": "0"}
@@ -123,6 +124,10 @@ def main():
     ap.add_argument("--adapter-path", default="", help="local adapter folder (relative to the checkout or absolute)")
     ap.add_argument("--extra-body", default="{}")
     ap.add_argument("--max-tokens", type=int, default=4096)
+    ap.add_argument("--max-turns", type=int, default=10)
+    ap.add_argument("--also", action="append", default=[],
+                    help="NAME[@TURNS]=JSON: run another arm (its own --extra-body, optionally its own --max-turns) "
+                         "concurrently against the same server")
     ap.add_argument("--edit-mode", default="write", choices=["write", "patch"])
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--workers", type=int, default=16)
@@ -132,7 +137,7 @@ def main():
     ap.add_argument("--baseline", default="", help="with --score: an earlier score dir to compare against")
     a = ap.parse_args()
     from huggingface_hub import snapshot_download
-    if not LOCAL:
+    if not LOCAL and os.environ.get("PIXELFIX_SKIP_FETCH") != "1":  # 1 = code already in CODE (job overlay)
         snapshot_download(REPO, local_dir=CODE, allow_patterns=[
             "pixelfix/*", "scripts/*", "deploy/templates/*", "data/split.json", "data/bench/*", "data/big_bench/*",
             "data/realworld/hard_bench/*", "data/templates/*", "data/big_templates/*"])
@@ -159,19 +164,48 @@ def main():
             code = sh(cmd, cwd=CODE, env=env).returncode
             print(f"score: exit {code}; results in {out}/score/summary.md", flush=True)
             return
+        arms = [(a.label, out, a.extra_body, a.max_turns)]
+        for spec in a.also:
+            name, body = spec.split("=", 1)
+            name, _, turns = name.partition("@")
+            arms.append((name, out.replace(f"eval-{a.label}", f"eval-{name}"), body, int(turns or a.max_turns)))
         for s in a.sets.split(","):
-            cmd = [sys.executable, "scripts/eval_checkpoint.py", "--tasks", EVAL_SETS[s], "--out", f"{out}/{s}",
-                   "--workers", str(a.workers), "--modes", "render", "--max-turns", "10", "--max-renders", "8",
-                   "--max-tokens", str(a.max_tokens), "--temperature", "0", "--resume"]
-            if a.limit:
-                cmd += ["--limit", str(a.limit)]
-            with open(f"{out}/{s}.log", "w") as log:
-                code = sh(cmd, cwd=CODE, env=env, stdout=log, stderr=subprocess.STDOUT).returncode
-            print(f"{s}: exit {code}\n" + open(f"{out}/{s}.log").read()[-1500:], flush=True)
-            upload(out, a.label)
+            procs = []
+            for label, o, body, turns in arms:
+                os.makedirs(o, exist_ok=True)
+                if s == "pyfix":
+                    cmd = [sys.executable, "scripts/eval_pyfix.py", "--tasks", EVAL_SETS[s], "--out", f"{o}/{s}",
+                           "--workers", str(a.workers), "--max-turns", str(turns), "--max-tokens", str(a.max_tokens),
+                           "--temperature", "0", "--resume"]
+                else:
+                    cmd = [sys.executable, "scripts/eval_checkpoint.py", "--tasks", EVAL_SETS[s], "--out", f"{o}/{s}",
+                           "--workers", str(a.workers), "--modes", "render", "--max-turns", str(turns),
+                           "--max-renders", "8", "--max-tokens", str(a.max_tokens), "--temperature", "0", "--resume"]
+                if a.limit:
+                    cmd += ["--limit", str(a.limit)]
+                log = open(f"{o}/{s}.log", "w")
+                print("$", " ".join(cmd), flush=True)
+                procs.append((label, o, log, subprocess.Popen(cmd, cwd=CODE, env={**env, "EVAL_EXTRA_BODY": body},
+                                                              stdout=log, stderr=subprocess.STDOUT)))
+            pending = list(procs)
+            while pending:  # upload each arm as soon as it finishes, not in launch order
+                for item in list(pending):
+                    label, o, log, p = item
+                    if p.poll() is None:
+                        continue
+                    pending.remove(item)
+                    log.close()
+                    print(f"{label} {s}: exit {p.returncode}\n" + open(f"{o}/{s}.log").read()[-1500:], flush=True)
+                    upload(o, label)
+                time.sleep(15)
     finally:
         server.terminate()
         upload(out, a.label)
+        for spec in a.also:
+            name = spec.split("=", 1)[0].partition("@")[0]
+            o = out.replace(f"eval-{a.label}", f"eval-{name}")
+            if os.path.isdir(o):
+                upload(o, name)
 
 
 if __name__ == "__main__":
