@@ -1,0 +1,6 @@
+# big pages with 5 base runs (rerun, rep2-rep5; rep4/rep5 added Dec 7, job 6b178f26ee3e16bc21b4f388)
+
+=== big (n=128 tasks, 16 templates)
+  base       runs 0.570 0.609 0.484 0.570 0.594 | mean 0.566 sd 0.048
+  fixed      runs 0.594 0.586 0.617 | mean 0.599 sd 0.016
+  fixed-base  +0.033  templates-only CI [-0.017,+0.077]  templates+runs CI [-0.047,+0.116]

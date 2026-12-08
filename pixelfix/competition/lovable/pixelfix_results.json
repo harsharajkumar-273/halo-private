@@ -581,5 +581,418 @@
   "base_default": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>* { box-sizing: border-box; }\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\n\n/* section 0 */\n.pf-s0 *, .pf-s0 { box-sizing: border-box; height: 24px; }\n.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s0 .pt { max-width: 760px; margin: 24px auto; padding: 0 16px; position: absolute; top: 0; left: 0; }\n.pf-s0 .switch button { padding: 8px 14px; border: 1px solid #a78bfa; border-radius: 999px; background: #f5f3ff; font: inherit; overflow-wrap: anywhere; max-width: none; width: 600px; }\n.pf-s0 .note { padding: 8px 12px; border-radius: 8px; background: #ede9fe; overflow-wrap: anywhere; }\n.pf-s0 .tiers { display: grid; grid-template-columns: repeat(3, 240px); gap: 12px; margin-top: 16px; }\n@media (min-width: 560px) { .pf-s0 .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n.pf-s0 .tier { min-width: 0; padding: 16px; border: 1px solid #e5e7eb; border-radius: 12px; }\n.pf-s0 .tier h3 { margin: 0 0 6px; overflow-wrap: anywhere; }\n.pf-s0 .tier p { margin: 0; font-size: 1.5rem; font-weight: 700; }\n\n/* section 1 */\n.pf-s1 *, .pf-s1 { box-sizing: border-box; }\n.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s1 .shop { padding: 24px 16px; }\n.pf-s1 .product { display: flex; flex-direction: column; gap: 16px; max-width: 720px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }\n@media (min-width: 640px) { .pf-s1 .product { flex-direction: row; } }\n.pf-s1 .thumb { flex: 0 0 160px; height: 160px; border-radius: 8px; background: linear-gradient(135deg, #fde68a, #f59e0b); }\n.pf-s1 .info { flex: 1 1 auto; min-width: 0; }\n.pf-s1 .info h2 { margin: 0 0 4px; font-size: 1.25rem; overflow-wrap: anywhere; }\n.pf-s1 .price { margin: 0 0 8px; font-weight: 700; }\n.pf-s1 .info p { overflow-wrap: anywhere; }\n.pf-s1 .info button { padding: 10px 16px; border: 0; border-radius: 8px; background: #111827; color: #fff; font: inherit; overflow-wrap: anywhere; max-width: 100%; }\n\n/* section 2 */\n.pf-s2 *, .pf-s2 { box-sizing: border-box; }\n.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s2 .grid { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 16px; max-width: 1200px; margin: 0 auto; }\n@media (min-width: 560px) { .pf-s2 .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n@media (min-width: 1000px) { .pf-s2 .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }\n.pf-s2 .item { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; min-width: 0; }\n.pf-s2 .ph { height: 120px; border-radius: 8px; background: #e0e7ff; margin-bottom: 8px; }\n.pf-s2 .item h3 { margin: 0 0 4px; font-size: 1rem; overflow-wrap: anywhere; }\n.pf-s2 .item p { margin: 0; color: #6b7280; }\n</style>\n</head>\n<body>\n<main class=\"pf-page\">\n<section class=\"pf-s0\">\n<section class=\"pt\" data-pf-id=\"s0_pt\">\n  <div class=\"switch\" data-pf-id=\"s0_switch\">\n    <button data-pf-id=\"s0_yearly_btn\" data-pf-toggle=\"s0_yearly_note\" data-pf-long=\"Show the discount for yearly billing\">Yearly billing</button>\n  </div>\n  <p class=\"note\" data-pf-id=\"s0_yearly_note\" hidden data-pf-long=\"Pay yearly and get two months free on every plan, billed once per year with a full refund available within the first thirty days.\">Save 2 months with yearly billing.</p>\n  <div class=\"tiers\" data-pf-id=\"s0_tiers\">\n    <div class=\"tier\" data-pf-id=\"s0_tier_a\" data-pf-noovl=\"s0_t\"><h3 data-pf-id=\"s0_ta\" data-pf-long=\"Starter for side projects\">Starter</h3><p data-pf-id=\"s0_tap\">$0</p></div>\n    <div class=\"tier\" data-pf-id=\"s0_tier_b\" data-pf-noovl=\"s0_t\"><h3 data-pf-id=\"s0_tb\" data-pf-long=\"Business for growing companies\">Business</h3><p data-pf-id=\"s0_tbp\">$49</p></div>\n  </div>\n</section>\n</section>\n<section class=\"pf-s1\">\n<main class=\"shop\">\n  <article class=\"product\" data-pf-id=\"s1_product\">\n    <div class=\"thumb\" data-pf-id=\"s1_thumb\" data-pf-noovl=\"s1_p\"></div>\n    <div class=\"info\" data-pf-id=\"s1_info\" data-pf-noovl=\"s1_p\">\n      <h2 data-pf-id=\"s1_pname\" data-pf-long=\"Ergonomic aluminium laptop stand with adjustable height\">Laptop stand</h2>\n      <p class=\"price\" data-pf-id=\"s1_price\">$49.00</p>\n      <p data-pf-id=\"s1_blurb\" data-pf-long=\"Raises your screen to eye level, folds flat for travel, and works with laptops from eleven to seventeen inches.\">Raises your screen to eye level.</p>\n      <button data-pf-id=\"s1_add\" data-pf-long=\"Add this item to your shopping cart\">Add to cart</button>\n    </div>\n  </article>\n</main>\n</section>\n<section class=\"pf-s2\">\n<section class=\"grid\" data-pf-id=\"s2_grid\">\n  <div class=\"item\" data-pf-id=\"s2_i1\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i1_name\" data-pf-long=\"Organic cotton crewneck sweater in oatmeal\">Sweater</h3><p data-pf-id=\"s2_i1_price\">$68</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i2\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i2_name\" data-pf-long=\"Waterproof hiking boots with recycled soles\">Boots</h3><p data-pf-id=\"s2_i2_price\">$140</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i3\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i3_name\" data-pf-long=\"Merino wool beanie, one size fits most\">Beanie</h3><p data-pf-id=\"s2_i3_price\">$24</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i4\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i4_name\" data-pf-long=\"Insulated stainless steel water bottle, one litre\">Bottle</h3><p data-pf-id=\"s2_i4_price\">$32</p></div>\n</section>\n</section>\n</main>\n<script>\ndocument.querySelectorAll('[data-pf-toggle]').forEach(function (b) {\n  b.addEventListener('click', function () {\n    var t = document.querySelector('[data-pf-id=\"' + b.getAttribute('data-pf-toggle') + '\"]');\n    t.hidden = !t.hidden;\n  });\n});\n</script>\n\n</body>\n</html>\n",
   "base_low": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>* { box-sizing: border-box; }\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\n\n/* section 0 */\n.pf-s0 *, .pf-s0 { box-sizing: border-box; }\n.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s0 .pt { max-width: 760px; margin: 24px auto; padding: 0 16px; }\n.pf-s0 .switch button { padding: 8px 14px; border: 1px solid #a78bfa; border-radius: 999px; background: #f5f3ff; font: inherit; overflow-wrap: anywhere; max-width: 100%; width: 100%; }\n.pf-s0 .note { padding: 8px 12px; border-radius: 8px; background: #ede9fe; overflow-wrap: anywhere; }\n.pf-s0 .tiers { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }\n@media (min-width: 560px) { .pf-s0 .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n@media (min-width: 760px) { .pf-s0 .tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }\n.pf-s0 .tier { min-width: 0; padding: 16px; border: 1px solid #e5e7eb; border-radius: 12px; }\n.pf-s0 .tier h3 { margin: 0 0 6px; overflow-wrap: anywhere; }\n.pf-s0 .tier p { margin: 0; font-size: 1.5rem; font-weight: 700; }\n\n/* section 1 */\n.pf-s1 *, .pf-s1 { box-sizing: border-box; }\n.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s1 .shop { padding: 24px 16px; }\n.pf-s1 .product { display: flex; flex-direction: column; gap: 16px; max-width: 720px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }\n@media (min-width: 640px) { .pf-s1 .product { flex-direction: row; } }\n.pf-s1 .thumb { flex: 0 0 160px; height: 160px; border-radius: 8px; background: linear-gradient(135deg, #fde68a, #f59e0b); }\n.pf-s1 .info { flex: 1 1 auto; min-width: 0; }\n.pf-s1 .info h2 { margin: 0 0 4px; font-size: 1.25rem; overflow-wrap: anywhere; }\n.pf-s1 .price { margin: 0 0 8px; font-weight: 700; }\n.pf-s1 .info p { overflow-wrap: anywhere; }\n.pf-s1 .info button { padding: 10px 16px; border: 0; border-radius: 8px; background: #111827; color: #fff; font: inherit; overflow-wrap: anywhere; max-width: 100%; }\n\n/* section 2 */\n.pf-s2 *, .pf-s2 { box-sizing: border-box; }\n.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s2 .grid { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 16px; max-width: 1200px; margin: 0 auto; }\n@media (min-width: 560px) { .pf-s2 .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n@media (min-width: 1000px) { .pf-s2 .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }\n.pf-s2 .item { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; min-width: 0; }\n.pf-s2 .ph { height: 120px; border-radius: 8px; background: #e0e7ff; margin-bottom: 8px; }\n.pf-s2 .item h3 { margin: 0 0 4px; font-size: 1rem; overflow-wrap: anywhere; }\n.pf-s2 .item p { margin: 0; color: #6b7280; }</style>\n</head>\n<body>\n<main class=\"pf-page\">\n<section class=\"pf-s0\">\n<section class=\"pt\" data-pf-id=\"s0_pt\">\n  <div class=\"switch\" data-pf-id=\"s0_switch\">\n    <button data-pf-id=\"s0_yearly_btn\" data-pf-toggle=\"s0_yearly_note\" data-pf-long=\"Show the discount for yearly billing\">Yearly billing</button>\n  </div>\n  <p class=\"note\" data-pf-id=\"s0_yearly_note\" hidden data-pf-long=\"Pay yearly and get two months free on every plan, billed once per year with a full refund available within the first thirty days.\">Save 2 months with yearly billing.</p>\n  <div class=\"tiers\" data-pf-id=\"s0_tiers\">\n    <div class=\"tier\" data-pf-id=\"s0_tier_a\" data-pf-noovl=\"s0_t\"><h3 data-pf-id=\"s0_ta\" data-pf-long=\"Starter for side projects\">Starter</h3><p data-pf-id=\"s0_tap\">$0</p></div>\n    <div class=\"tier\" data-pf-id=\"s0_tier_b\" data-pf-noovl=\"s0_t\"><h3 data-pf-id=\"s0_tb\" data-pf-long=\"Business for growing companies\">Business</h3><p data-pf-id=\"s0_tbp\">$49</p></div>\n  </div>\n</section>\n</section>\n<section class=\"pf-s1\">\n<main class=\"shop\">\n  <article class=\"product\" data-pf-id=\"s1_product\">\n    <div class=\"thumb\" data-pf-id=\"s1_thumb\" data-pf-noovl=\"s1_p\"></div>\n    <div class=\"info\" data-pf-id=\"s1_info\" data-pf-noovl=\"s1_p\">\n      <h2 data-pf-id=\"s1_pname\" data-pf-long=\"Ergonomic aluminium laptop stand with adjustable height\">Laptop stand</h2>\n      <p class=\"price\" data-pf-id=\"s1_price\">$49.00</p>\n      <p data-pf-id=\"s1_blurb\" data-pf-long=\"Raises your screen to eye level, folds flat for travel, and works with laptops from eleven to seventeen inches.\">Raises your screen to eye level.</p>\n      <button data-pf-id=\"s1_add\" data-pf-long=\"Add this item to your shopping cart\">Add to cart</button>\n    </div>\n  </article>\n</main>\n</section>\n<section class=\"pf-s2\">\n<section class=\"grid\" data-pf-id=\"s2_grid\">\n  <div class=\"item\" data-pf-id=\"s2_i1\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i1_name\" data-pf-long=\"Organic cotton crewneck sweater in oatmeal\">Sweater</h3><p data-pf-id=\"s2_i1_price\">$68</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i2\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i2_name\" data-pf-long=\"Waterproof hiking boots with recycled soles\">Boots</h3><p data-pf-id=\"s2_i2_price\">$140</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i3\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i3_name\" data-pf-long=\"Merino wool beanie, one size fits most\">Beanie</h3><p data-pf-id=\"s2_i3_price\">$24</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i4\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i4_name\" data-pf-long=\"Insulated stainless steel water bottle, one litre\">Bottle</h3><p data-pf-id=\"s2_i4_price\">$32</p></div>\n</section>\n</section>\n</main>\n<script>\ndocument.querySelectorAll('[data-pf-toggle]').forEach(function (b) {\n  b.addEventListener('click', function () {\n    var t = document.querySelector('[data-pf-id=\"' + b.getAttribute('data-pf-toggle') + '\"]');\n    t.hidden = !t.hidden;\n  });\n});\n</script>\n\n</body>\n</html>\n",
   "fixed_default": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>* { box-sizing: border-box; }\nbody { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-page { display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }\n\n/* section 0 */\n.pf-s0 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s0 .pt { max-width: 760px; margin: 24px auto; padding: 0 16px; }\n.pf-s0 .switch button { padding: 8px 14px; border: 1px solid #a78bfa; border-radius: 999px; background: #f5f3ff; font: inherit; overflow-wrap: anywhere; width: 100%; max-width: 600px; }\n.pf-s0 .note { padding: 8px 12px; border-radius: 8px; background: #ede9fe; overflow-wrap: anywhere; }\n.pf-s0 .tiers { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }\n@media (min-width: 560px) { .pf-s0 .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n@media (min-width: 800px) { .pf-s0 .tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }\n.pf-s0 .tier { min-width: 0; padding: 16px; border: 1px solid #e5e7eb; border-radius: 12px; }\n.pf-s0 .tier h3 { margin: 0 0 6px; overflow-wrap: anywhere; }\n.pf-s0 .tier p { margin: 0; font-size: 1.5rem; font-weight: 700; }\n\n/* section 1 */\n.pf-s1 *, .pf-s1 { box-sizing: border-box; }\n.pf-s1 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s1 .shop { padding: 24px 16px; }\n.pf-s1 .product { display: flex; flex-direction: column; gap: 16px; max-width: 720px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }\n@media (min-width: 640px) { .pf-s1 .product { flex-direction: row; } }\n.pf-s1 .thumb { flex: 0 0 160px; height: 160px; border-radius: 8px; background: linear-gradient(135deg, #fde68a, #f59e0b); }\n.pf-s1 .info { flex: 1 1 auto; min-width: 0; }\n.pf-s1 .info h2 { margin: 0 0 4px; font-size: 1.25rem; overflow-wrap: anywhere; }\n.pf-s1 .price { margin: 0 0 8px; font-weight: 700; }\n.pf-s1 .info p { overflow-wrap: anywhere; }\n.pf-s1 .info button { padding: 10px 16px; border: 0; border-radius: 8px; background: #111827; color: #fff; font: inherit; overflow-wrap: anywhere; max-width: 100%; }\n\n/* section 2 */\n.pf-s2 *, .pf-s2 { box-sizing: border-box; }\n.pf-s2 { margin: 0; font-family: system-ui, sans-serif; color: #111827; }\n.pf-s2 .grid { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 16px; max-width: 1200px; margin: 0 auto; }\n@media (min-width: 560px) { .pf-s2 .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n@media (min-width: 1000px) { .pf-s2 .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }\n.pf-s2 .item { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; min-width: 0; }\n.pf-s2 .ph { height: 120px; border-radius: 8px; background: #e0e7ff; margin-bottom: 8px; }\n.pf-s2 .item h3 { margin: 0 0 4px; font-size: 1rem; overflow-wrap: anywhere; }\n.pf-s2 .item p { margin: 0; color: #6b7280; }</style>\n</head>\n<body>\n<main class=\"pf-page\">\n<section class=\"pf-s0\">\n<section class=\"pt\" data-pf-id=\"s0_pt\">\n  <div class=\"switch\" data-pf-id=\"s0_switch\">\n    <button data-pf-id=\"s0_yearly_btn\" data-pf-toggle=\"s0_yearly_note\" data-pf-long=\"Show the discount for yearly billing\">Yearly billing</button>\n  </div>\n  <p class=\"note\" data-pf-id=\"s0_yearly_note\" hidden data-pf-long=\"Pay yearly and get two months free on every plan, billed once per year with a full refund available within the first thirty days.\">Save 2 months with yearly billing.</p>\n  <div class=\"tiers\" data-pf-id=\"s0_tiers\">\n    <div class=\"tier\" data-pf-id=\"s0_tier_a\" data-pf-noovl=\"s0_t\"><h3 data-pf-id=\"s0_ta\" data-pf-long=\"Starter for side projects\">Starter</h3><p data-pf-id=\"s0_tap\">$0</p></div>\n    <div class=\"tier\" data-pf-id=\"s0_tier_b\" data-pf-noovl=\"s0_t\"><h3 data-pf-id=\"s0_tb\" data-pf-long=\"Business for growing companies\">Business</h3><p data-pf-id=\"s0_tbp\">$49</p></div>\n  </div>\n</section>\n</section>\n<section class=\"pf-s1\">\n<main class=\"shop\">\n  <article class=\"product\" data-pf-id=\"s1_product\">\n    <div class=\"thumb\" data-pf-id=\"s1_thumb\" data-pf-noovl=\"s1_p\"></div>\n    <div class=\"info\" data-pf-id=\"s1_info\" data-pf-noovl=\"s1_p\">\n      <h2 data-pf-id=\"s1_pname\" data-pf-long=\"Ergonomic aluminium laptop stand with adjustable height\">Laptop stand</h2>\n      <p class=\"price\" data-pf-id=\"s1_price\">$49.00</p>\n      <p data-pf-id=\"s1_blurb\" data-pf-long=\"Raises your screen to eye level, folds flat for travel, and works with laptops from eleven to seventeen inches.\">Raises your screen to eye level.</p>\n      <button data-pf-id=\"s1_add\" data-pf-long=\"Add this item to your shopping cart\">Add to cart</button>\n    </div>\n  </article>\n</main>\n</section>\n<section class=\"pf-s2\">\n<section class=\"grid\" data-pf-id=\"s2_grid\">\n  <div class=\"item\" data-pf-id=\"s2_i1\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i1_name\" data-pf-long=\"Organic cotton crewneck sweater in oatmeal\">Sweater</h3><p data-pf-id=\"s2_i1_price\">$68</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i2\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i2_name\" data-pf-long=\"Waterproof hiking boots with recycled soles\">Boots</h3><p data-pf-id=\"s2_i2_price\">$140</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i3\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i3_name\" data-pf-long=\"Merino wool beanie, one size fits most\">Beanie</h3><p data-pf-id=\"s2_i3_price\">$24</p></div>\n  <div class=\"item\" data-pf-id=\"s2_i4\" data-pf-noovl=\"s2_g\"><div class=\"ph\"></div><h3 data-pf-id=\"s2_i4_name\" data-pf-long=\"Insulated stainless steel water bottle, one litre\">Bottle</h3><p data-pf-id=\"s2_i4_price\">$32</p></div>\n</section>\n</section>\n</main>\n<script>\ndocument.querySelectorAll('[data-pf-toggle]').forEach(function (b) {\n  b.addEventListener('click', function () {\n    var t = document.querySelector('[data-pf-id=\"' + b.getAttribute('data-pf-toggle') + '\"]');\n    t.hidden = !t.hidden;\n  });\n});\n</script>\n\n</body>\n</html>\n"
+ },
+ "repeats_low_cap": {
+  "note": "Low effort + 1,536-token thinking cap. Each value is held-out success (%) of one independent run of the same eval (greedy decoding on vLLM is not repeatable run to run). CIs are 95%, paired by task; 'templates_and_runs' also resamples runs. Big pages have five base runs; the other sets have three base runs and three RL runs.",
+  "sets": {
+   "big": {
+    "label": "Big multi-bug pages",
+    "tasks": 128,
+    "base_runs": [
+     57.0,
+     60.9,
+     48.4,
+     57.0,
+     59.4
+    ],
+    "rl_runs": [
+     59.4,
+     58.6,
+     61.7
+    ],
+    "base_mean": 56.6,
+    "rl_mean": 59.9,
+    "diff_pts": 3.3,
+    "ci_templates_and_runs": [
+     -4.7,
+     11.6
+    ]
+   },
+   "realworld": {
+    "label": "Real-world MDN pages",
+    "tasks": 203,
+    "base_runs": [
+     64.5,
+     67.5,
+     68.5
+    ],
+    "rl_runs": [
+     72.4,
+     72.4,
+     70.0
+    ],
+    "base_mean": 66.8,
+    "rl_mean": 71.6,
+    "diff_pts": 4.8,
+    "ci_templates_and_runs": [
+     -1.3,
+     10.7
+    ]
+   },
+   "single": {
+    "label": "Single-bug pages",
+    "tasks": 165,
+    "base_runs": [
+     95.8,
+     95.2,
+     94.5
+    ],
+    "rl_runs": [
+     97.6,
+     98.8,
+     98.8
+    ],
+    "base_mean": 95.2,
+    "rl_mean": 98.4,
+    "diff_pts": 3.2,
+    "ci_templates_and_runs": [
+     1.0,
+     5.7
+    ]
+   }
+  },
+  "rl_model": "RL fixed conditions, step 25"
+ },
+ "controls_base_model": {
+  "note": "Base model only, held-out success (%), one run each on Hugging Face Jobs. Reference row: low effort + cap. Differences vs reference in points with 95% CI; bold only where the CI excludes zero.",
+  "columns": [
+   "big",
+   "realworld",
+   "single"
+  ],
+  "rows": [
+   {
+    "setting": "Low effort + 1,536 thinking cap (reference)",
+    "values": [
+     57.0,
+     64.5,
+     95.8
+    ]
+   },
+   {
+    "setting": "Default effort + 1,536 thinking cap",
+    "values": [
+     61.7,
+     63.1,
+     92.7
+    ],
+    "diff": [
+     [
+      4.7,
+      -8.6,
+      19.5
+     ],
+     [
+      -1.5,
+      -8.3,
+      5.5
+     ],
+     [
+      -3.0,
+      -8.1,
+      1.8
+     ]
+    ]
+   },
+   {
+    "setting": "Low effort, no cap",
+    "values": [
+     39.8,
+     57.6,
+     94.5
+    ],
+    "diff": [
+     [
+      -17.2,
+      -26.6,
+      -7.8
+     ],
+     [
+      -6.9,
+      -13.3,
+      -0.5
+     ],
+     [
+      -1.2,
+      -4.6,
+      2.6
+     ]
+    ]
+   },
+   {
+    "setting": "Low effort + cap, reply budget 8,192",
+    "values": [
+     59.4,
+     70.4,
+     95.2
+    ],
+    "diff": [
+     [
+      2.3,
+      -10.2,
+      16.4
+     ],
+     [
+      5.9,
+      0.0,
+      12.1
+     ],
+     [
+      -0.6,
+      -4.6,
+      3.2
+     ]
+    ]
+   },
+   {
+    "setting": "Default effort, reply budget 8,192, no cap",
+    "values": [
+     51.6,
+     58.1,
+     92.7
+    ],
+    "diff": [
+     [
+      -5.5,
+      -17.2,
+      7.8
+     ],
+     [
+      -6.4,
+      -14.8,
+      1.5
+     ],
+     [
+      -3.0,
+      -8.9,
+      2.4
+     ]
+    ]
+   },
+   {
+    "setting": "Low effort + cap, search/replace edits instead of whole-file writes",
+    "values": [
+     39.1,
+     56.2,
+     95.2
+    ],
+    "diff": [
+     [
+      -18.0,
+      -29.7,
+      -6.2
+     ],
+     [
+      -8.4,
+      -17.8,
+      1.0
+     ],
+     [
+      -0.6,
+      -4.9,
+      3.6
+     ]
+    ]
+   }
+  ],
+  "takeaway": "The thinking cap is the active ingredient: without it success drops sharply; with it, effort level matters little."
+ },
+ "eval_noise": {
+  "note": "Same configuration (base model, low effort + cap) on big pages, six independent runs on two platforms (first run on Modal, the other five on HF Jobs). Any two runs disagree on 37% of tasks on average.",
+  "runs": [
+   64.1,
+   57.0,
+   60.9,
+   48.4,
+   57.0,
+   59.4
+  ],
+  "mean": 57.8,
+  "sd": 5.3,
+  "spread_pts": 15.7,
+  "default_effort_base": 25.8
+ },
+ "replications": {
+  "note": "Does the thinking-cap effect hold for another model and another task? Base models only, no training. One run per arm, 95% CIs paired by task and bootstrapped over templates. 'Capped' means low effort + 1,536-token thinking cap for Gemma (vLLM), the enforced 1,536-token thinking cap for Qwen3.8-27B (vLLM), and reasoning_effort low for gpt-oss-120b (Nebius Token Factory; hosted APIs do not enforce a token cap).",
+  "rows": [
+   {
+    "model": "Gemma 4 26B-A4B",
+    "task": "PixelFix big pages",
+    "turns": 10,
+    "default": 25.8,
+    "capped": 64.1,
+    "diff_pts": 38.3,
+    "ci": [
+     25.8,
+     50.0
+    ]
+   },
+   {
+    "model": "Gemma 4 26B-A4B",
+    "task": "PixelFix big pages",
+    "turns": 20,
+    "default": 56.2,
+    "capped": 73.4,
+    "diff_pts": 17.2,
+    "ci": [
+     7.0,
+     27.3
+    ]
+   },
+   {
+    "model": "gpt-oss-120b",
+    "task": "PixelFix big pages",
+    "turns": 10,
+    "default": 14.8,
+    "capped": 53.1,
+    "diff_pts": 38.3,
+    "ci": [
+     25.0,
+     51.6
+    ]
+   },
+   {
+    "model": "gpt-oss-120b",
+    "task": "PixelFix big pages",
+    "turns": 20,
+    "default": 68.0,
+    "capped": 64.1,
+    "diff_pts": -3.9,
+    "ci": [
+     -12.5,
+     4.7
+    ]
+   },
+   {
+    "model": "Gemma 4 26B-A4B",
+    "task": "PyFix (Python, HumanEvalFix bugs)",
+    "turns": 10,
+    "default": 48.1,
+    "capped": 83.3,
+    "diff_pts": 35.2,
+    "ci": [
+     18.5,
+     51.9
+    ]
+   },
+   {
+    "model": "gpt-oss-120b",
+    "task": "PyFix (Python, HumanEvalFix bugs)",
+    "turns": 10,
+    "default": 59.3,
+    "capped": 77.8,
+    "diff_pts": 18.5,
+    "ci": [
+     1.9,
+     35.2
+    ]
+   },
+   {
+    "model": "Qwen3.8-27B",
+    "task": "PixelFix big pages",
+    "turns": 10,
+    "default": 4.7,
+    "capped": 9.4,
+    "diff_pts": 4.7,
+    "ci": [
+     0.0,
+     9.4
+    ],
+    "graded_anyway_default": 59.4,
+    "graded_anyway_capped": 86.7,
+    "graded_anyway_diff_pts": 27.3,
+    "graded_anyway_ci": [
+     16.4,
+     39.8
+    ]
+   },
+   {
+    "model": "Qwen3.8-27B",
+    "task": "PixelFix single-bug pages",
+    "turns": 10,
+    "default": 83.0,
+    "capped": 77.6,
+    "diff_pts": -5.5,
+    "ci": [
+     -10.3,
+     -0.6
+    ],
+    "graded_anyway_default": 98.2,
+    "graded_anyway_capped": 99.4,
+    "graded_anyway_diff_pts": 1.2,
+    "graded_anyway_ci": [
+     -1.2,
+     3.5
+    ]
+   }
+  ],
+  "takeaway": "Capping reasoning helps most when the turn budget is tight. With twice the turns the gap shrinks (Gemma) or disappears (gpt-oss), but the capped model still needs about a third of the tokens. On Qwen the cap removes the same wasted turns and improves the repairs, but a separate habit (rarely submitting) keeps its success low.",
+  "qwen_note": "Qwen3.8-27B: by default 42.5% of its big-page turns run out of tokens mid-thought; with the cap, 0.4%. Its final files get much better (graded anyway, counting files it never submitted: 59.4% to 86.7%), but its success stays low because it rarely calls submit and spends all 10 turns re-checking its work."
+ },
+ "general_check": {
+  "status": "done",
+  "note": "Base Gemma 4 26B-A4B vs the RL adapter (fixed conditions, step 25), both served with vLLM 0.32, low effort + 1,536-token thinking cap, temperature 0. lm-evaluation-harness 0.4.13 via chat completions: IFEval (all 541 prompts, prompt-level strict), GSM8K (gsm8k_cot_llama, first 400, strict match), MMLU (mmlu_cot_llama, 20 questions per subject, 1,140 total). PyFix: 54 multi-turn tool-use tasks, 10 turns. Differences are paired by item with 95% bootstrap intervals. One run each, 1x H200, about 61 minutes.",
+  "rows": [
+   {
+    "benchmark": "IFEval",
+    "measures": "instruction following",
+    "n": 541,
+    "base": 92.2,
+    "rl": 93.0,
+    "diff_pts": 0.7,
+    "ci": [
+     -0.7,
+     2.2
+    ]
+   },
+   {
+    "benchmark": "GSM8K",
+    "measures": "math",
+    "n": 400,
+    "base": 95.5,
+    "rl": 96.0,
+    "diff_pts": 0.5,
+    "ci": [
+     -0.5,
+     1.5
+    ]
+   },
+   {
+    "benchmark": "MMLU",
+    "measures": "knowledge",
+    "n": 1140,
+    "base": 90.5,
+    "rl": 90.4,
+    "diff_pts": -0.1,
+    "ci": [
+     -1.1,
+     0.8
+    ]
+   },
+   {
+    "benchmark": "PyFix",
+    "measures": "multi-turn tool use (Python repair, never trained on)",
+    "n": 54,
+    "base": 72.2,
+    "rl": 75.9,
+    "diff_pts": 3.7,
+    "ci": [
+     -11.1,
+     16.7
+    ]
+   }
+  ],
+  "takeaway": "No measurable loss: every difference is within one point on the standard benchmarks, and every interval includes zero."
+ },
+ "fresh_items": {
+  "note": "290 regenerated single-bug tasks (scripts/fresh_items.py --seed 7: new mutation constants on the eval templates and real-world pages, 50 templates). Low effort + 1,536-token thinking cap, one run each, 95% CI bootstrapped over templates.",
+  "base": 89.3,
+  "rl": 87.9,
+  "diff_pts": -1.4,
+  "ci": [
+   -4.4,
+   1.6
+  ],
+  "takeaway": "On regenerated single-bug items, RL shows no gain over the capped base model. The single-bug benchmark gain (+3.2) does not carry over in this run."
  }
 }
