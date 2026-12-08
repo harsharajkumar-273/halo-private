@@ -22,7 +22,7 @@ The same cap makes GRPO steps 35% faster and the rollout benchmark 1.88× more e
 - We built a controlled testbed to measure this (§3) and ran the planned comparison (§5.3). The predicted gap is small and within noise, and trained policies do not write the predicted hacks (§6).
 - What limits the agent instead is the turn budget. Episodes end unsubmitted, through turns wasted on overlong reasoning (Gemma) or through over-verification (gpt-oss). Wasted turns are invisible to the trainer's counters in a text-protocol environment, because a truncated turn looks like an ordinary turn without a tool call. Limiting reasoning fixes most of it at inference and in training (§5.1, §5.2, §5.4).
 - The effect is not specific to PixelFix. In a second environment, PyFix, it appears for both models: multi-bug Python repair with human-written bugs and a unit-test verifier (§5.5).
-- **The claim is a measurement, not a method.** Capping thinking tokens is an existing vLLM feature. What we add:
+- **The claim is a measurement, not a method.** Capping thinking tokens is an existing vLLM feature. Overthinking in agents has been observed before (Cuadron et al.; T²PO), and learned budget allocation is an active area (§2). What we add:
   - how large the effect is, against training effects;
   - which controls rule out simpler explanations;
   - that it is invisible to standard monitoring.
@@ -34,12 +34,37 @@ The same cap makes GRPO steps 35% faster and the rollout benchmark 1.88× more e
 
 ## 2. Related work
 
-Not claimed here:
-- **Browser-verified repair and preservation**: WebWorld 2608.30530, HTMLCure 2605.26807, WebUIProof 2610.02617.
-- **Frontend agentic RL**: WebCoder 2610.23104, ReLook.
-- **Benchmarks**: DesignBench, SVRepair, GUIRepair.
-- **Verifier weakness and reward hacking in RLVR**: 2505.22203, 2510.00915, Countdown-Code 2603.07084, CATCH 2609.39533, RobustTests 2608.24135, 2606.16062, 2609.01354, 2607.11022. Test overfitting in program repair: 2511.16858. Domain randomization of the environment: PAIRED 2103.01991.
-- **To add before submission**: work on reasoning-length control and overthinking in reasoning models (budget forcing, length penalties, early exit), and on truncation in multi-turn agent RL. Our point is narrower: in a multi-turn tool protocol the cost of overthinking is a *lost action*, not just extra tokens.
+**Overthinking in agents.** Cuadron et al. (2502.08235) analyse 4,018 SWE-bench Verified trajectories and find that reasoning models favour internal reasoning over acting ("analysis paralysis", rogue actions, premature disengagement), and that higher overthinking scores go with lower resolution rates. "Don't Overthink, Don't Underthink" (2608.26442) reports the same trade-off on GAIA, including token-limit exhaustion without gains. These studies are observational: they score trajectories for overthinking and correlate. We intervene, with an enforced per-turn reasoning cap and five controls (§5.1). We then split the effect into repair quality versus finishing within the budget, and find that on PixelFix it is almost entirely finishing.
+
+**The lost action.** T²PO (2605.02178, ICML 2026) observes that in multi-turn agent RL a reasoning trace can outgrow the output budget before the action is emitted. It adds an uncertainty-triggered "stop thinking" intervention and turn resampling to stabilise training. We measure how much this costs. A truncated turn produces no tool call, so in a text-protocol environment it is a turn spent with nothing done. For Gemma 4 these turns are 27% of all turns, and for Qwen3.8 39% on big pages. The trainer's counters see none of them, because the environment records an ordinary turn without a call (§5.2). We also show that a fixed cap, with no learned controller, removes almost all of them.
+
+**Budget allocation for agents.** Several methods learn how to spend a budget across turns:
+- per-turn thinking budgets trained with GRPO (TAB, 2604.05164);
+- budget-conditioned rewards for multi-turn agents (2610.28409);
+- deciding which turns need fresh reasoning (RACE, 2610.12061);
+- conditioning on the remaining turn budget, so the agent answers before the limit (AdaTurn, 2607.14547).
+
+Our results support this line of work: success depends heavily on how reasoning and turns are traded. They also give it a strong, simple baseline. A single static cap moves base Gemma from 25.8% to 64.1% on big pages, which is larger than any training effect we measured. Thinking vs. Doing (TTI, 2506.07976, NeurIPS 2025) argues for scaling interaction rather than per-step reasoning. Our gpt-oss result is a case of the same trade-off: at default effort it re-verifies until it runs out of turns.
+
+**Reasoning-length control.** Most length control targets single-turn reasoning:
+- budget forcing (s1, 2501.19393);
+- RL with length targets (L1, 2503.04697);
+- overlong filtering and soft overlong penalties in RL (DAPO, 2503.14476);
+- the efficient-reasoning literature surveyed in 2508.02120.
+
+In that setting the cost of overthinking is tokens and latency. In a multi-turn tool protocol it is also a lost action and, at a fixed turn limit, an unsubmitted episode. That is why the effect here is tens of points of success rather than a cost saving. We use vLLM's existing `thinking_token_budget`, and we do not propose a new control method.
+
+**Agent evaluation and budgets.** Kapoor et al. (2407.01502, TMLR 2025) argue that agent evaluations must be cost-controlled, and HAL (2510.11977, ICLR 2026) builds that into a leaderboard. Benchmark papers report that success moves with the step limit (e.g. EpiBench 2604.05557; AdaTurn's 48.0% → 26.5% at 4 turns). Closest to our conclusion, 2611.06483 asks what multi-turn RL improves and reports that its gains depend on the interaction budget, shrinking when the budget is tight. Our evidence points the same way from the inference side: at one fixed turn limit, a reasoning setting outweighs RL. We therefore recommend reporting success against the turn budget, with turn-outcome and submit-rate statistics (§5.4).
+
+**What we do not claim.**
+- **Browser-verified repair and preservation:** WebWorld 2608.30530, HTMLCure 2605.26807, WebUIProof 2610.02617.
+- **Frontend agentic RL:** WebCoder 2610.23104, ReLook. Benchmarks: DesignBench, SVRepair, GUIRepair.
+- **Verifier weakness and reward hacking in RLVR:** 2505.22203, 2510.00915, Countdown-Code 2603.07084, CATCH 2609.39533, RobustTests 2608.24135, 2606.16062, 2609.01354, 2607.11022.
+- **Test overfitting in program repair:** 2511.16858. Domain randomization of the environment: PAIRED 2103.01991.
+
+Our condition-overfitting question (§5.3) builds on these and adds a matched-budget measurement in the browser domain. It came out null.
+
+<!-- Citation check before submission. Read in full: 2611.06483, 2610.28409, 2610.12061, 2608.26442. These were described from abstracts and secondary summaries only. -->
 
 ## 3. PixelFix
 
