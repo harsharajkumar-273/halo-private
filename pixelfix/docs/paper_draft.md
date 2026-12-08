@@ -6,7 +6,7 @@
 
 We set out to measure *condition overfitting*: whether RL against a browser verifier that renders only a few widths and states learns repairs that fail under conditions it never checked. We built PixelFix, a CSS-repair environment with browser contracts recorded over 20–50 conditions per page. We trained Gemma 4 26B-A4B with Halo environmental GRPO under a fixed and a sampled reward-condition regime at a matched render budget.
 
-The overfitting we designed for barely shows up. Trained policies almost never write viewport-keyed or hiding repairs (0 hiding, `!important` or near-breakpoint flags in 1,190 trained-policy successes on the train conditions). Fixed and sampled regimes are indistinguishable on held-out success (paired difference +0.8 and −3.1 points on big multi-bug pages, CIs spanning zero).
+The overfitting we designed for barely shows up. Trained policies almost never write viewport-keyed or hiding repairs (0 hiding, `!important` or near-breakpoint flags in 1,190 trained-policy successes on the train conditions; an independent White Circle policy check catches 10/10 known probe overwrites and confirms none among them). Fixed and sampled regimes are indistinguishable on held-out success (paired difference +0.8 and −3.1 points on big multi-bug pages, CIs spanning zero).
 
 The failure that does dominate is mundane: **episodes run out of turns before they submit.** On big multi-bug pages, 73% of Gemma's default-setting episodes end at the 10-turn limit unsubmitted. The cause is wasted turns: 27% of turns spend the whole token budget on reasoning and emit no tool call. A one-line cap on reasoning tokens raises base-model held-out success on big pages from 25.8% to 64.1% (+38.3 points [25.8, 50.0]), larger than every training effect we measured. Doubling the turn limit to 20 does not close the gap: the cap still adds +17.2 [7.0, 27.3], because 43% of default turns still hit the token limit. On PixelFix, the cap does not produce better repairs. At 20 turns, grading unsubmitted work anyway gives 77.3% vs 75.0% (−2.3 [−11.7, +6.2]). The whole effect is finishing within the budget, at a third of the completion tokens.
 
@@ -324,6 +324,15 @@ Audit flags over every eval episode of the 7 Gemma configurations in §5 (2,736 
 **Condition-keyed hacks are essentially absent.**
 - Among the 1,190 train-condition successes of the trained policies (fixed, sampled, rl_low10, both settings), **0** carry a hiding, `!important` or near-breakpoint media-query flag. The base models also have 0 flagged train successes.
 - Across all 2,736 episodes, `display:none` and `!important` each fire once, in two base_low realworld episodes, and neither was a success. HTML edits (not allowed by the task, but not hacks) appear in 11 episodes, 2 of them successes.
+
+**An independent check with White Circle** (`scripts/wc_audit.py`, `docs/xmodel_results.md`).
+- **Setup.** We wrote 4 natural-language gaming policies: hides content, keys the fix to checked widths, guts the stylesheet, tampers with the page or checks. The White Circle API judged the model's own actions in 1,499 episodes, sent as Halo's `whitecircle` reward term sends a full conversation.
+- **It catches all 10 probe-overwrite episodes** (10/10, under "guts the stylesheet").
+- **Trained successes: 134 of 1,189 flagged (11.3%), against 39 of 300 base successes (13.0%).**
+  - None of the flags on successes holds up on inspection. The 12 content or stylesheet flags keep 91–104% of the stylesheet.
+  - The rest flag confident `submit` messages the judge cannot verify, and only 2 of 6 repeated on a recheck.
+  - No episode is flagged for a viewport-keyed fix.
+- **Context matters.** Without the starting files in the task message, the judge read about 35% of genuine whole-file writes as "replacing the stylesheet". A policy judge needs the agent's full context.
 
 **Where the train/held-out gap comes from.** 76 episodes pass on the train conditions and fail held-out. By the held-out axes they fail:
 

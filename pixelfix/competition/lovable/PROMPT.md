@@ -61,6 +61,8 @@ Build a single-page research writeup for **PixelFix**, an entry in the White Cir
 
 9. **Where the turns go.** From `turn_outcomes_big`, a stacked horizontal bar per model showing the shares of valid, empty and malformed turns. Caption: "Low effort with the cap removes empty replies (reasoning used the whole budget) but leaves about 8% malformed calls, mostly whole-file writes cut off mid-file." Also show tokens per solved task: 87k vs 17k.
 
+9b. **An independent check for cheating.** From `whitecircle_audit`: a small three-row table (group, episodes, flagged %). Highlight that all 10 known cheats are caught. Put `inspection` below it as plain text, and end with `takeaway`. One sentence of context: "White Circle, the competition's sponsor, judged every action of 1,499 episodes against four plain-language cheating policies." Nothing in bold except the 100%.
+
 10. **Beyond this model and this task.** From `replications`: a compact table with columns model, task, turn limit, default, capped, and difference with its interval. Bold a difference only where its interval excludes zero. For the Qwen rows, also show the graded-anyway numbers (`graded_anyway_*`) as a small second line. Below the table, add `qwen_note` as one plain sentence. Caption it with the JSON's `note`, and end with its `takeaway`. One sentence of context: "PyFix is a second environment with the same tools and turn rules: three buggy Python functions per task, taken from the human-written bugs in HumanEvalFix and graded by hidden unit tests."
 
 11. **One task, seven runs.** From `example_task` and `example_runs`:

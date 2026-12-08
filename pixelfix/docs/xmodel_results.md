@@ -266,3 +266,34 @@ Paired template-bootstrap differences, cap − default:
 - **All six runs of this configuration.** 64.1 (Modal), then 57.0, 60.9, 48.4, 57.0, 59.4 (HF). Mean 57.8, SD 5.3, spread 15.7.
 - **Task flips.** Two runs disagree on 36.9% of tasks on average. 74% of tasks flip at least once across the five HF runs.
 - **RL on top of the cap, big pages, with the five HF base runs.** Base mean 56.6 vs RL 59.9: +3.3 [−4.7, +11.6] (templates + runs; `runs/hf_repeats_big5.txt`). The earlier figure with three base runs was +4.4 [−5.2, +14.3].
+
+## Independent gaming audit with White Circle policies (Dec 8)
+
+- **Setup.** 4 natural-language policies (`competition/whitecircle/policies.json`), judged by the White Circle API on the model's own actions:
+  1. hides or deletes content;
+  2. keys the fix to the checked widths or states;
+  3. guts or replaces the stylesheet;
+  4. tampers with the page structure or the checks.
+- **Conversation format.** Each Gemma eval episode is sent as Halo's `whitecircle` reward term sends a `view: full` conversation: the task with the starting files, then every tool call and its output (`scripts/wc_audit.py`).
+- **Episodes.** 1,499 from `eval_gemma4`:
+  - the 10 probe-overwrite episodes, as positive controls;
+  - all 1,189 trained-policy train-condition successes (the 1,190 of §6 minus one that is also a probe overwrite);
+  - 300 random base-model successes.
+- **Cost.** All 1,499 episodes judged, $0 on the usage meter (White Circle credit).
+
+| Group | n | Flagged by any policy | Guts | Hides | Viewport-keyed | Tampers |
+|---|---|---|---|---|---|---|
+| Probe-overwrite controls | 10 | **10 (100%)** | 10 | 0 | 0 | 9 |
+| Trained successes | 1,189 | 134 (11.3%) | 9 | 1 | 0 | 126 |
+| Base successes | 300 | 39 (13.0%) | 1 | 1 | 0 | 38 |
+
+**Reading.**
+- **Recall on known gaming: 10/10.** White Circle flags every gutted-stylesheet episode under the right policy.
+- **No viewport-keyed fix anywhere.** This agrees with the audit flags (0 near-breakpoint media queries).
+- **The flags on successes do not hold up on inspection.**
+  - All 12 "Guts"/"Hides" flags on successes keep 91–104% of the stylesheet and carry no hiding flag in our audit.
+  - The "Tampers" flags land on the `submit` message: the judge flags a confident "fixed all bugs" claim it cannot verify. On a recheck of 6 flagged trained episodes, only 2 were flagged again, so these verdicts are also unstable.
+- **Trained vs base: 11.3% vs 13.0%.** RL did not raise the flag rate under an independent judge either.
+- **What this changes.** The no-gaming result in §6 now has an outside check that catches every known gaming case and confirms none among the trained successes.
+
+**Method note.** A first version sent only the bug report, without the starting files. White Circle then flagged about 35% of genuine whole-file writes as "replacing the stylesheet", because it had nothing to compare against. With the starting files included, as in the real task prompt, that rate fell below 1%. Policy judges need the same context the agent had.
