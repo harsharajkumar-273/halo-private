@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" font-family="Helvetica,Arial,sans-serif" font-size="12">
+<rect width="900" height="380" fill="white"/>
+<text x="70" y="32" font-size="14" font-weight="bold" fill="#111">a. gpt-oss-120b</text>
+<text x="410" y="32" text-anchor="end" fill="#555">Ranking flips at ~20 turns</text>
+<line x1="70" x2="410" y1="300.0" y2="300.0" stroke="#e5e5e5"/>
+<text x="62" y="304.0" text-anchor="end" fill="#555">0</text>
+<line x1="70" x2="410" y1="250.0" y2="250.0" stroke="#e5e5e5"/>
+<text x="62" y="254.0" text-anchor="end" fill="#555">20</text>
+<line x1="70" x2="410" y1="200.0" y2="200.0" stroke="#e5e5e5"/>
+<text x="62" y="204.0" text-anchor="end" fill="#555">40</text>
+<line x1="70" x2="410" y1="150.0" y2="150.0" stroke="#e5e5e5"/>
+<text x="62" y="154.0" text-anchor="end" fill="#555">60</text>
+<line x1="70" x2="410" y1="100.0" y2="100.0" stroke="#e5e5e5"/>
+<text x="62" y="104.0" text-anchor="end" fill="#555">80</text>
+<line x1="70" x2="410" y1="50.0" y2="50.0" stroke="#e5e5e5"/>
+<text x="62" y="54.0" text-anchor="end" fill="#555">100</text>
+<text x="104.0" y="318" text-anchor="middle" fill="#555">5</text>
+<text x="160.7" y="318" text-anchor="middle" fill="#555">10</text>
+<text x="217.3" y="318" text-anchor="middle" fill="#555">15</text>
+<text x="274.0" y="318" text-anchor="middle" fill="#555">20</text>
+<text x="387.3" y="318" text-anchor="middle" fill="#555">30</text>
+<line x1="70" x2="410" y1="300" y2="300" stroke="#888"/>
+<text x="240.0" y="338" text-anchor="middle" fill="#333">Turn limit per episode</text>
+<text transform="translate(28,175.0) rotate(-90)" text-anchor="middle" fill="#333">Success on big pages (%)</text>
+<polyline points="104.0,300.0 160.7,263.0 217.3,202.2 274.0,130.0 387.3,116.5" fill="none" stroke="#9ca3af" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="104.0" cy="300.0" r="4" fill="#9ca3af"/>
+<circle cx="160.7" cy="263.0" r="4" fill="#9ca3af"/>
+<circle cx="217.3" cy="202.2" r="4" fill="#9ca3af"/>
+<circle cx="274.0" cy="130.0" r="4" fill="#9ca3af"/>
+<circle cx="387.3" cy="116.5" r="4" fill="#9ca3af"/>
+<polyline points="104.0,218.0 160.7,167.2 217.3,161.2 274.0,139.8 387.3,167.2" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="104.0" cy="218.0" r="4" fill="#2563eb"/>
+<circle cx="160.7" cy="167.2" r="4" fill="#2563eb"/>
+<circle cx="217.3" cy="161.2" r="4" fill="#2563eb"/>
+<circle cx="274.0" cy="139.8" r="4" fill="#2563eb"/>
+<circle cx="387.3" cy="167.2" r="4" fill="#2563eb"/>
+<rect x="240" y="226" width="166" height="44" fill="white" fill-opacity="0.9"/>
+<line x1="246" x2="270" y1="238" y2="238" stroke="#2563eb" stroke-width="2.5"/><text x="276" y="242" fill="#333">Low effort</text>
+<line x1="246" x2="270" y1="258" y2="258" stroke="#9ca3af" stroke-width="2.5" stroke-dasharray="6 4"/><text x="276" y="262" fill="#333">Default effort</text>
+<text x="520" y="32" font-size="14" font-weight="bold" fill="#111">b. Gemma 4 26B-A4B</text>
+<text x="860" y="32" text-anchor="end" fill="#555">Cap leads at every budget</text>
+<line x1="520" x2="860" y1="300.0" y2="300.0" stroke="#e5e5e5"/>
+<text x="512" y="304.0" text-anchor="end" fill="#555">0</text>
+<line x1="520" x2="860" y1="250.0" y2="250.0" stroke="#e5e5e5"/>
+<text x="512" y="254.0" text-anchor="end" fill="#555">20</text>
+<line x1="520" x2="860" y1="200.0" y2="200.0" stroke="#e5e5e5"/>
+<text x="512" y="204.0" text-anchor="end" fill="#555">40</text>
+<line x1="520" x2="860" y1="150.0" y2="150.0" stroke="#e5e5e5"/>
+<text x="512" y="154.0" text-anchor="end" fill="#555">60</text>
+<line x1="520" x2="860" y1="100.0" y2="100.0" stroke="#e5e5e5"/>
+<text x="512" y="104.0" text-anchor="end" fill="#555">80</text>
+<line x1="520" x2="860" y1="50.0" y2="50.0" stroke="#e5e5e5"/>
+<text x="512" y="54.0" text-anchor="end" fill="#555">100</text>
+<text x="554.0" y="318" text-anchor="middle" fill="#555">5</text>
+<text x="610.7" y="318" text-anchor="middle" fill="#555">10</text>
+<text x="667.3" y="318" text-anchor="middle" fill="#555">15</text>
+<text x="724.0" y="318" text-anchor="middle" fill="#555">20</text>
+<text x="837.3" y="318" text-anchor="middle" fill="#555">30</text>
+<line x1="520" x2="860" y1="300" y2="300" stroke="#888"/>
+<text x="690.0" y="338" text-anchor="middle" fill="#333">Turn limit per episode</text>
+<polyline points="554.0,300.0 610.7,235.5 667.3,177.0 724.0,159.5 837.3,112.5" fill="none" stroke="#9ca3af" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="554.0" cy="300.0" r="4" fill="#9ca3af"/>
+<circle cx="610.7" cy="235.5" r="4" fill="#9ca3af"/>
+<circle cx="667.3" cy="177.0" r="4" fill="#9ca3af"/>
+<circle cx="724.0" cy="159.5" r="4" fill="#9ca3af"/>
+<circle cx="837.3" cy="112.5" r="4" fill="#9ca3af"/>
+<polyline points="554.0,286.2 610.7,139.8 667.3,110.5 724.0,116.5 837.3,89.0" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="554.0" cy="286.2" r="4" fill="#2563eb"/>
+<circle cx="610.7" cy="139.8" r="4" fill="#2563eb"/>
+<circle cx="667.3" cy="110.5" r="4" fill="#2563eb"/>
+<circle cx="724.0" cy="116.5" r="4" fill="#2563eb"/>
+<circle cx="837.3" cy="89.0" r="4" fill="#2563eb"/>
+<rect x="690" y="226" width="166" height="44" fill="white" fill-opacity="0.9"/>
+<line x1="696" x2="720" y1="238" y2="238" stroke="#2563eb" stroke-width="2.5"/><text x="726" y="242" fill="#333">Low + 1,536-token cap</text>
+<line x1="696" x2="720" y1="258" y2="258" stroke="#9ca3af" stroke-width="2.5" stroke-dasharray="6 4"/><text x="726" y="262" fill="#333">Default effort</text>
+</svg>

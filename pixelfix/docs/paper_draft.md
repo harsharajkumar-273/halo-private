@@ -286,7 +286,7 @@ gpt-oss-120b on Nebius, the same harness, budget and task sets, default vs `reas
 - The 101 capped turns that hit the limit are mostly long whole-file writes cut off after the forced reasoning close. Only 1.1% of capped turns are empty.
 - **Malformed turns are common for gpt-oss in both arms (27–35%).** Mostly it writes prose without a tool call, or a non-JSON `<tool name=...>` tag. That is a protocol-following cost both arms pay equally.
 
-**The turn-budget curve** (gpt-oss, big pages, `runs/xmodel/gptoss_turn_curve.txt`, `docs/figures/turn_curve_gptoss.svg`):
+**The turn-budget curve** (gpt-oss, big pages, `runs/xmodel/gptoss_turn_curve.txt`, `docs/figures/turn_curve.svg`, panel a):
 
 | Turn limit | Default: success | Default: submitted | Low: success | Low: submitted | Low − default [95% CI] | Tokens, default / low |
 |---|---|---|---|---|---|---|
@@ -301,7 +301,7 @@ gpt-oss-120b on Nebius, the same harness, budget and task sets, default vs `reas
 - **Default effort is budget-hungry.** It uses 13–16 turns and about 10k tokens per episode. Once it has room to finish (submit rate 94.5% at 30 turns), its extra verification produces better repairs than low effort's.
 - **This qualifies the PixelFix claim for gpt-oss.** At 20 turns, graded anyway, repair quality was equal (§5.4 above). With 30 turns, default's verification is worth about 20 points. So the cap is the right setting under tight turn budgets and the wrong one under loose ones. The claim "less reasoning is better" is false in general. What holds is that the comparison is meaningless without the budget.
 
-**The same curve for Gemma** (big pages, HF H200; 5/15/30 turns from jobs `6b1891c0…` and `6b1891c1…`, 10 turns from the main run, 20 turns from §5.4; `docs/xmodel_results.md`):
+**The same curve for Gemma** (big pages, HF H200; 5/15/30 turns from jobs `6b1891c0…` and `6b1891c1…`, 10 turns from the main run, 20 turns from §5.4; `docs/xmodel_results.md`; `docs/figures/turn_curve.svg`, panel b):
 
 | Turn limit | Default: success | Low + cap: success | Cap − default [95% CI] | Turns used, default / cap | Tokens, default / cap |
 |---|---|---|---|---|---|
