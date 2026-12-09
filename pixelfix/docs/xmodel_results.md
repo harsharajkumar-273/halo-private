@@ -297,3 +297,59 @@ Paired template-bootstrap differences, cap − default:
 - **What this changes.** The no-gaming result in §6 now has an outside check that catches every known gaming case and confirms none among the trained successes.
 
 **Method note.** A first version sent only the bug report, without the starting files. White Circle then flagged about 35% of genuine whole-file writes as "replacing the stylesheet", because it had nothing to compare against. With the starting files included, as in the real task prompt, that rate fell below 1%. Policy judges need the same context the agent had.
+
+## gpt-oss-120b turn-budget curve, 5–30 turns (Dec 8)
+
+- **Settings.** Big pages (128), Nebius, the same harness as the 10- and 20-turn runs, default vs `reasoning_effort: low`.
+- **New points.** 5, 15 and 30 turns.
+- **Records.** `runs/xmodel/gptoss_nebius_{default,low}_t{5,15,30}/big/`. Table: `runs/xmodel/gptoss_turn_curve.txt`.
+- **Cost.** ≈ $12 at list prices, paid from Nebius credits.
+- **Runs.** The 30-turn default arm was interrupted twice and resumed with `--resume`. No episodes hit API errors.
+
+| Turn limit | Default: success / submitted / turns / tokens | Low: success / submitted / turns / tokens | Low − default [95% CI] |
+|---|---|---|---|
+| 5 | 0.0 / 0.0 / 5.0 / 3,933 | 32.8 / 56.2 / 4.0 / 2,085 | +32.8 [21.1, 44.5] |
+| 10 | 14.8 / 18.0 / 9.8 / 6,555 | 53.1 / 79.7 / 6.8 / 2,908 | +38.3 [25.0, 51.6] |
+| 15 | 39.1 / 50.0 / 13.5 / 9,277 | 55.5 / 96.1 / 6.9 / 3,066 | +16.4 [4.7, 28.9] |
+| 20 | 68.0 / 78.9 / 15.3 / 9,879 | 64.1 / 99.2 / 7.6 / 3,277 | −3.9 [−12.5, 4.7] |
+| 30 | 73.4 / 94.5 / 15.9 / 10,226 | 53.1 / 99.2 / 6.8 / 3,022 | −20.3 [−31.2, −10.9] |
+
+**Reading.**
+- **The ranking flips.** Low effort wins below 20 turns. Default wins by 20 points at 30 turns.
+- **Low effort is the same policy at every limit.** It uses about 7 turns and about 3k tokens. Its 53–64% spread across 10–30 turns is run-to-run noise, of the size seen for Gemma.
+- **Default effort keeps verifying until about 15 turns.** With enough room it repairs better.
+- **What the paper claims.** Not "less reasoning is better". The claim is that reasoning effort and turn budget trade off, so success at one budget does not rank settings or models.
+
+## Protocol check: Gemma with search/replace patches instead of whole-file writes (Dec 8)
+
+- **Setup.** `--edit-mode patch`: the agent gets `edit_file(path, old, new)`, which replaces one exact match, in place of `write_file`. Base Gemma 4, big pages, 10 turns.
+- **Job.** HF H200 `6b1889e56c8590431152bcf3`, default plus a capped repeat in the same job, 2,829 s, ≈ $3.90. The capped run 1 is from an earlier control.
+- **Records.** `runs/hf/eval-base-{default-patch,low_cap1536-patch,low_cap1536-patch-rep2}/big/`.
+
+| Arm | Success | Submitted | Turns hitting token limit | Empty turns | `edit_file` calls (failed) | Completion tok / ep |
+|---|---|---|---|---|---|---|
+| default, patch | 1.6% | 1.6% | 28.3% | 27.1% | 342 (4%) | 22,544 |
+| low + cap, patch, run 1 | 39.1% | 49.2% | 0.0% | 0.3% | 413 (6%) | 11,905 |
+| low + cap, patch, run 2 | 32.8% | 39.1% | 6.0% | 0.2% | 434 (8%) | 12,084 |
+
+Cap − default, paired template bootstrap: **+31.2 [21.1, 41.4]** (run 2) and **+37.5 [28.9, 46.1]** (run 1). With whole-file writes it was +38.3 [25.8, 50.0].
+
+**Reading.**
+- **The cap effect does not depend on whole-file writes.** With patch edits, default Gemma still wastes 27% of its turns on reasoning that hits the token limit, and almost never submits (1.6%). The cap removes the waste and adds 31–38 points.
+- **Patching is harder for both arms than writing.** The capped arm reaches 33–39% here, against about 58% with whole-file writes. Few edits fail outright (4–8%). The edits are smaller, so more turns go into making them, and fewer episodes submit within 10 turns.
+
+## Gemma turn-budget curve, 5–30 turns (Dec 9)
+
+- **Jobs.** HF H200 `6b1891c0126924c4c851c564` (5 and 15 turns, 8 workers per arm) and `6b1891c1126924c4c851c567` (30 turns, 16 workers per arm). Each arm has 128 episodes and 0 API errors.
+- **Earlier crash.** Job `6b188860` (six arms × 10 workers, 60 browsers) crashed with vLLM EngineDead (ptxas BlockingIOError). Its `eval-base-*-t5/t15/t30` folders hold connection errors only and are **not** used. Keep ≤ 32 browsers per job.
+- **Other points.** 10 turns: `runs/modal/eval-base{,-low_cap1536}`. 20 turns: `runs/hf/eval-base-{default,low_cap1536}-t20`.
+
+| Turns | Default | Low + cap | Cap − default [95% CI] | Turns used d / c | Completion tok / ep d / c |
+|---|---|---|---|---|---|
+| 5 | 0.0% | 5.5% | +5.5 [0.8, 10.9] | 5.0 / 4.7 | 10,224 / 6,301 |
+| 10 | 25.8% | 64.1% | +38.3 [25.8, 50.0] | 9.6 / 8.1 | 22,432 / 10,957 |
+| 15 | 49.2% | 75.8% | +26.6 [15.6, 37.5] | 12.7 / 9.3 | 32,095 / 12,906 |
+| 20 | 56.2% | 73.4% | +17.2 [7.0, 27.3] | 14.3 / 9.0 | 37,064 / 12,869 |
+| 30 | 75.0% | 84.4% | +9.4 [0.8, 17.2] | 15.3 / 9.0 | 38,892 / 12,014 |
+
+**Reading.** Unlike gpt-oss, Gemma's ranking does not flip: the cap leads at every budget. The gap shrinks as default gets room to finish. Capped Gemma uses about 9 turns whatever the limit.

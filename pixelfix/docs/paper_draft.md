@@ -10,7 +10,7 @@ The overfitting we designed for barely shows up. Trained policies almost never w
 
 The failure that does dominate is mundane: **episodes run out of turns before they submit.** On big multi-bug pages, 73% of Gemma's default-setting episodes end at the 10-turn limit unsubmitted. The cause is wasted turns: 27% of turns spend the whole token budget on reasoning and emit no tool call. A one-line cap on reasoning tokens raises base-model held-out success on big pages from 25.8% to 64.1% (+38.3 points [25.8, 50.0]), larger than every training effect we measured. Doubling the turn limit to 20 does not close the gap: the cap still adds +17.2 [7.0, 27.3], because 43% of default turns still hit the token limit. On PixelFix, the cap does not produce better repairs. At 20 turns, grading unsubmitted work anyway gives 77.3% vs 75.0% (−2.3 [−11.7, +6.2]). The whole effect is finishing within the budget, at a third of the completion tokens.
 
-gpt-oss-120b shows the same outcome through a different mechanism. It almost never overruns its token budget, but at default effort it keeps re-rendering and verifying. 82% of its big-page episodes end unsubmitted, although their final CSS would pass about as often as at low effort. At 10 turns, low effort raises its success from 14.8% to 53.1% (+38.3 [25.0, 51.6]). **Doubling the turn limit to 20 closes the gap**: default reaches 68.0% and low 64.1% (−3.9 [−12.5, +4.7]), but default needs 2.0× the turns and 3.0× the API cost per episode. On Qwen3.8-27B, the enforced cap removes the same wasted turns (42.5% → 0.4% of big-page turns hit the limit). It raises graded-anyway repairs by +27.3 [16.4, 39.8], but success stays low because Qwen rarely submits.
+gpt-oss-120b shows the same outcome through a different mechanism. It almost never overruns its token budget, but at default effort it keeps re-rendering and verifying. 82% of its big-page episodes end unsubmitted, although their final CSS would pass about as often as at low effort. At 10 turns, low effort raises its success from 14.8% to 53.1% (+38.3 [25.0, 51.6]). A turn-budget curve from 5 to 30 turns shows the ranking **flip**. Low effort leads by +32.8 at 5 turns and +38.3 at 10. The gap closes at 20 turns. At 30 turns default leads by 20.3 points [10.9, 31.2] (73.4% vs 53.1%), at 3.4× the tokens. Low effort submits after about 7 turns whatever the budget. Default needs about 15 turns, and only then does its extra verification pay off. Gemma's curve does not flip: the cap leads at every budget from 5 to 30 turns, shrinking from +38.3 at 10 turns to +9.4 [0.8, 17.2] at 30, at a third of the tokens. On Qwen3.8-27B, the enforced cap removes the same wasted turns (42.5% → 0.4% of big-page turns hit the limit). It raises graded-anyway repairs by +27.3 [16.4, 39.8], but success stays low because Qwen rarely submits.
 
 A second environment replicates the effect. PyFix is a multi-bug Python repair task built from HumanEvalFix's human-written bugs, run under the same tool protocol and turn budget. At 10 turns the cap raises success by **+35.2** [18.5, 51.9] for Gemma and +18.5 [1.9, 35.2] for gpt-oss, and the gaps shrink at 20 turns. Here, default Gemma's wasted turns cost it the write itself, not just the submit: half its turns hit the token limit, and its final files are rarely fixed at all.
 
@@ -179,6 +179,8 @@ About 60% of the headline gain at 10 turns is finishing within the budget. The r
 - A 3.2× larger reply budget without a cap recovers part of the gap (51.6%), at about twice the tokens.
 - Switching from whole-file writes to search/replace edits hurts on big pages (−18.0). This argues against "the cap just shortens outputs" as the explanation.
 
+**Edit protocol.** With search/replace patches (`edit_file`) in place of whole-file writes, default Gemma succeeds on 1.6% of big pages. 27% of its turns are again empty token-limit overruns. The cap adds +31.2 [21.1, 41.4] and +37.5 [28.9, 46.1] in two runs (`docs/xmodel_results.md`). So the effect is not an artifact of long whole-file writes. Patching lowers success for both arms: the capped arm reaches 33–39% against about 58% with whole-file writes.
+
 **Noise.** The same configuration (base, low + cap, big pages) gave 64.1 (Modal) and 57.0, 60.9, 48.4, 57.0, 59.4 (HF Jobs). That is a mean of 57.8, an SD of 5.3 and a 15.7-point spread at temperature 0. Two runs disagree on 37% of tasks on average, and 74% of tasks flip at least once across the five HF runs. Every single-run difference under ~12 points should be read as noise. The cap effect is 2.4× the full spread.
 
 ### 5.2 The same cap speeds up training and is invisible to the trainer
@@ -284,6 +286,36 @@ gpt-oss-120b on Nebius, the same harness, budget and task sets, default vs `reas
 - The 101 capped turns that hit the limit are mostly long whole-file writes cut off after the forced reasoning close. Only 1.1% of capped turns are empty.
 - **Malformed turns are common for gpt-oss in both arms (27–35%).** Mostly it writes prose without a tool call, or a non-JSON `<tool name=...>` tag. That is a protocol-following cost both arms pay equally.
 
+**The turn-budget curve** (gpt-oss, big pages, `runs/xmodel/gptoss_turn_curve.txt`, `docs/figures/turn_curve_gptoss.svg`):
+
+| Turn limit | Default: success | Default: submitted | Low: success | Low: submitted | Low − default [95% CI] | Tokens, default / low |
+|---|---|---|---|---|---|---|
+| 5 | 0.0% | 0.0% | 32.8% | 56.2% | **+32.8** [21.1, 44.5] | 1.9× |
+| 10 | 14.8% | 18.0% | 53.1% | 79.7% | **+38.3** [25.0, 51.6] | 2.3× |
+| 15 | 39.1% | 50.0% | 55.5% | 96.1% | **+16.4** [4.7, 28.9] | 3.0× |
+| 20 | 68.0% | 78.9% | 64.1% | 99.2% | −3.9 [−12.5, 4.7] | 3.0× |
+| 30 | 73.4% | 94.5% | 53.1% | 99.2% | **−20.3** [−31.2, −10.9] | 3.4× |
+
+- **The ranking flips with the budget.** Which reasoning setting is "better" depends on the turn limit, from +38 points for low effort to −20 points.
+- **Low effort is budget-insensitive.** It submits after about 7 turns at every limit from 10 to 30. Its success across those limits (53.1–64.1%) is within the run-to-run noise we measured for Gemma (§5.1).
+- **Default effort is budget-hungry.** It uses 13–16 turns and about 10k tokens per episode. Once it has room to finish (submit rate 94.5% at 30 turns), its extra verification produces better repairs than low effort's.
+- **This qualifies the PixelFix claim for gpt-oss.** At 20 turns, graded anyway, repair quality was equal (§5.4 above). With 30 turns, default's verification is worth about 20 points. So the cap is the right setting under tight turn budgets and the wrong one under loose ones. The claim "less reasoning is better" is false in general. What holds is that the comparison is meaningless without the budget.
+
+**The same curve for Gemma** (big pages, HF H200; 5/15/30 turns from jobs `6b1891c0…` and `6b1891c1…`, 10 turns from the main run, 20 turns from §5.4; `docs/xmodel_results.md`):
+
+| Turn limit | Default: success | Low + cap: success | Cap − default [95% CI] | Turns used, default / cap | Tokens, default / cap |
+|---|---|---|---|---|---|
+| 5 | 0.0% | 5.5% | +5.5 [0.8, 10.9] | 5.0 / 4.7 | 1.6× |
+| 10 | 25.8% | 64.1% | **+38.3** [25.8, 50.0] | 9.6 / 8.1 | 2.0× |
+| 15 | 49.2% | 75.8% | **+26.6** [15.6, 37.5] | 12.7 / 9.3 | 2.5× |
+| 20 | 56.2% | 73.4% | **+17.2** [7.0, 27.3] | 14.3 / 9.0 | 2.9× |
+| 30 | 75.0% | 84.4% | **+9.4** [0.8, 17.2] | 15.3 / 9.0 | 3.2× |
+
+- **Gemma does not flip.** The cap leads at every budget we tried. The gap peaks at 10 turns and shrinks as default gets room to finish, but stays positive at 30 turns, at a third of the tokens.
+- **At 5 turns both arms fail.** Gemma needs more than 5 turns to read, render, edit and submit even when capped. gpt-oss at low effort managed 32.8% at 5 turns.
+- **The two models differ where it matters.** Given enough turns, gpt-oss's long default reasoning buys better repairs; Gemma's does not. So the budget dependence is general, but whether the cap ever loses is model-specific.
+- **Noise.** The 10-turn capped point (64.1%) is one run; six capped runs averaged 57.8% (SD 5.3). Each other point is a single run, so differences of a few points between adjacent budgets are within noise.
+
 **Other models (partial, not used for claims).**
 - **Qwen3.8-27B on vLLM, exact cap** (H200, one run each, `docs/xmodel_results.md`). This tests the enforced 1,536-token cap on a third model.
   - **The waste is the same as Gemma's.** By default, 42.5% of big-page turns hit the token limit and 39% are empty. With the cap, 0.4% hit the limit and none are empty.
@@ -387,8 +419,8 @@ Long content is involved in 66 of 76. Neither regime ever trains on long content
 
 ## 7. Limitations
 
-- **Two environments, three models.** Gemma 4 and gpt-oss-120b are complete on PixelFix and PyFix. Qwen3.8-27B is complete on PixelFix only, with one run per arm. DeepSeek is partial (§5.4). Both environments use the same text tool protocol with whole-file writes, so the effect could still depend on that protocol. PyFix has 54 tasks, likely seen in pretraining.
-- **The turn limit is a design choice.** The main results use 10 turns per episode. At 20 turns, gpt-oss's gap disappears, while Gemma's shrinks from +38.3 to +17.2 but remains (§5.4). On PixelFix, in neither model does the cap improve repair quality once unsubmitted work is graded. On PyFix, default Gemma often never writes a fix, so graded anyway also favours the cap (§5.5). The claims are therefore about budget and cost, not capability. We have not tested 30+ turns.
+- **Two environments, three models, two edit protocols.** Gemma 4 and gpt-oss-120b are complete on PixelFix and PyFix. Qwen3.8-27B is complete on PixelFix only, with one run per arm. DeepSeek is partial (§5.4). Both environments use a text tool protocol. A PixelFix check with search/replace patches in place of whole-file writes gives the same effect for Gemma: +31.2 [21.1, 41.4] and +37.5 [28.9, 46.1] over two capped runs, with 27% empty default turns (§5.1). Native function calling remains untested. PyFix has 54 tasks, likely seen in pretraining.
+- **The turn limit is a design choice.** The main results use 10 turns per episode. At 20 turns, gpt-oss's gap disappears, while Gemma's shrinks from +38.3 to +17.2 but remains (§5.4). On PixelFix, in neither model does the cap improve repair quality once unsubmitted work is graded. On PyFix, default Gemma often never writes a fix, so graded anyway also favours the cap (§5.5). The claims are therefore about budget and cost, not capability. For gpt-oss we ran 5–30 turns: the cap wins below 20 turns and loses by 20 points at 30 (§5.4). For Gemma the cap leads at every budget from 5 to 30 turns, but each point beyond 10 turns is a single run.
 - **For API models, effort is not the cap.** Hosted providers do not enforce `thinking_token_budget`, so the gpt-oss result tests "less reasoning", not the cap itself.
 - **Short RL budgets** (10–25 steps, one seed per regime). The negative result on fixed vs sampled is "no effect at this budget", not "no effect".
 - **Noisy evaluation.** Temperature-0 vLLM is not repeatable; we see up to 15.7 points between identical runs. Only the cap effects and the single-bug RL effect clear this noise.

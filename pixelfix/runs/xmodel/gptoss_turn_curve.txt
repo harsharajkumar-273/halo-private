@@ -1,0 +1,7 @@
+gpt-oss-120b (Nebius), 128 big pages, temperature 0. Paired template bootstrap, 4000 resamples.
+turns | default: succ sub turns/ep tok/ep | low: succ sub turns/ep tok/ep | low-default succ [95% CI] | tok ratio
+ 5 |   0.0   0.0  5.0   3933 |  32.8  56.2  4.0   2085 | +32.8 [21.1, 44.5] | 1.9x
+10 |  14.8  18.0  9.8   6555 |  53.1  79.7  6.8   2908 | +38.3 [25.0, 51.6] | 2.3x
+15 |  39.1  50.0 13.5   9277 |  55.5  96.1  6.9   3066 | +16.4 [4.7, 28.9] | 3.0x
+20 |  68.0  78.9 15.3   9879 |  64.1  99.2  7.6   3277 |  -3.9 [-12.5, 4.7] | 3.0x
+30 |  73.4  94.5 15.9  10226 |  53.1  99.2  6.8   3022 | -20.3 [-31.2, -10.9] | 3.4x
