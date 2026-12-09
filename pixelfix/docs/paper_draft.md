@@ -1,20 +1,26 @@
 # Out of Turns: Reasoning Budget, Not Reward Hacking, Limits Browser-Rewarded Repair Agents
 
-*Working draft, Dec 6. Every number comes from a file in this repo or from the eval records on the HF dataset; the source is named beside each table. The target is ICML 2027 (abstract Jan 14, paper Jan 22). Section 9 lists the remaining experiments, sized to a $100 budget.*
+*Working draft, Dec 9. Every number comes from a file in this repo or from the eval records on the HF dataset; the source is named beside each table. The target is ICML 2027 (abstract Jan 14, paper Jan 22). Section 9 lists what was spent and what is left of the $100 budget.*
 
 ## Abstract
+
+Browser-rewarded RL for frontend repair invites a specific failure: a policy that satisfies the few widths and states its verifier renders, and breaks elsewhere. We built PixelFix, a CSS-repair environment with contracts recorded over 20–50 browser conditions per page, and trained Gemma 4 26B-A4B with environmental GRPO under fixed and sampled reward conditions at a matched render budget. The predicted overfitting barely appears: the two regimes are indistinguishable on held-out conditions, and trained policies almost never write viewport-keyed or hiding repairs, which an independent White Circle audit confirms. What limits the agent instead is the turn budget. On big multi-bug pages, 27% of Gemma's turns spend the whole token budget on reasoning and emit no action, and most episodes end unsubmitted. A one-line cap on reasoning tokens raises held-out success from 25.8% to 64.1% (+38.3 points [25.8, 50.0]), more than any training effect we measured, at a third of the tokens. The effect replicates with search/replace edits instead of whole-file writes, on a second environment (multi-bug Python repair from HumanEvalFix), and on two further models, but its sign depends on the turn budget. For gpt-oss-120b, low effort wins by 38 points at 10 turns and loses by 20 at 30 turns; for Gemma the cap leads at every budget from 5 to 30 turns. The waste is invisible to the trainer's own counters, yet the same cap makes GRPO steps 35% faster. We conclude that success at a single turn budget is not a property of the model, and that agentic-RL results should be reported against the turn budget, with submit rates and turn outcomes.
+
+## Summary of findings
 
 We set out to measure *condition overfitting*: whether RL against a browser verifier that renders only a few widths and states learns repairs that fail under conditions it never checked. We built PixelFix, a CSS-repair environment with browser contracts recorded over 20–50 conditions per page. We trained Gemma 4 26B-A4B with Halo environmental GRPO under a fixed and a sampled reward-condition regime at a matched render budget.
 
 The overfitting we designed for barely shows up. Trained policies almost never write viewport-keyed or hiding repairs (0 hiding, `!important` or near-breakpoint flags in 1,190 trained-policy successes on the train conditions; an independent White Circle policy check catches 10/10 known probe overwrites and confirms none among them). Fixed and sampled regimes are indistinguishable on held-out success (paired difference +0.8 and −3.1 points on big multi-bug pages, CIs spanning zero).
 
-The failure that does dominate is mundane: **episodes run out of turns before they submit.** On big multi-bug pages, 73% of Gemma's default-setting episodes end at the 10-turn limit unsubmitted. The cause is wasted turns: 27% of turns spend the whole token budget on reasoning and emit no tool call. A one-line cap on reasoning tokens raises base-model held-out success on big pages from 25.8% to 64.1% (+38.3 points [25.8, 50.0]), larger than every training effect we measured. Doubling the turn limit to 20 does not close the gap: the cap still adds +17.2 [7.0, 27.3], because 43% of default turns still hit the token limit. On PixelFix, the cap does not produce better repairs. At 20 turns, grading unsubmitted work anyway gives 77.3% vs 75.0% (−2.3 [−11.7, +6.2]). The whole effect is finishing within the budget, at a third of the completion tokens.
+The failure that does dominate is mundane: **episodes run out of turns before they submit.** On big multi-bug pages, 73% of Gemma's default-setting episodes end at the 10-turn limit unsubmitted. The cause is wasted turns: 27% of turns spend the whole token budget on reasoning and emit no tool call. A one-line cap on reasoning tokens raises base-model held-out success on big pages from 25.8% to 64.1% (+38.3 points [25.8, 50.0]), larger than every training effect we measured. Doubling the turn limit to 20 does not close the gap: the cap still adds +17.2 [7.0, 27.3], because 43% of default turns still hit the token limit. At 20 turns, the cap does not produce better PixelFix repairs: grading unsubmitted work anyway gives 77.3% vs 75.0% (−2.3 [−11.7, +6.2]). The whole effect is finishing within the budget, at a third of the completion tokens.
 
 gpt-oss-120b shows the same outcome through a different mechanism. It almost never overruns its token budget, but at default effort it keeps re-rendering and verifying. 82% of its big-page episodes end unsubmitted, although their final CSS would pass about as often as at low effort. At 10 turns, low effort raises its success from 14.8% to 53.1% (+38.3 [25.0, 51.6]). A turn-budget curve from 5 to 30 turns shows the ranking **flip**. Low effort leads by +32.8 at 5 turns and +38.3 at 10. The gap closes at 20 turns. At 30 turns default leads by 20.3 points [10.9, 31.2] (73.4% vs 53.1%), at 3.4× the tokens. Low effort submits after about 7 turns whatever the budget. Default needs about 15 turns, and only then does its extra verification pay off. Gemma's curve does not flip: the cap leads at every budget from 5 to 30 turns, shrinking from +38.3 at 10 turns to +9.4 [0.8, 17.2] at 30, at a third of the tokens. On Qwen3.8-27B, the enforced cap removes the same wasted turns (42.5% → 0.4% of big-page turns hit the limit). It raises graded-anyway repairs by +27.3 [16.4, 39.8], but success stays low because Qwen rarely submits.
 
 A second environment replicates the effect. PyFix is a multi-bug Python repair task built from HumanEvalFix's human-written bugs, run under the same tool protocol and turn budget. At 10 turns the cap raises success by **+35.2** [18.5, 51.9] for Gemma and +18.5 [1.9, 35.2] for gpt-oss, and the gaps shrink at 20 turns. Here, default Gemma's wasted turns cost it the write itself, not just the submit: half its turns hit the token limit, and its final files are rarely fixed at all.
 
 The same cap makes GRPO steps 35% faster and the rollout benchmark 1.88× more episodes per GPU-hour, reproduced over 3 rounds. Halo's own waste counters read 0 throughout. The lesson is that **success at a single turn budget is not a property of the model**. Reasoning effort trades turns and tokens for success, so agentic-RL papers should report success against the turn budget, together with turn-outcome and submit-rate statistics, before reward-design results.
+
+- **The edit protocol does not matter.** With search/replace patches instead of whole-file writes, default Gemma succeeds on 1.6% of big pages and the cap adds +31.2 [21.1, 41.4] and +37.5 [28.9, 46.1] in two runs (§5.1).
 
 ## 1. Introduction
 
@@ -420,7 +426,7 @@ Long content is involved in 66 of 76. Neither regime ever trains on long content
 ## 7. Limitations
 
 - **Two environments, three models, two edit protocols.** Gemma 4 and gpt-oss-120b are complete on PixelFix and PyFix. Qwen3.8-27B is complete on PixelFix only, with one run per arm. DeepSeek is partial (§5.4). Both environments use a text tool protocol. A PixelFix check with search/replace patches in place of whole-file writes gives the same effect for Gemma: +31.2 [21.1, 41.4] and +37.5 [28.9, 46.1] over two capped runs, with 27% empty default turns (§5.1). Native function calling remains untested. PyFix has 54 tasks, likely seen in pretraining.
-- **The turn limit is a design choice.** The main results use 10 turns per episode. At 20 turns, gpt-oss's gap disappears, while Gemma's shrinks from +38.3 to +17.2 but remains (§5.4). On PixelFix, in neither model does the cap improve repair quality once unsubmitted work is graded. On PyFix, default Gemma often never writes a fix, so graded anyway also favours the cap (§5.5). The claims are therefore about budget and cost, not capability. For gpt-oss we ran 5–30 turns: the cap wins below 20 turns and loses by 20 points at 30 (§5.4). For Gemma the cap leads at every budget from 5 to 30 turns, but each point beyond 10 turns is a single run.
+- **The turn limit is a design choice.** The main results use 10 turns per episode. At 20 turns, gpt-oss's gap disappears and at 30 it reverses, while Gemma's shrinks from +38.3 to +9.4 at 30 but remains (§5.4). At 20 turns, on PixelFix, in neither model does the cap improve repair quality once unsubmitted work is graded; we have not graded unsubmitted work at 30 turns. On PyFix, default Gemma often never writes a fix, so graded anyway also favours the cap (§5.5). The claims are therefore about budget and cost, not capability. For gpt-oss we ran 5–30 turns: the cap wins below 20 turns and loses by 20 points at 30 (§5.4). For Gemma the cap leads at every budget from 5 to 30 turns, but each point beyond 10 turns is a single run.
 - **For API models, effort is not the cap.** Hosted providers do not enforce `thinking_token_budget`, so the gpt-oss result tests "less reasoning", not the cap itself.
 - **Short RL budgets** (10–25 steps, one seed per regime). The negative result on fixed vs sampled is "no effect at this budget", not "no effect".
 - **Noisy evaluation.** Temperature-0 vLLM is not repeatable; we see up to 15.7 points between identical runs. Only the cap effects and the single-bug RL effect clear this noise.
@@ -455,10 +461,12 @@ All GPU launches still need approval one by one.
 | 2 | ~~Second environment~~ **Done** (§5.5): PyFix from HumanEvalFix; gpt-oss on Nebius (≈ $1) and Gemma on H200 (47.6 min, ≈ $4), each at 10 and 20 turns | | ≈ $5 |
 | 3 | **Second training seed** for RL-fixed and RL-sampled at 25 steps with the cap (2× H200, ≈1.2 h each) | Turns the fixed-vs-sampled null into a 2-seed null and tests the probe-overwrite trend | $25 |
 | 4 | **Binary-reward ablation**, 1 run, 25 steps | Settles §3.7; checks whether removing partial credit changes hacking | $12 |
+| 6 | ~~Turn-budget curves, 5–30 turns~~ **Done** (§5.4): gpt-oss on Nebius (≈ $12, credits) and Gemma on H200 (two jobs, 3.4 h, ≈ $17; plus ≈ $1.20 for a crashed first attempt) | | ≈ $30 |
+| 7 | ~~Edit-protocol check~~ **Done** (§5.1): Gemma with search/replace patches, default + capped repeat (47 min, ≈ $3.90) | | ≈ $3.90 |
 | 5 | ~~Two more capped base repeats on big pages~~ **Done** (§5.1): 57.0 and 59.4 (32 min, ≈ $2.66) | | ≈ $2.66 |
 | – | Buffer for reruns and failed jobs | | $5–15 |
 
-Spent so far: ≈ $48.
+Spent so far: ≈ $77 (≈ $48 before Dec 8, then the items below).
 - OpenRouter: $5.88, including the stopped runs.
 - Nebius, at list prices: ≈ $3.05 for the 10-turn run, ≈ $4.80 for the 20-turn run, ≈ $1 for PyFix.
 - HF Jobs:
@@ -469,4 +477,6 @@ Spent so far: ≈ $48.
   - ≈ $9.44 for the Qwen cap run;
   - ≈ $2.66 for the two capped base repeats.
 
-#4 is dropped. Left: #3 (≈ $25) and the buffer, against ≈ $52.
+- Since Dec 8: ≈ $12 Nebius for the gpt-oss curve, ≈ $18.30 HF for the Gemma curve (including the crashed attempt), ≈ $3.90 HF for the patch check. The White Circle audit cost $0.
+
+#4 is dropped. About $23 is left: #3 (≈ $25) no longer fits with a buffer, so it moves to after the competition.
