@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica,Arial,sans-serif" font-size="12">
+<rect width="760" height="330" fill="white"/>
+<text x="20" y="24" font-size="14" font-weight="bold" fill="#111">Where Gemma's turns go (10 turns, base model)</text>
+<rect x="20.0" y="36" width="12" height="12" fill="#2563eb"/><text x="37.0" y="46" fill="#333">Valid tool call</text>
+<rect x="149.5" y="36" width="12" height="12" fill="#dc2626"/><text x="166.5" y="46" fill="#333">Empty: reasoning hit the token limit</text>
+<rect x="411.3" y="36" width="12" height="12" fill="#9ca3af"/><text x="428.3" y="46" fill="#333">Malformed call</text>
+<text x="650" y="54" fill="#555">Success</text>
+<text x="20" y="91" font-weight="bold" fill="#111">Big multi-bug</text>
+<text x="220" y="77" text-anchor="end" fill="#333">Default</text>
+<rect x="230.0" y="60" width="257.2" height="26" fill="#2563eb"/>
+<rect x="487.2" y="60" width="109.2" height="26" fill="#dc2626"/>
+<text x="541.8" y="77" text-anchor="middle" fill="white" font-weight="bold">27%</text>
+<rect x="596.4" y="60" width="33.6" height="26" fill="#9ca3af"/>
+<text x="650" y="77" fill="#111" font-weight="bold">25.8%</text>
+<text x="220" y="113" text-anchor="end" fill="#333">Low + cap</text>
+<rect x="230.0" y="96" width="367.6" height="26" fill="#2563eb"/>
+<rect x="597.6" y="96" width="0.4" height="26" fill="#dc2626"/>
+<rect x="598.0" y="96" width="32.0" height="26" fill="#9ca3af"/>
+<text x="650" y="113" fill="#111" font-weight="bold">64.1%</text>
+<text x="20" y="181" font-weight="bold" fill="#111">Real-world</text>
+<text x="220" y="167" text-anchor="end" fill="#333">Default</text>
+<rect x="230.0" y="150" width="333.6" height="26" fill="#2563eb"/>
+<rect x="563.6" y="150" width="61.6" height="26" fill="#dc2626"/>
+<text x="594.4" y="167" text-anchor="middle" fill="white" font-weight="bold">15%</text>
+<rect x="625.2" y="150" width="4.4" height="26" fill="#9ca3af"/>
+<text x="650" y="167" fill="#111" font-weight="bold">50.7%</text>
+<text x="220" y="203" text-anchor="end" fill="#333">Low + cap</text>
+<rect x="230.0" y="186" width="387.6" height="26" fill="#2563eb"/>
+<rect x="617.6" y="186" width="0.8" height="26" fill="#dc2626"/>
+<rect x="618.4" y="186" width="12.0" height="26" fill="#9ca3af"/>
+<text x="650" y="203" fill="#111" font-weight="bold">69.5%</text>
+<text x="20" y="271" font-weight="bold" fill="#111">Single-bug</text>
+<text x="220" y="257" text-anchor="end" fill="#333">Default</text>
+<rect x="230.0" y="240" width="392.4" height="26" fill="#2563eb"/>
+<rect x="622.4" y="240" width="6.8" height="26" fill="#dc2626"/>
+<rect x="629.2" y="240" width="0.8" height="26" fill="#9ca3af"/>
+<text x="650" y="257" fill="#111" font-weight="bold">88.5%</text>
+<text x="220" y="293" text-anchor="end" fill="#333">Low + cap</text>
+<rect x="230.0" y="276" width="394.8" height="26" fill="#2563eb"/>
+<rect x="624.8" y="276" width="0.4" height="26" fill="#dc2626"/>
+<rect x="625.2" y="276" width="4.8" height="26" fill="#9ca3af"/>
+<text x="650" y="293" fill="#111" font-weight="bold">95.8%</text>
+</svg>

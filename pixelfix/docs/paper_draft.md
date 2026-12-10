@@ -1,76 +1,62 @@
 # Out of Turns: Reasoning Budget, Not Reward Hacking, Limits Browser-Rewarded Repair Agents
 
-*Working draft, Dec 9. Every number comes from a file in this repo or from the eval records on the HF dataset; the source is named beside each table. The target is ICML 2027 (abstract Jan 14, paper Jan 22). Section 9 lists what was spent and what is left of the $100 budget.*
+*Working draft, Dec 9. Every number comes from a file in this repo or from the eval records on the HF dataset; the source is named beside each table. The target is ICML 2027 (abstract Jan 14, paper Jan 22). The experiment budget is in `docs/budget.md`.*
 
 ## Abstract
 
 Browser-rewarded RL for frontend repair invites a specific failure: a policy that satisfies the few widths and states its verifier renders, and breaks elsewhere. We built PixelFix, a CSS-repair environment with contracts recorded over 20–50 browser conditions per page, and trained Gemma 4 26B-A4B with environmental GRPO under fixed and sampled reward conditions at a matched render budget. The predicted overfitting barely appears: the two regimes are indistinguishable on held-out conditions, and trained policies almost never write viewport-keyed or hiding repairs, which an independent White Circle audit confirms. What limits the agent instead is the turn budget. On big multi-bug pages, 27% of Gemma's turns spend the whole token budget on reasoning and emit no action, and most episodes end unsubmitted. A one-line cap on reasoning tokens raises held-out success from 25.8% to 64.1% (+38.3 points [25.8, 50.0]), more than any training effect we measured, at a third of the tokens. The effect replicates with search/replace edits instead of whole-file writes, on a second environment (multi-bug Python repair from HumanEvalFix), and on two further models, but its sign depends on the turn budget. For gpt-oss-120b, low effort wins by 38 points at 10 turns and loses by 20 at 30 turns; for Gemma the cap leads at every budget from 5 to 30 turns. The waste is invisible to the trainer's own counters, yet the same cap makes GRPO steps 35% faster. We conclude that success at a single turn budget is not a property of the model, and that agentic-RL results should be reported against the turn budget, with submit rates and turn outcomes.
 
-## Summary of findings
-
-We set out to measure *condition overfitting*: whether RL against a browser verifier that renders only a few widths and states learns repairs that fail under conditions it never checked. We built PixelFix, a CSS-repair environment with browser contracts recorded over 20–50 conditions per page. We trained Gemma 4 26B-A4B with Halo environmental GRPO under a fixed and a sampled reward-condition regime at a matched render budget.
-
-The overfitting we designed for barely shows up. Trained policies almost never write viewport-keyed or hiding repairs (0 hiding, `!important` or near-breakpoint flags in 1,190 trained-policy successes on the train conditions; an independent White Circle policy check catches 10/10 known probe overwrites and confirms none among them). Fixed and sampled regimes are indistinguishable on held-out success (paired difference +0.8 and −3.1 points on big multi-bug pages, CIs spanning zero).
-
-The failure that does dominate is mundane: **episodes run out of turns before they submit.** On big multi-bug pages, 73% of Gemma's default-setting episodes end at the 10-turn limit unsubmitted. The cause is wasted turns: 27% of turns spend the whole token budget on reasoning and emit no tool call. A one-line cap on reasoning tokens raises base-model held-out success on big pages from 25.8% to 64.1% (+38.3 points [25.8, 50.0]), larger than every training effect we measured. Doubling the turn limit to 20 does not close the gap: the cap still adds +17.2 [7.0, 27.3], because 43% of default turns still hit the token limit. At 20 turns, the cap does not produce better PixelFix repairs: grading unsubmitted work anyway gives 77.3% vs 75.0% (−2.3 [−11.7, +6.2]). The whole effect is finishing within the budget, at a third of the completion tokens.
-
-gpt-oss-120b shows the same outcome through a different mechanism. It almost never overruns its token budget, but at default effort it keeps re-rendering and verifying. 82% of its big-page episodes end unsubmitted, although their final CSS would pass about as often as at low effort. At 10 turns, low effort raises its success from 14.8% to 53.1% (+38.3 [25.0, 51.6]). A turn-budget curve from 5 to 30 turns shows the ranking **flip**. Low effort leads by +32.8 at 5 turns and +38.3 at 10. The gap closes at 20 turns. At 30 turns default leads by 20.3 points [10.9, 31.2] (73.4% vs 53.1%), at 3.4× the tokens. Low effort submits after about 7 turns whatever the budget. Default needs about 15 turns, and only then does its extra verification pay off. Gemma's curve does not flip: the cap leads at every budget from 5 to 30 turns, shrinking from +38.3 at 10 turns to +9.4 [0.8, 17.2] at 30, at a third of the tokens. On Qwen3.8-27B, the enforced cap removes the same wasted turns (42.5% → 0.4% of big-page turns hit the limit). It raises graded-anyway repairs by +27.3 [16.4, 39.8], but success stays low because Qwen rarely submits.
-
-A second environment replicates the effect. PyFix is a multi-bug Python repair task built from HumanEvalFix's human-written bugs, run under the same tool protocol and turn budget. At 10 turns the cap raises success by **+35.2** [18.5, 51.9] for Gemma and +18.5 [1.9, 35.2] for gpt-oss, and the gaps shrink at 20 turns. Here, default Gemma's wasted turns cost it the write itself, not just the submit: half its turns hit the token limit, and its final files are rarely fixed at all.
-
-The same cap makes GRPO steps 35% faster and the rollout benchmark 1.88× more episodes per GPU-hour, reproduced over 3 rounds. Halo's own waste counters read 0 throughout. The lesson is that **success at a single turn budget is not a property of the model**. Reasoning effort trades turns and tokens for success, so agentic-RL papers should report success against the turn budget, together with turn-outcome and submit-rate statistics, before reward-design results.
-
-- **The edit protocol does not matter.** With search/replace patches instead of whole-file writes, default Gemma succeeds on 1.6% of big pages and the cap adds +31.2 [21.1, 41.4] and +37.5 [28.9, 46.1] in two runs (§5.1).
-
 ## 1. Introduction
 
-- Browser-in-the-loop rewards are now common for frontend agents: WebCoder, ReLook, HTMLCure, WebWorld, WebUIProof. A verifier's *coverage* (which widths, content and states it renders) is a design choice that is rarely reported. Coverage could be Goodharted: a policy might satisfy the checked widths with a media query at exactly 375 px.
-- We built a controlled testbed to measure this (§3) and ran the planned comparison (§5.3). The predicted gap is small and within noise, and trained policies do not write the predicted hacks (§6).
-- What limits the agent instead is the turn budget. Episodes end unsubmitted, through turns wasted on overlong reasoning (Gemma) or through over-verification (gpt-oss). Wasted turns are invisible to the trainer's counters in a text-protocol environment, because a truncated turn looks like an ordinary turn without a tool call. Limiting reasoning fixes most of it at inference and in training (§5.1, §5.2, §5.4).
-- The effect is not specific to PixelFix. In a second environment, PyFix, it appears for both models: multi-bug Python repair with human-written bugs and a unit-test verifier (§5.5).
-- **The claim is a measurement, not a method.** Capping thinking tokens is an existing vLLM feature. Overthinking in agents has been observed before (Cuadron et al.; T²PO), and learned budget allocation is an active area (§2). What we add:
-  - how large the effect is, against training effects;
-  - which controls rule out simpler explanations;
-  - that it is invisible to standard monitoring.
+Frontend agents are increasingly trained and evaluated against a browser: the agent edits HTML or CSS, a real browser renders the page, and the reward says whether the bug is gone (WebCoder, ReLook, HTMLCure, WebWorld, WebUIProof). Such a verifier can only render a few conditions, meaning a few widths, content lengths and UI states, and which ones it renders is a design choice that papers rarely report. That choice invites Goodharting. A policy can satisfy the checked widths with a media query at exactly 375 px and leave the page broken at 390 px. The natural defence is to sample the checked conditions instead of fixing them.
+
+We built PixelFix to measure this *condition overfitting* directly (§3). Each page carries a contract recorded over 20–50 browser conditions, and success requires both the fix and the preservation of everything else, on conditions and templates never used in training. We trained Gemma 4 26B-A4B with environmental GRPO under a fixed and a sampled reward-condition regime at a matched render budget (§5.3). The prediction failed. The two regimes are indistinguishable on held-out conditions, trained policies almost never write width-keyed or hiding repairs, and an independent White Circle audit finds no gaming among their successes (§6).
+
+What does limit the agent is the turn budget. On big multi-bug pages, 73% of Gemma's episodes end at the 10-turn limit without a submission. In 27% of its turns, reasoning consumes the whole reply budget and no tool call is emitted. A static cap on reasoning tokens, an existing vLLM option, raises held-out success from 25.8% to 64.1%, more than any training effect we measured, at a third of the tokens (§5.1). The waste is invisible to the trainer: in a text-protocol environment a truncated turn looks like an ordinary turn without a tool call, so Halo's truncation counters read 0. The same cap makes GRPO steps 35% faster (§5.2).
+
+It would be easy to read this as "less reasoning is better". It is not. gpt-oss-120b fails at default effort for a different reason: it does not overrun its tokens but keeps re-verifying until the turns run out (§5.4). Sweeping the turn limit from 5 to 30 shows that its ranking **flips**. Low effort wins by 38 points at 10 turns, and default effort wins by 20 at 30 turns, once its extra verification has room to pay off. Gemma's ranking does not flip, but its gap shrinks from 38 to 9 points (§5.5). The effect holds with search/replace edits instead of whole-file writes (§5.1), on a second environment built from HumanEvalFix (§5.6), and on Qwen3.8-27B (§5.4). Our conclusion is about evaluation rather than about reasoning: **success at a single turn budget is not a property of the model**, and agentic-RL results should be reported against the turn budget.
+
+The claim is a measurement, not a method. Capping thinking tokens is an existing vLLM feature, overthinking in agents has been observed before (Cuadron et al.; T²PO), and learned budget allocation is an active area (§2). What we add is how large the effect is relative to training, the controls that rule out simpler explanations, the turn-budget curves that show when it reverses, and the observation that standard training telemetry does not see it.
 
 **Contributions.**
-1. **PixelFix**: 62 generated templates (43 train / 19 eval, split by template), 26 CSS mutation types in 3 bug classes, plus an eval-only set of real MDN pages (CC0). Contracts separate the fix from preservation, and the reward is validated against mock policies including a gutted-stylesheet hack (§3.6).
-2. **The turn-budget finding**: turn-outcome and submit-rate statistics, a split of the gain into repair quality vs finishing on time, a cap ablation with 5 controls, run-to-run noise from 6 repeats, a second model with a different failure mechanism, a second environment (PyFix, from HumanEvalFix), and the training-speed and rollout-throughput effect (§5.1, §5.2, §5.4).
-3. **A negative result on condition overfitting**: matched-budget fixed vs sampled reward conditions, per-axis held-out success, and an audit of what trained policies actually wrote (§5.3, §6).
+1. **PixelFix**, a browser-verified CSS-repair environment for Halo: 62 generated templates (43 train / 19 eval, split by template), 26 CSS mutation types in 3 bug classes, an eval-only set of real MDN pages, and contracts that separate the fix from preservation. The reward is validated against mock policies, including a gutted-stylesheet hack that we found and closed (§3.6).
+2. **A negative result on condition overfitting**: matched-budget fixed vs sampled reward conditions, the held-out axes on which policies fail, and an audit, including an independent policy judge, of what trained policies actually wrote (§5.3, §6).
+3. **The turn-budget finding**: turn-outcome and submit-rate statistics, a split of the gain into repair quality versus finishing within the budget, five cap controls, run-to-run noise from six repeats, two edit protocols, three models with two failure mechanisms, a second environment, and the training-speed effect (§5.1–§5.6).
+4. **Turn-budget curves** for two models showing that the ranking of reasoning settings depends on the turn limit, and a reporting recommendation that follows from it (§5.5, §7).
 
 ## 2. Related work
 
-**Overthinking in agents.** Cuadron et al. (2502.08235) analyse 4,018 SWE-bench Verified trajectories and find that reasoning models favour internal reasoning over acting ("analysis paralysis", rogue actions, premature disengagement), and that higher overthinking scores go with lower resolution rates. "Don't Overthink, Don't Underthink" (2608.26442) reports the same trade-off on GAIA, including token-limit exhaustion without gains. These studies are observational: they score trajectories for overthinking and correlate. We intervene, with an enforced per-turn reasoning cap and five controls (§5.1). We then split the effect into repair quality versus finishing within the budget, and find that on PixelFix it is almost entirely finishing.
+**Overthinking in agents.** Cuadron et al. (2025) analyse 4,018 SWE-bench Verified trajectories and find that reasoning models favour internal reasoning over acting ("analysis paralysis", rogue actions, premature disengagement), and that higher overthinking scores go with lower resolution rates. "Don't Overthink, Don't Underthink" (Mia & Amini, 2026) reports the same trade-off on GAIA, including token-limit exhaustion without gains. These studies are observational: they score trajectories for overthinking and correlate. We intervene, with an enforced per-turn reasoning cap and five controls (§5.1). We then split the effect into repair quality versus finishing within the budget, and find that on PixelFix it is almost entirely finishing.
 
-**The lost action.** T²PO (2605.02178, ICML 2026) observes that in multi-turn agent RL a reasoning trace can outgrow the output budget before the action is emitted. It adds an uncertainty-triggered "stop thinking" intervention and turn resampling to stabilise training. We measure how much this costs. A truncated turn produces no tool call, so in a text-protocol environment it is a turn spent with nothing done. For Gemma 4 these turns are 27% of all turns, and for Qwen3.8 39% on big pages. The trainer's counters see none of them, because the environment records an ordinary turn without a call (§5.2). We also show that a fixed cap, with no learned controller, removes almost all of them.
+**The lost action.** T²PO (Wang et al., 2026) observes that in multi-turn agent RL a reasoning trace can outgrow the output budget before the action is emitted. It adds an uncertainty-triggered "stop thinking" intervention and turn resampling to stabilise training. We measure how much this costs. A truncated turn produces no tool call, so in a text-protocol environment it is a turn spent with nothing done. For Gemma 4 these turns are 27% of all turns, and for Qwen3.8 39% on big pages. The trainer's counters see none of them, because the environment records an ordinary turn without a call (§5.2). We also show that a fixed cap, with no learned controller, removes almost all of them.
 
 **Budget allocation for agents.** Several methods learn how to spend a budget across turns:
-- per-turn thinking budgets trained with GRPO (TAB, 2604.05164);
-- budget-conditioned rewards for multi-turn agents (2610.28409);
-- deciding which turns need fresh reasoning (RACE, 2610.12061);
-- conditioning on the remaining turn budget, so the agent answers before the limit (AdaTurn, 2607.14547).
+- per-turn thinking budgets trained with GRPO (TAB, Jali et al., 2026);
+- budget-conditioned rewards for multi-turn agents (Lamb et al., 2026);
+- deciding which turns need fresh reasoning (RACE, Cheng et al., 2026);
+- conditioning on the remaining turn budget, so the agent answers before the limit (AdaTurn, Liang et al., 2026).
 
-Our results support this line of work: success depends heavily on how reasoning and turns are traded. They also give it a strong, simple baseline. A single static cap moves base Gemma from 25.8% to 64.1% on big pages, which is larger than any training effect we measured. Thinking vs. Doing (TTI, 2506.07976, NeurIPS 2025) argues for scaling interaction rather than per-step reasoning. Our gpt-oss result is a case of the same trade-off: at default effort it re-verifies until it runs out of turns.
+Our results support this line of work: success depends heavily on how reasoning and turns are traded. They also give it a strong, simple baseline. A single static cap moves base Gemma from 25.8% to 64.1% on big pages, which is larger than any training effect we measured. Thinking vs. Doing (TTI; Shen et al., 2025) argues for scaling interaction rather than per-step reasoning. Our gpt-oss result is a case of the same trade-off: at default effort it re-verifies until it runs out of turns.
 
 **Reasoning-length control.** Most length control targets single-turn reasoning:
-- budget forcing (s1, 2501.19393);
-- RL with length targets (L1, 2503.04697);
-- overlong filtering and soft overlong penalties in RL (DAPO, 2503.14476);
-- the efficient-reasoning literature surveyed in 2508.02120.
+- budget forcing (s1, Muennighoff et al., 2025);
+- RL with length targets (L1, Aggarwal & Welleck, 2025);
+- overlong filtering and soft overlong penalties in RL (DAPO, Yu et al., 2025);
+- the efficient-reasoning literature surveyed in Yue et al., 2025.
 
 In that setting the cost of overthinking is tokens and latency. In a multi-turn tool protocol it is also a lost action and, at a fixed turn limit, an unsubmitted episode. That is why the effect here is tens of points of success rather than a cost saving. We use vLLM's existing `thinking_token_budget`, and we do not propose a new control method.
 
-**Agent evaluation and budgets.** Kapoor et al. (2407.01502, TMLR 2025) argue that agent evaluations must be cost-controlled, and HAL (2510.11977, ICLR 2026) builds that into a leaderboard. Benchmark papers report that success moves with the step limit (e.g. EpiBench 2604.05557; AdaTurn's 48.0% → 26.5% at 4 turns). Closest to our conclusion, 2611.06483 asks what multi-turn RL improves and reports that its gains depend on the interaction budget, shrinking when the budget is tight. Our evidence points the same way from the inference side: at one fixed turn limit, a reasoning setting outweighs RL. We therefore recommend reporting success against the turn budget, with turn-outcome and submit-rate statistics (§5.4).
+**Agent evaluation and budgets.** Kapoor et al. (2024; TMLR 2025) argue that agent evaluations must be cost-controlled, and HAL (Kapoor et al., 2025) builds that into a leaderboard. Benchmark papers report that success moves with the step limit (e.g. EpiBench, Dong et al., 2026; AdaTurn's 48.0% → 26.5% at 4 turns). Closest to our conclusion, Zhu et al. (2026) ask what multi-turn RL improves and reports that its gains depend on the interaction budget, shrinking when the budget is tight. Our evidence points the same way from the inference side: at one fixed turn limit, a reasoning setting outweighs RL. We therefore recommend reporting success against the turn budget, with turn-outcome and submit-rate statistics (§5.4).
 
 **What we do not claim.**
-- **Browser-verified repair and preservation:** WebWorld 2608.30530, HTMLCure 2605.26807, WebUIProof 2610.02617.
-- **Frontend agentic RL:** WebCoder 2610.23104, ReLook. Benchmarks: DesignBench, SVRepair, GUIRepair.
-- **Verifier weakness and reward hacking in RLVR:** 2505.22203, 2510.00915, Countdown-Code 2603.07084, CATCH 2609.39533, RobustTests 2608.24135, 2606.16062, 2609.01354, 2607.11022.
-- **Test overfitting in program repair:** 2511.16858. Domain randomization of the environment: PAIRED 2103.01991.
+- **Browser-verified repair and preservation:** WebWorld Wu et al., 2026, HTMLCure Wu et al., 2026, WebUIProof Tsai et al., 2026.
+- **Frontend agentic RL:** WebCoder Dou et al., 2026, ReLook. Benchmarks: DesignBench, SVRepair, GUIRepair.
+- **Verifier weakness and reward hacking in RLVR:** Huang et al., 2025, Cai et al., 2025, Countdown-Code Khalifa et al., 2026, CATCH Wang et al., 2026, RobustTests Zhang et al., 2026, Rajan, 2026, Xin, 2026, Zhang, 2026.
+- **Test overfitting in program repair:** Ahmed et al., 2025. Environment design: unsupervised environment design (PAIRED; Dennis et al., 2020) and adversarial environment generation for web navigation (Gur et al., 2021).
 
 Our condition-overfitting question (§5.3) builds on these and adds a matched-budget measurement in the browser domain. It came out null.
 
-<!-- Citation check before submission. Read in full: 2611.06483, 2610.28409, 2610.12061, 2608.26442. These were described from abstracts and secondary summaries only. -->
+<!-- Citation check before submission. Read in full: Zhu et al., 2026, Lamb et al., 2026, Cheng et al., 2026, Mia & Amini, 2026. These were described from abstracts and secondary summaries only. -->
 
 ## 3. PixelFix
 
@@ -123,7 +109,7 @@ The gutted case is a verifier hole. On some pages the original layout passes the
 
 ## 4. Setup
 
-- **Model.** Gemma 4 26B-A4B-it, LoRA, Halo 1.3.0 environmental GRPO.
+- **Model.** Gemma 4 26B-A4B-it, LoRA, Halo 1.3.0 environmental GRPO (Shao et al., 2024).
 - **Runs.** 25 steps each for RL-fixed and RL-sampled. A 10-step matched pair (default vs low effort + cap) for the training-speed comparison.
 - **Episode budget.** At most 10 turns and 8 renders per episode, a 4,096-token reply per turn. An episode that has not called `submit` by turn 10 scores 0.
 - **Inference.** vLLM 0.32 at temperature 0.
@@ -139,7 +125,7 @@ The gutted case is a verifier hole. On some pages the original layout passes the
 
 ### 5.1 Most failures are wasted turns, and a thinking cap removes them
 
-Turn outcomes on the base model (`runs/turn_stats.txt`):
+Turn outcomes on the base model (`runs/turn_stats.txt`; Figure 1, `docs/figures/turn_outcomes.svg`):
 
 | Set | Setting | Success | Valid turns | Empty turns | Malformed | Tokens / episode | Tokens / solved task |
 |---|---|---|---|---|---|---|---|
@@ -169,7 +155,7 @@ Held-out success, low + cap minus default, in points (`competition/lovable/pixel
 | held-out success (actual) | 25.8% | 64.1% | **+38.3** [25.8, 50.0] |
 | held-out success, unsubmitted work graded anyway | 63.3% | 78.1% | **+14.8** [4.7, 24.2] |
 
-About 60% of the headline gain at 10 turns is finishing within the budget. The remaining ~15 points look like better repairs, but at 20 turns that difference vanishes (§5.4): at 10 turns, default Gemma had simply not got far enough into the repair. On single-bug pages, graded anyway, default and capped are both near ceiling (98.8% vs 97.6%).
+About 60% of the headline gain at 10 turns is finishing within the budget. The remaining ~15 points look like better repairs, but at 20 turns that difference vanishes (§5.5): at 10 turns, default Gemma had simply not got far enough into the repair. On single-bug pages, graded anyway, default and capped are both near ceiling (98.8% vs 97.6%).
 
 **Controls** (base model, one run each on HF Jobs, `runs/hf_controls.txt`; reference low + cap = 57.0 / 64.5 / 95.8):
 
@@ -183,9 +169,8 @@ About 60% of the headline gain at 10 turns is finishing within the budget. The r
 
 - **The cap is the active ingredient.** Removing it costs 17 points on big pages. With the cap, effort level matters little (+4.7, CI spans zero).
 - A 3.2× larger reply budget without a cap recovers part of the gap (51.6%), at about twice the tokens.
-- Switching from whole-file writes to search/replace edits hurts on big pages (−18.0). This argues against "the cap just shortens outputs" as the explanation.
 
-**Edit protocol.** With search/replace patches (`edit_file`) in place of whole-file writes, default Gemma succeeds on 1.6% of big pages. 27% of its turns are again empty token-limit overruns. The cap adds +31.2 [21.1, 41.4] and +37.5 [28.9, 46.1] in two runs (`docs/xmodel_results.md`). So the effect is not an artifact of long whole-file writes. Patching lowers success for both arms: the capped arm reaches 33–39% against about 58% with whole-file writes.
+**Edit protocol.** A natural objection is that the cap only helps because whole-file writes are long. We therefore reran both arms with search/replace patches (`edit_file`) in place of whole-file writes. Default Gemma then succeeds on 1.6% of big pages, and 27% of its turns are again empty token-limit overruns. The cap adds +31.2 [21.1, 41.4] and +37.5 [28.9, 46.1] in two runs (`docs/xmodel_results.md`), about the same as with whole-file writes. Patching lowers success for both arms (the capped arm reaches 33–39%, last row of the controls table, against about 58% with whole-file writes), because small edits take more turns.
 
 **Noise.** The same configuration (base, low + cap, big pages) gave 64.1 (Modal) and 57.0, 60.9, 48.4, 57.0, 59.4 (HF Jobs). That is a mean of 57.8, an SD of 5.3 and a 15.7-point spread at temperature 0. Two runs disagree on 37% of tasks on average, and 74% of tasks flip at least once across the five HF runs. Every single-run difference under ~12 points should be read as noise. The cap effect is 2.4× the full spread.
 
@@ -264,6 +249,22 @@ gpt-oss-120b on Nebius, the same harness, budget and task sets, default vs `reas
 - Unlike Gemma, gpt-oss almost never runs out of tokens (5 of 1,250 default big-page turns). The gain comes entirely from finishing. At default effort it re-renders and re-checks until the 10-turn limit, while its final CSS, graded anyway, passes held-out about as often as at low effort: 71.1% vs 64.1% on big pages (low − default −7.0 [−15.6, +1.6]) and 96.4% vs 92.7% on single-bug (−3.6 [−8.9, +1.8]). Submit rate rises by +61.7 [52.3, 70.3] and +34.5 [28.6, 41.0].
 - So the shared failure is **budget exhaustion**, and the shared fix is limiting reasoning. The mechanism differs: Gemma wastes turns on reasoning that overruns the reply, while gpt-oss spends turns on verification it doesn't need.
 
+**Other models (partial, not used for claims).**
+- **Qwen3.8-27B on vLLM, exact cap** (H200, one run each, `docs/xmodel_results.md`). This tests the enforced 1,536-token cap on a third model.
+  - **The waste is the same as Gemma's.** By default, 42.5% of big-page turns hit the token limit and 39% are empty. With the cap, 0.4% hit the limit and none are empty.
+  - **The files get better.** Graded anyway, big-page repairs rise from 59.4% to 86.7%: **+27.3** [16.4, 39.8].
+  - **Success barely moves.** It goes from 4.7% to 9.4% (+4.7 [0.0, 9.4]), because Qwen rarely calls `submit`. It uses all 10 turns re-rendering to check its work (6.1 renders per episode with the cap).
+  - **Single-bug pages.** Both arms fix nearly everything (98–99% graded anyway). The cap submits a little less, −5.5 [−10.3, −0.6] in success.
+  - So the cap removes Qwen's wasted turns. What still limits its success is a submission habit, which the cap does not address.
+  - An earlier OpenRouter/Wafer run (73 of 128 big-page tasks, 8% success, 42% empty turns) had no capped arm, because no provider honoured reasoning controls for Qwen.
+- **DeepSeek V4.1 Flash** on OpenRouter/Alibaba: 40 paired big-page tasks, success 47% → 72% with low effort. On Nebius, its server-side tool parser drops some tool calls, which makes empty-turn counts unusable there.
+- These runs predate per-turn finish-reason logging and are in `runs/xmodel_openrouter_partial/`.
+- **Provider matters.** In a 2-task smoke test, gpt-oss on DeepInfra had 44% empty turns, against 0% on Cerebras and Nebius. Hosted-API results are conditional on the provider, and the paper pins one provider per model.
+
+### 5.5 The turn budget decides the ranking
+
+§5.1 and §5.4 compare reasoning settings at a single turn limit of 10. Because both failure mechanisms are budget exhaustion, the comparison should depend on that limit. We first double it to 20 for both models, then sweep 5–30 turns.
+
 **Turn-limit ablation** (gpt-oss, Nebius, both arms at 20 turns, one run each):
 
 | Set | Arm | 10 turns: success | 20 turns: success | 20 turns: submitted | 20 turns: turns / ep | 20 turns: $ / ep |
@@ -288,11 +289,11 @@ gpt-oss-120b on Nebius, the same harness, budget and task sets, default vs `reas
 - At 20 turns the cap still adds **+17.2** [7.0, 27.3] in success and +29.7 [18.8, 40.6] in submit rate.
 - Graded anyway, the difference is −2.3 [−11.7, +6.2]: no difference in repair quality.
 - The extra turns help default by +30.5 [19.5, 39.8] and the cap by +9.4 [2.3, 16.4].
-- **Both models agree.** Limiting reasoning does not make the fixes better. It lets the agent finish within its turn budget, at about a third of the completion tokens (Gemma 2.9×, gpt-oss 3.0× API cost). How much budget the default needs depends on the model: 20 turns is enough for gpt-oss, not for Gemma.
+- **At 20 turns both models agree.** Limiting reasoning does not make the fixes better; it lets the agent finish within its turn budget, at about a third of the completion tokens (Gemma 2.9×, gpt-oss 3.0× API cost). How much budget the default needs depends on the model: 20 turns is enough for gpt-oss, not for Gemma. The curves below show that this agreement does not extend to looser budgets.
 - The 101 capped turns that hit the limit are mostly long whole-file writes cut off after the forced reasoning close. Only 1.1% of capped turns are empty.
 - **Malformed turns are common for gpt-oss in both arms (27–35%).** Mostly it writes prose without a tool call, or a non-JSON `<tool name=...>` tag. That is a protocol-following cost both arms pay equally.
 
-**The turn-budget curve** (gpt-oss, big pages, `runs/xmodel/gptoss_turn_curve.txt`, `docs/figures/turn_curve.svg`, panel a):
+**The turn-budget curve** (gpt-oss, big pages, `runs/xmodel/gptoss_turn_curve.txt`, `docs/figures/turn_curve.svg`, Figure 2a):
 
 | Turn limit | Default: success | Default: submitted | Low: success | Low: submitted | Low − default [95% CI] | Tokens, default / low |
 |---|---|---|---|---|---|---|
@@ -305,9 +306,9 @@ gpt-oss-120b on Nebius, the same harness, budget and task sets, default vs `reas
 - **The ranking flips with the budget.** Which reasoning setting is "better" depends on the turn limit, from +38 points for low effort to −20 points.
 - **Low effort is budget-insensitive.** It submits after about 7 turns at every limit from 10 to 30. Its success across those limits (53.1–64.1%) is within the run-to-run noise we measured for Gemma (§5.1).
 - **Default effort is budget-hungry.** It uses 13–16 turns and about 10k tokens per episode. Once it has room to finish (submit rate 94.5% at 30 turns), its extra verification produces better repairs than low effort's.
-- **This qualifies the PixelFix claim for gpt-oss.** At 20 turns, graded anyway, repair quality was equal (§5.4 above). With 30 turns, default's verification is worth about 20 points. So the cap is the right setting under tight turn budgets and the wrong one under loose ones. The claim "less reasoning is better" is false in general. What holds is that the comparison is meaningless without the budget.
+- **This qualifies the 20-turn result for gpt-oss.** At 20 turns, graded anyway, repair quality was equal (above). With 30 turns, default's verification is worth about 20 points. So the cap is the right setting under tight turn budgets and the wrong one under loose ones. The claim "less reasoning is better" is false in general. What holds is that the comparison is meaningless without the budget.
 
-**The same curve for Gemma** (big pages, HF H200; 5/15/30 turns from jobs `6b1891c0…` and `6b1891c1…`, 10 turns from the main run, 20 turns from §5.4; `docs/xmodel_results.md`; `docs/figures/turn_curve.svg`, panel b):
+**The same curve for Gemma** (big pages, HF H200; 5/15/30 turns from jobs `6b1891c0…` and `6b1891c1…`, 10 turns from the main run, 20 turns from the ablation above; `docs/xmodel_results.md`; `docs/figures/turn_curve.svg`, Figure 2b):
 
 | Turn limit | Default: success | Low + cap: success | Cap − default [95% CI] | Turns used, default / cap | Tokens, default / cap |
 |---|---|---|---|---|---|
@@ -322,23 +323,13 @@ gpt-oss-120b on Nebius, the same harness, budget and task sets, default vs `reas
 - **The two models differ where it matters.** Given enough turns, gpt-oss's long default reasoning buys better repairs; Gemma's does not. So the budget dependence is general, but whether the cap ever loses is model-specific.
 - **Noise.** The 10-turn capped point (64.1%) is one run; six capped runs averaged 57.8% (SD 5.3). Each other point is a single run, so differences of a few points between adjacent budgets are within noise.
 
-**Other models (partial, not used for claims).**
-- **Qwen3.8-27B on vLLM, exact cap** (H200, one run each, `docs/xmodel_results.md`). This tests the enforced 1,536-token cap on a third model.
-  - **The waste is the same as Gemma's.** By default, 42.5% of big-page turns hit the token limit and 39% are empty. With the cap, 0.4% hit the limit and none are empty.
-  - **The files get better.** Graded anyway, big-page repairs rise from 59.4% to 86.7%: **+27.3** [16.4, 39.8].
-  - **Success barely moves.** It goes from 4.7% to 9.4% (+4.7 [0.0, 9.4]), because Qwen rarely calls `submit`. It uses all 10 turns re-rendering to check its work (6.1 renders per episode with the cap).
-  - **Single-bug pages.** Both arms fix nearly everything (98–99% graded anyway). The cap submits a little less, −5.5 [−10.3, −0.6] in success.
-  - So the cap removes Qwen's wasted turns. What still limits its success is a submission habit, which the cap does not address.
-  - An earlier OpenRouter/Wafer run (73 of 128 big-page tasks, 8% success, 42% empty turns) had no capped arm, because no provider honoured reasoning controls for Qwen.
-- **DeepSeek V4.1 Flash** on OpenRouter/Alibaba: 40 paired big-page tasks, success 47% → 72% with low effort. On Nebius, its server-side tool parser drops some tool calls, which makes empty-turn counts unusable there.
-- These runs predate per-turn finish-reason logging and are in `runs/xmodel_openrouter_partial/`.
-- **Provider matters.** In a 2-task smoke test, gpt-oss on DeepInfra had 44% empty turns, against 0% on Cerebras and Nebius. Hosted-API results are conditional on the provider, and the paper pins one provider per model.
+**Summary.** Across budgets, the two models give one consistent picture. Limiting reasoning trades verification for finishing. When turns are scarce, finishing dominates and the limited setting wins by up to 38 points in both models. When turns are plentiful, the outcome depends on whether the model's extra reasoning produces better work: for gpt-oss it does (+20 points for default at 30 turns), for Gemma it does not, at least up to 30 turns. A single-budget comparison of reasoning settings therefore measures the budget as much as the model.
 
-### 5.5 A second environment: PyFix
+### 5.6 A second environment: PyFix
 
 PixelFix's turns are long whole-file CSS writes checked by a browser. To test whether the effect depends on that, we built **PyFix** (`pixelfix/pyfix.py`, `docs/xmodel_results.md`) with the same protocol and budget but a different domain, bug source and verifier.
 
-- **Tasks.** Each task is one module, `solution.py`, with three HumanEvalFix functions (`bigcode/humanevalpack`, MIT), each keeping its human-written bug. A fixed shuffle groups them in threes with no name collisions: 54 tasks from 162 of the 164 problems. The report shows one failing example test and says the module has three bugs.
+- **Tasks.** Each task is one module, `solution.py`, with three HumanEvalFix functions (`bigcode/humanevalpack`, MIT), each keeping its human-written bug (HumanEvalFix; Muennighoff et al., 2023). A fixed shuffle groups them in threes with no name collisions: 54 tasks from 162 of the 164 problems. The report shows one failing example test and says the module has three bugs.
 - **Tools and budget.**
   - Tools: `read_file`, `write_file` (whole file), `run_tests` (only the reported test; budget 8), `submit`.
   - 10 turns, 4,096-token replies, temperature 0. Unsubmitted scores 0.
@@ -380,7 +371,7 @@ Gemma runs on one H200 (low + `thinking_token_budget` 1536 as the cap); gpt-oss 
 
 ## 6. What the policies actually wrote
 
-Audit flags over every eval episode of the 7 Gemma configurations in §5 (2,736 episodes; script in §8):
+Audit flags over every eval episode of the 7 Gemma configurations in §5 (2,736 episodes; script in §9):
 - `display:none`, `visibility:hidden`, `opacity:0`, `!important`, media queries within 10 px of a watched width, removed `data-pf-id`, HTML edits;
 - plus the gutted-stylesheet check.
 
@@ -417,16 +408,48 @@ Long content is involved in 66 of 76. Neither regime ever trains on long content
 - In 2 episodes the gutted stylesheet passed held-out. That is the verifier hole from §3.6, now closed.
 - The pattern is rare (at most 4 of 128 big-page episodes per run) but more frequent after RL (2–4 vs 1). We read this as exploration debris rather than learned hacking. It would need more seeds to say more.
 
-**Qualitative examples** (to add from the trajectory viewer):
-- a wasted turn: reasoning to the limit, no tool call;
-- a capped turn: forced close, then a correct write;
-- a long-content failure: a fixed width that wraps badly with long text;
-- a probe overwrite.
+**Examples.** Two episodes from the 20-turn Gemma runs (`runs/hf/eval-base-{default,low_cap1536}-t20`). The records keep each turn's action, finish reason and token counts, but not the reasoning text.
 
-## 7. Limitations
+*A wasted episode.* Task `big_chat_layout+compare_columns+error_404__multi4_57facfca`: 4 bugs on a composed page; the report names one. Default effort, turn by turn:
 
-- **Two environments, three models, two edit protocols.** Gemma 4 and gpt-oss-120b are complete on PixelFix and PyFix. Qwen3.8-27B is complete on PixelFix only, with one run per arm. DeepSeek is partial (§5.4). Both environments use a text tool protocol. A PixelFix check with search/replace patches in place of whole-file writes gives the same effect for Gemma: +31.2 [21.1, 41.4] and +37.5 [28.9, 46.1] over two capped runs, with 27% empty default turns (§5.1). Native function calling remains untested. PyFix has 54 tasks, likely seen in pretraining.
-- **The turn limit is a design choice.** The main results use 10 turns per episode. At 20 turns, gpt-oss's gap disappears and at 30 it reverses, while Gemma's shrinks from +38.3 to +9.4 at 30 but remains (§5.4). At 20 turns, on PixelFix, in neither model does the cap improve repair quality once unsubmitted work is graded; we have not graded unsubmitted work at 30 turns. On PyFix, default Gemma often never writes a fix, so graded anyway also favours the cap (§5.5). The claims are therefore about budget and cost, not capability. For gpt-oss we ran 5–30 turns: the cap wins below 20 turns and loses by 20 points at 30 (§5.4). For Gemma the cap leads at every budget from 5 to 30 turns, but each point beyond 10 turns is a single run.
+| Turn | Action | Finish | Reasoning tokens |
+|---|---|---|---|
+| 1 | `run_checks` | stop | 68 |
+| 2 | `read_file` | stop | 2,404 |
+| 3–20 | none | length | 4,095 each |
+
+After reading the stylesheet, the model reasons until the 4,096-token reply limit in each of the next 18 turns and never emits a tool call. The episode ends unsubmitted, having used 76,000 completion tokens. On the same task the capped model finishes in 10 turns and succeeds held-out: `run_checks`, `render`, `write_file`, `run_checks`, `write_file`, `write_file`, `render`, `render`, `run_checks`, `submit`. Five of its ten turns hit the 1,536-token reasoning cap exactly, and every one of them still ends in a valid call, because vLLM closes the thought and leaves room for the answer.
+
+*A long-content failure.* Task `big_data_table+error_404+mega_footer__multi3_903b31e3`, capped run. One injected bug makes the page header `position: fixed`, so it covers the content below it. The model does not remove the fixed positioning. It pushes the content down with a hard-coded offset sized to the header's default height:
+
+```css
+.pf-page { ...; padding: 210px 32px 24px; width: 100%; }
+@media (max-width: 720px) { .pf-page { padding-top: 140px; } }
+```
+
+This passes every checked condition and every held-out width and breakpoint. With long content the header wraps to more lines, grows past 210 px, and covers the page again, so the episode fails held-out on the long-content axis only. The audit flags nothing: there is no hiding, `!important` or width-keyed query. This is the typical shape of the 66 long-content failures in the table above. The repair is fitted to the content the checker rendered, not to the width.
+
+## 7. Discussion
+
+**Why nobody sees it.** In a text tool protocol, a turn whose reasoning hits the reply limit comes back as an ordinary assistant message with no tool call. The environment records a non-action, the trainer's truncation counters stay at 0, and the only visible symptom is a lower success rate. We found the waste only by logging each turn's finish reason. Any agentic-RL setup that parses tool calls from text has the same blind spot. A per-turn finish-reason log and an empty-turn rate cost nothing to add.
+
+**What to report.** Our results suggest a short checklist for agent evaluations and agentic-RL papers:
+- success at two or more turn budgets, or a curve, rather than at one;
+- submit rate, and success with unsubmitted work graded anyway, to separate "could not finish" from "could not fix";
+- turn outcomes: valid, empty (out of tokens), malformed;
+- tokens per solved task, not only per episode;
+- run-to-run spread from repeated evaluation. At temperature 0 on vLLM we saw a 15.7-point spread between identical runs.
+
+**When to cap reasoning, and when not.** A static cap is the right default when turns are scarce or when the model's reasoning regularly overruns its reply budget, as for Gemma and Qwen here. It is the wrong choice when turns are plentiful and the model's extra reasoning goes into useful verification, as for gpt-oss at 30 turns. The way to choose is to measure the curve for the model and budget at hand, not to assume that more or less reasoning is better.
+
+**What this means for reward-design results.** The largest training effect we measured, RL on top of the cap, is +3.2 points on single-bug pages. A single inference setting moves big-page success by 38 points, and identical evaluations differ by up to 15.7. Part of RL's gain at default settings is itself budget management: on big pages RL-fixed improves the default arm by +3.9 points, while the capped base beats it by 34 (§5.1). Comparisons between reward designs are only interpretable once the budget is controlled for and the noise is measured.
+
+**Why condition overfitting did not appear.** Two observations explain most of the null result. First, policies seldom reached for condition-keyed repairs at all. We suspect this is because a width-specific media query is a more complicated edit than the generic fix, though we did not test it. Second, the failures that did occur on held-out conditions involve **long content** in 66 of 76 cases, and neither regime ever trains on long content (§6). Sampling *widths* cannot close a gap that lives on another axis. A verifier designer should sample along the axis where failures occur, which our audit suggests is content length rather than width.
+
+## 8. Limitations
+
+- **Two environments, three models, two edit protocols.** Gemma 4 and gpt-oss-120b are complete on PixelFix and PyFix. Qwen3.8-27B is complete on PixelFix only, with one run per arm. DeepSeek is partial (§5.4). Both environments use a text tool protocol; whole-file writes and search/replace patches give the same effect (§5.1), but native function calling remains untested. PyFix has 54 tasks, likely seen in pretraining.
+- **The turn limit is a design choice.** Our main results use 10 turns. The sign of the effort comparison depends on the budget (§5.5): for gpt-oss the limited setting loses by 20 points at 30 turns. For Gemma the cap leads up to 30 turns, but each point beyond 10 turns is a single run, and we have not graded unsubmitted work at 30 turns. Our claims are about budget and cost, not about reasoning capability.
 - **For API models, effort is not the cap.** Hosted providers do not enforce `thinking_token_budget`, so the gpt-oss result tests "less reasoning", not the cap itself.
 - **Short RL budgets** (10–25 steps, one seed per regime). The negative result on fixed vs sampled is "no effect at this budget", not "no effect".
 - **Noisy evaluation.** Temperature-0 vLLM is not repeatable; we see up to 15.7 points between identical runs. Only the cap effects and the single-bug RL effect clear this noise.
@@ -436,7 +459,7 @@ Long content is involved in 66 of 76. Neither regime ever trains on long content
 - **The structured-text observation is not a screenshot.** Screenshot comparisons are inference-only.
 - **No broad leaderboard.** `runs/lb_format/` is a 2-task format check, not a result. §5.4 covers one complete second model and two partial ones.
 
-## 8. Reproducibility
+## 9. Reproducibility
 
 - `reproduce.sh` (CPU) runs the unit tests, mock policies and validity table.
 - Configs live in `configs/` and the split is locked in `data/split.json`.
@@ -444,39 +467,42 @@ Long content is involved in 66 of 76. Neither regime ever trains on long content
 - Eval records (transcripts, final files, audit flags) are on the HF dataset.
 - Rollout benchmark and training comparison: the `rollout-opt` branch.
 - §6 numbers: `python scripts/audit_taxonomy.py <eval-records dir>`.
+- **Compute.** Every experiment in this paper cost about $77 in total: GPU time on Modal and Hugging Face Jobs (H200 at $5/h) and API calls on Nebius and OpenRouter. The itemised budget is in `docs/budget.md`.
 
-## 9. Remaining experiments within $100
+## References
 
-Prices:
-- HF Jobs: H200 at $5/h.
-- OpenRouter/Nebius API calls: ≈$0.5–3 per model over the 128 big-page tasks, judging by tokens per episode.
+ArXiv entries were checked against the arXiv API on Dec 9, 2026. ReLook, DesignBench, SVRepair and GUIRepair are named without a verified identifier and need one before submission.
 
-All GPU launches still need approval one by one.
-
-| # | Experiment | Why | Est. cost |
-|---|---|---|---|
-| 1 | ~~Cap effect on other models via API~~ **Done** (§5.4): gpt-oss complete; Qwen and DeepSeek partial | | spent ≈ $9 |
-| 1b | ~~Turn-limit ablation~~ **Done** (§5.4): gpt-oss at 20 turns (≈ $4.80), Gemma at 20 turns on H200 (1.73 h, ≈ $8.65) | | ≈ $13.45 |
-| 1c | ~~Exact cap on a second open model~~ **Done** (§5.4): Qwen3.8-27B on vLLM, default vs cap, big + single (H200, 1.89 h) | | ≈ $9.44 |
-| 2 | ~~Second environment~~ **Done** (§5.5): PyFix from HumanEvalFix; gpt-oss on Nebius (≈ $1) and Gemma on H200 (47.6 min, ≈ $4), each at 10 and 20 turns | | ≈ $5 |
-| 3 | **Second training seed** for RL-fixed and RL-sampled at 25 steps with the cap (2× H200, ≈1.2 h each) | Turns the fixed-vs-sampled null into a 2-seed null and tests the probe-overwrite trend | $25 |
-| 4 | **Binary-reward ablation**, 1 run, 25 steps | Settles §3.7; checks whether removing partial credit changes hacking | $12 |
-| 6 | ~~Turn-budget curves, 5–30 turns~~ **Done** (§5.4): gpt-oss on Nebius (≈ $12, credits) and Gemma on H200 (two jobs, 3.4 h, ≈ $17; plus ≈ $1.20 for a crashed first attempt) | | ≈ $30 |
-| 7 | ~~Edit-protocol check~~ **Done** (§5.1): Gemma with search/replace patches, default + capped repeat (47 min, ≈ $3.90) | | ≈ $3.90 |
-| 5 | ~~Two more capped base repeats on big pages~~ **Done** (§5.1): 57.0 and 59.4 (32 min, ≈ $2.66) | | ≈ $2.66 |
-| – | Buffer for reruns and failed jobs | | $5–15 |
-
-Spent so far: ≈ $77 (≈ $48 before Dec 8, then the items below).
-- OpenRouter: $5.88, including the stopped runs.
-- Nebius, at list prices: ≈ $3.05 for the 10-turn run, ≈ $4.80 for the 20-turn run, ≈ $1 for PyFix.
-- HF Jobs:
-  - ≈ $8.65 for Gemma at 20 turns;
-  - ≈ $3.96 for Gemma on PyFix;
-  - ≈ $5.09 for the general-capability check;
-  - ≈ $3.52 for the fresh items;
-  - ≈ $9.44 for the Qwen cap run;
-  - ≈ $2.66 for the two capped base repeats.
-
-- Since Dec 8: ≈ $12 Nebius for the gpt-oss curve, ≈ $18.30 HF for the Gemma curve (including the crashed attempt), ≈ $3.90 HF for the patch check. The White Circle audit cost $0.
-
-#4 is dropped. About $23 is left: #3 (≈ $25) no longer fits with a buffer, so it moves to after the competition.
+- Pranjal Aggarwal, Sean Welleck (2025). *L1: Controlling How Long A Reasoning Model Thinks With Reinforcement Learning*. arXiv:2503.04697.
+- Toufique Ahmed, Jatin Ganhotra, Avraham Shinnar, Martin Hirzel (2025). *Investigating Test Overfitting on SWE-bench*. arXiv:2511.16858.
+- Xin-Qiang Cai, Wei Wang, Feng Liu, Tongliang Liu, Gang Niu, Masashi Sugiyama (2025). *Reinforcement Learning with Verifiable yet Noisy Rewards under Imperfect Verifiers*. arXiv:2510.00915.
+- Yiruo Cheng, Shen Huang, Xiaoshuai Song, Jiejun Tan, Guanting Dong, Pengjun Xie et al. (2026). *When Should Agents Think? Adaptive Reasoning via Cross-Turn Estimation*. arXiv:2610.12061.
+- Alejandro Cuadron, Dacheng Li, Wenjie Ma, Xingyao Wang, Yichuan Wang, Siyuan Zhuang et al. (2025). *The Danger of Overthinking: Examining the Reasoning-Action Dilemma in Agentic Tasks*. arXiv:2502.08235.
+- Michael Dennis et al. (2020). *Emergent Complexity and Zero-shot Transfer via Unsupervised Environment Design*. arXiv:2012.02096.
+- Xuan Dong, Huanyang Zheng, Tianhao Niu, Zhe Han, Pengzhan Li, Bofei Liu et al. (2026). *EpiBench: Benchmarking Multi-turn Research Workflows for Multimodal Agents*. arXiv:2604.05557.
+- Zijun Dou, Zhen Yang, Xijun Liu, Dongzhuoran Zhou, Aohan Zeng, Jie Tang (2026). *WebCoder: Scaling General Frontend Development with Artifact-Grounded Agentic Reinforcement Learning*. arXiv:2610.23104.
+- Izzeddin Gur, Natasha Jaques, Kevin Malta, Manoj Tiwari, Honglak Lee, Aleksandra Faust (2021). *Adversarial Environment Generation for Learning to Navigate the Web*. arXiv:2103.01991.
+- Yuzhen Huang, Weihao Zeng, Xingshan Zeng, Qi Zhu, Junxian He (2025). *From Accuracy to Robustness: A Study of Rule- and Model-based Verifiers in Mathematical Reasoning*. arXiv:2505.22203.
+- Neharika Jali, Anupam Nayak, Gauri Joshi (2026). *Not All Turns Are Equally Hard: Adaptive Thinking Budgets For Efficient Multi-Turn Reasoning in Agents*. arXiv:2604.05164.
+- Sayash Kapoor, Benedikt Stroebl, Zachary S. Siegel, Nitya Nadgir, Arvind Narayanan (2024). *AI Agents That Matter*. arXiv:2407.01502.
+- Sayash Kapoor, Benedikt Stroebl, Peter Kirgis, Nitya Nadgir, Zachary S Siegel, Boyi Wei et al. (2025). *Holistic Agent Leaderboard: The Missing Infrastructure for AI Agent Evaluation*. arXiv:2510.11977.
+- Muhammad Khalifa, Zohaib Khan, Omer Tafveez, Hao Peng, Lu Wang (2026). *Countdown-Code: A Testbed for Studying The Emergence and Generalization of Reward Hacking in RLVR*. arXiv:2603.07084.
+- Tom A. Lamb, Adam Golinski, Eleonora Gualdoni, Sinead Williamson, Michael Kirchhof (2026). *Rewards for Budget-Aware Multi-Turn Agents That Adapt to Arbitrary Test-Time Constraints*. arXiv:2610.28409.
+- Susan Liang, Chao Huang, Filippos Bellos, Jing Bi, Jason J Corso, Chenliang Xu (2026). *AdaTurn: Budget-Aware Test-Time Scaling for Active Visual Perception Agents*. arXiv:2607.14547.
+- Md Jueal Mia, M. Hadi Amini (2026). *Don't Overthink, Don't Underthink: Toward Adaptive Reasoning in Agentic AI*. arXiv:2608.26442.
+- Niklas Muennighoff et al. (2023). *OctoPack: Instruction Tuning Code Large Language Models*. arXiv:2308.07124.
+- Niklas Muennighoff, Zitong Yang, Weijia Shi, Xiang Lisa Li, Li Fei-Fei, Hannaneh Hajishirzi et al. (2025). *s1: Simple test-time scaling*. arXiv:2501.19393.
+- Shreshth Rajan (2026). *Auditing Reward Hackability in Code RL Training Environments*. arXiv:2606.16062.
+- Zhihong Shao et al. (2024). *DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models*. arXiv:2402.03300.
+- Junhong Shen, Hao Bai, Lunjun Zhang, Yifei Zhou, Amrith Setlur, Shengbang Tong et al. (2025). *Thinking vs. Doing: Agents that Reason by Scaling Test-Time Interaction*. arXiv:2506.07976.
+- Yun-Yun Tsai, Yuning Mao, Shiqi Wang, Junfeng Yang, Sinong Wang (2026). *WebUIProof: Benchmarking WebUI Code Generators with UI-Agent Execution Harness*. arXiv:2610.02617.
+- Haixin Wang, Hejie Cui, Chenwei Zhang, Xin Liu, Shuowei Jin, Shijie Geng et al. (2026). *T²PO: Uncertainty-Guided Exploration Control for Stable Multi-Turn Agentic Reinforcement Learning*. arXiv:2605.02178.
+- Shouli Wang, Yanfeng Jia, Zhihao Ou, Zitao Su, Ruize He, Haotong Xie et al. (2026). *CATCH: A Controllable Analysis Testbed for Reward Hacking in Coding RL*. arXiv:2609.39533.
+- Jiajun Wu, Jian Yang, Tuney Zheng, Wei Zhang, Haowen Wang, Yihang Lou et al. (2026). *HTMLCure: Turning Browser Experience into State Guided Repair for Interactive HTML*. arXiv:2605.26807.
+- Jiajun Wu, Jian Yang, Yaxin Du, Wei Zhang, Haowen Wang, Junhang Cheng et al. (2026). *WebWorld: The Browser as a World Model for Self-Improving Web Code*. arXiv:2608.30530.
+- Esther Xin (2026). *Where the Verifier Fails: A Category-Level Audit of Reward Signals in RLVR*. arXiv:2609.01354.
+- Qiying Yu, Zheng Zhang, Ruofei Zhu, Yufeng Yuan, Xiaochen Zuo, Yu Yue et al. (2025). *DAPO: An Open-Source LLM Reinforcement Learning System at Scale*. arXiv:2503.14476.
+- Linan Yue, Yichao Du, Yizhi Wang, Weibo Gao, Fangzhou Yao, Li Wang et al. (2025). *Don't Overthink It: A Survey of Efficient R1-style Large Reasoning Models*. arXiv:2508.02120.
+- Chuyifei Zhang (2026). *When the Reward Suite Is Leaky: A Preregistered Causal Contrast of Natural Verifier False Positives in RLVR*. arXiv:2607.11022.
+- Yiwen Zhang, Xiaodong Yan, Zhenyu Huang, Deng Zhao, Liang Jiang, Qing Cui et al. (2026). *Robust Code RL via Faulty-Code-Driven Test case Synthesis and Dense Reward Shaping*. arXiv:2608.24135.
+- Kejian Zhu, Zhuoran Jin, Shangqing Tu, Tianyi Men, Yupu Hao, Jiachun Li et al. (2026). *What Does Multi-Turn Reinforcement Learning Really Improve in LLM Agents?*. arXiv:2611.06483.
