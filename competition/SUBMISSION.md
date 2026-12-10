@@ -19,7 +19,13 @@ A config-only change; Halo itself is unchanged. In Halo 1.3.0 environmental GRPO
 
 ## Result
 
-No judged result yet: fewer than 3 repeats per side were measured, so `result` keeps only the metric (seconds per GRPO step, PixelFix environment, seed 42) and leaves the numbers empty. Measured so far, below the minimum:
+Rollout-phase wall-clock time per GRPO step (32 PixelFix episodes, max 12 turns), 1x H200, 3 rounds per arm, temperature 1.0 (`rollout_opt/results/bench-hf-repeats3/`). Lower is better.
+
+- Median round time: 538.8 s → 302.4 s (−44%); rounds 553.4 / 538.8 / 510.9 s vs 244.0 / 304.6 / 302.4 s
+- Episodes per GPU-hour: 215.6 → 406.1 (1.88×)
+- Wasted turns: 29.1% → 9.1%; held-out success 50.0% → 69.8%
+
+Also measured, below the 3-repeat minimum:
 
 - Matched 10-step GRPO, 1 run per arm, seed 42, 2x H200: mean step time 584 s baseline vs 382 s with low effort + cap; 97 vs 64 min wall-clock; truncated episodes 32% vs 8%.
 - Rollout benchmark, 32 tasks x 2 rounds per arm, temperature 1.0, 1x H200: round time 542 s baseline, 350 s cap alone, 281 s low effort + cap; wasted turns 32%, 8%, 8%; episodes per GPU-hour 213, 329, 410.
@@ -27,7 +33,7 @@ No judged result yet: fewer than 3 repeats per side were measured, so `result` k
 ## How to reproduce
 
 ```bash
-python rollout_opt/bench/compare_training.py rollout_opt/results/train-train_baseline rollout_opt/results/train-train_low_cap1536 && python rollout_opt/bench/report.py rollout_opt/results/bench-v1
+python rollout_opt/bench/compare_training.py rollout_opt/results/train-train_baseline rollout_opt/results/train-train_low_cap1536 && python rollout_opt/bench/report.py rollout_opt/results/bench-v1 && python rollout_opt/bench/report.py rollout_opt/results/bench-hf-repeats3
 ```
 
 This recomputes the tables from the committed logs on CPU in about 1 minute, with no token. It does not rerun the GPU measurement. The GPU measurement (H200) is `bash rollout_opt/deploy/whitehalo/bench.sh` (1 GPU) and `bash rollout_opt/deploy/whitehalo/train.sh` (2 GPUs per run). It needs an HF token and installs Playwright and Chromium at start; see `rollout_opt/deploy/whitehalo/README.md`. Our runs used Modal with the same images, flags and configs.
@@ -38,7 +44,7 @@ Nothing from other participants. Halo 1.3.0 and its Gemma 4 recipe and chat temp
 
 ## Limits
 
-- Fewer than 3 repeats per side; one environment (PixelFix) only.
+- Training step time has 1 run per arm; the 3-repeat result is the rollout phase. One environment (PixelFix) only.
 - 10 training steps per arm, so effects on final model quality are not measured; effort and cap were trained together.
 - The answer room must fit the environment's longest legitimate tool call.
 - The whitehalo rerun recipe has not run on real GPUs, and the training data repo is private.

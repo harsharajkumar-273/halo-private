@@ -1,0 +1,133 @@
+{
+  "cap_preflight": {
+    "ok": true,
+    "reasoning_tokens": 33,
+    "budget": 32,
+    "content": "To determine whether 1001 is prime, we can follow these steps:\n\n1.  **Understand the definition of a prime number**: A prime number is a natural number greater than 1 that has no positive divisors oth"
+  },
+  "tasks_file": "/opt/code/rollout_opt/data/tasks_pilot32.jsonl",
+  "n_tasks": 32,
+  "rounds": 3,
+  "max_turns": 12,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "n_gpus": 1,
+  "arms": {
+    "baseline": {
+      "episodes": 96,
+      "errors": 0,
+      "turns": 1027,
+      "turns_per_episode": 10.697916666666666,
+      "turn_kinds": {
+        "useful": 721,
+        "invalid": 7,
+        "cut_reasoning": 213,
+        "cut_answer": 86,
+        "empty": 0
+      },
+      "wasted_turn_rate": 0.2911392405063291,
+      "cut_reasoning_rate": 0.2074001947419669,
+      "cut_answer_rate": 0.08373904576436222,
+      "empty_rate": 0.0,
+      "invalid_rate": 0.006815968841285297,
+      "completion_tokens": 2202132,
+      "completion_tokens_per_episode": 22938.875,
+      "completion_tokens_per_useful_action": 3054.2746185852984,
+      "wasted_tokens_share": 0.5561446816085502,
+      "reasoning_tokens_per_turn": 1903.2444011684518,
+      "reasoning_over_cap_turns": null,
+      "reasoning_share": 0.887608917176627,
+      "reasoning_tokens_p50_p90_max": [
+        1569,
+        4096,
+        4096
+      ],
+      "submitted_rate": 0.5729166666666666,
+      "truncation_rate": 0.4270833333333333,
+      "train_success": 0.5729166666666666,
+      "heldout_success": 0.5,
+      "train_reward": 0.5729166666666666,
+      "round_wall_s": [
+        553.4358739852905,
+        538.7945578098297,
+        510.8637635707855
+      ],
+      "round_wall_s_median": 538.7945578098297,
+      "episode_wall_s_p50_max": [
+        319.5819823741913,
+        552.6146328449249
+      ],
+      "episodes_per_gpu_hour": 215.58308987646038,
+      "useful_actions_per_gpu_hour": 1619.118831259666,
+      "successes_per_gpu_hour": 107.79154493823019,
+      "config": {
+        "name": "baseline",
+        "rollout_max_tokens": 4096,
+        "rollout_max_answer_tokens": null,
+        "reasoning_effort": null,
+        "rollout_thinking": true,
+        "note": "PixelFix's Halo config as trained: 4096/turn, thinking on, no cap, no effort level",
+        "thinking_token_budget": null,
+        "halo_yaml": "rollout_max_tokens: 4096"
+      }
+    },
+    "low_cap1536": {
+      "episodes": 96,
+      "errors": 0,
+      "turns": 800,
+      "turns_per_episode": 8.333333333333334,
+      "turn_kinds": {
+        "useful": 696,
+        "invalid": 31,
+        "cut_reasoning": 2,
+        "cut_answer": 65,
+        "empty": 6
+      },
+      "wasted_turn_rate": 0.09125,
+      "cut_reasoning_rate": 0.0025,
+      "cut_answer_rate": 0.08125,
+      "empty_rate": 0.0075,
+      "invalid_rate": 0.03875,
+      "completion_tokens": 1102803,
+      "completion_tokens_per_episode": 11487.53125,
+      "completion_tokens_per_useful_action": 1584.4870689655172,
+      "wasted_tokens_share": 0.2534450849335738,
+      "reasoning_tokens_per_turn": 811.25625,
+      "reasoning_over_cap_turns": 0,
+      "reasoning_share": 0.588504927897367,
+      "reasoning_tokens_p50_p90_max": [
+        743,
+        1537,
+        1537
+      ],
+      "submitted_rate": 0.8854166666666666,
+      "truncation_rate": 0.11458333333333333,
+      "train_success": 0.8020833333333334,
+      "heldout_success": 0.6979166666666666,
+      "train_reward": 0.8639887667272536,
+      "round_wall_s": [
+        243.98619651794434,
+        304.5854012966156,
+        302.3860709667206
+      ],
+      "round_wall_s_median": 302.3860709667206,
+      "episode_wall_s_p50_max": [
+        152.98941040039062,
+        304.5759479999542
+      ],
+      "episodes_per_gpu_hour": 406.1306604063623,
+      "useful_actions_per_gpu_hour": 2944.447287946127,
+      "successes_per_gpu_hour": 283.4453567419404,
+      "config": {
+        "name": "low_cap1536",
+        "rollout_max_tokens": 4096,
+        "rollout_max_answer_tokens": 2560,
+        "reasoning_effort": "low",
+        "rollout_thinking": true,
+        "note": "effort_low + cap1536",
+        "thinking_token_budget": 1536,
+        "halo_yaml": "rollout_max_tokens: 4096\nrollout_max_answer_tokens: 2560   # vLLM thinking_token_budget = 1536\nenvironment_kwargs: {reasoning_effort: low}"
+      }
+    }
+  }
+}

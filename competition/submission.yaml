@@ -54,7 +54,7 @@ base_commit: "71fadc48426797d70e9f69a90944587dd86d839a"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python rollout_opt/bench/compare_training.py rollout_opt/results/train-train_baseline rollout_opt/results/train-train_low_cap1536 && python rollout_opt/bench/report.py rollout_opt/results/bench-v1"       # ONE command that reproduces your result
+  command: "python rollout_opt/bench/compare_training.py rollout_opt/results/train-train_baseline rollout_opt/results/train-train_low_cap1536 && python rollout_opt/bench/report.py rollout_opt/results/bench-v1 && python rollout_opt/bench/report.py rollout_opt/results/bench-hf-repeats3"       # ONE command that reproduces your result
   config: "rollout_opt/configs/train_low_cap1536.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
@@ -68,18 +68,25 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: "seconds per GRPO step (rollout and training), PixelFix environment"        # what you measured, for example "tokens per second per GPU" or "task success"
+  metric: "rollout-phase wall-clock seconds per GRPO step (one round of 32 PixelFix episodes, max 12 turns), median of 3 rounds"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "s"
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
+  baseline: 538.8   # headline number WITHOUT your change (base commit, or the base model)
+  value: 302.4      # the same WITH it
+  repeats: 3    # how many times you measured each side. At least 3.
   seed: 42
-  conditions: "Not filled: fewer than 3 repeats per side were measured (rollout benchmark 2 rounds per arm, training 1 run per arm), so baseline, value and points are left empty. The measured numbers are in notes."    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "1x H200 serving vLLM 0.32 (Halo image), Gemma 4 26B-A4B-it, 32 PixelFix tasks per round, max 12 turns, 4096 tokens per turn, temperature 1.0, 3 rounds per arm in one job (Hugging Face Jobs). Baseline: rollout_max_tokens 4096 (PixelFix config as trained). Change: plus rollout_max_answer_tokens 2560 (vLLM thinking_token_budget 1536) and reasoning_effort low. Seed 42 is the training seed; benchmark sampling is not seeded. Lower is better."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "rollout round 1 of 3, s (lower is better)", baseline: 553.4, value: 244.0}
+    - {label: "rollout round 2 of 3, s", baseline: 538.8, value: 304.6}
+    - {label: "rollout round 3 of 3, s", baseline: 510.9, value: 302.4}
+    - {label: "episodes per GPU-hour (higher is better), 3 rounds", baseline: 215.6, value: 406.1}
+    - {label: "wasted turns, % (lower is better), 3 rounds", baseline: 29.1, value: 9.1}
+    - {label: "held-out success, % (higher is better), 3 rounds", baseline: 50.0, value: 69.8}
+    - {label: "GRPO step time, s, 10-step training, 1 run per arm (below the 3-repeat minimum)", baseline: 584, value: 382}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -148,7 +155,7 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
+trajectories: ["https://huggingface.co/datasets/hrajkum/halo-trajectories"]
 builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
@@ -157,8 +164,8 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: ["rollout_opt/results/bench-v1/REPORT.md", "rollout_opt/results/bench-v1/summary.json", "rollout_opt/results/bench-v1/episodes.jsonl", "rollout_opt/results/train-train_baseline/train.log", "rollout_opt/results/train-train_low_cap1536/train.log", "rollout_opt/results/TRAINING_COMPARISON.md"]       # paths with logs, traces or profiles
 agents: [{name: "Claude Code", model: "claude-opus-5-5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "run.command recomputes the reported tables from the committed logs in seconds, on CPU, with no token; it does not rerun the GPU measurement, and rollout_opt/ does not exist on base_commit (Halo code is identical on both sides; the change is two existing config keys). The GPU measurement is bash rollout_opt/deploy/whitehalo/bench.sh (1 GPU, about 65 min, needs an HF token and installs Playwright and Chromium at start) and rollout_opt/deploy/whitehalo/train.sh (2 GPUs per run); that recipe has passed dry runs only, our runs used Modal with the same images, flags and configs. Measured, below the 3-repeat minimum: matched 10-step GRPO, 1 run per arm, seed 42, 2x H200, mean step time 584 s baseline vs 382 s with low effort + cap, 97 vs 64 min wall-clock, truncated episodes 32% vs 8%. Rollout benchmark, 32 tasks x 2 rounds per arm at temperature 1.0, 1x H200: round time 542 s baseline, 350 s cap alone, 281 s low effort + cap; wasted turns 32%, 8%, 8%; episodes per GPU-hour 213, 329, 410."           # free form: anything else the judges should know
-limitations: "Fewer than 3 repeats per side; one environment (PixelFix) only; 10 training steps per arm, so effects on final model quality are not measured; effort and cap were trained together; the answer room must fit the longest legitimate tool call of the environment; the whitehalo rerun recipe has not run on real GPUs; the training data repo is private."     # free form: where it does not help, what it costs, what you did not test
+notes: "run.command recomputes the reported tables from the committed logs in seconds, on CPU, with no token; it does not rerun the GPU measurement, and rollout_opt/ does not exist on base_commit (Halo code is identical on both sides; the change is two existing config keys). The GPU measurement is bash rollout_opt/deploy/whitehalo/bench.sh (1 GPU, about 65 min, needs an HF token and installs Playwright and Chromium at start) and rollout_opt/deploy/whitehalo/train.sh (2 GPUs per run); that recipe has passed dry runs only, our runs used Modal with the same images, flags and configs. Headline: the 3-round rollout benchmark (rollout_opt/results/bench-hf-repeats3, run on Hugging Face Jobs, 1x H200): median round 539 s vs 302 s (-44%), 1.88x episodes per GPU-hour, wasted turns 29% vs 9%, held-out success 50% vs 70% (+20 points, paired CI +8 to +31). Earlier, below the 3-repeat minimum: matched 10-step GRPO, 1 run per arm, seed 42, 2x H200, mean step time 584 s baseline vs 382 s with low effort + cap, 97 vs 64 min wall-clock, truncated episodes 32% vs 8%. Rollout benchmark, 32 tasks x 2 rounds per arm at temperature 1.0, 1x H200: round time 542 s baseline, 350 s cap alone, 281 s low effort + cap; wasted turns 32%, 8%, 8%; episodes per GPU-hour 213, 329, 410."           # free form: anything else the judges should know
+limitations: "Training step time has 1 run per arm (the 3-repeat result is the rollout phase); one environment (PixelFix) only; 10 training steps per arm, so effects on final model quality are not measured; effort and cap were trained together; the answer room must fit the longest legitimate tool call of the environment; the whitehalo rerun recipe has not run on real GPUs; the training data repo is private."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
